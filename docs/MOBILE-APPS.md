@@ -406,6 +406,15 @@ mobile/
   `enableMultitaskingCameraAccess` by name (no header of the library is imported), called from
   `prepareCalls()` before any camera is opened; it only has an effect with the "voip" background
   mode in `app.config.ts` and on iOS 18 or later. Nothing floats while `media.screen` is on.
+- **Timers behind other apps on Android (A-275).** React Native stops all JavaScript timers when
+  the activity is paused (`JavaTimerManager`: timers run only when `!isPaused || isRunningTasks`),
+  and an activity is paused behind another app and in picture-in-picture. The room's sync with the
+  server is a `setTimeout` loop in the site's call engine, so a paused phone fell out of the lesson
+  after about twenty seconds. `LessonTask.kt` starts a headless task named `KampusLesson` (no time
+  limit, allowed in the foreground) from the module's `start` and ends it from `stop` and
+  `OnDestroy`; `index.ts` registers a task under that name that never settles. Anything else that
+  must tick behind another app during a lesson gets this for free; outside a lesson timers still
+  stop, as React Native intends.
 - **Finding what is missing.** The last sweep listed every `route.ts` under `src/app/api/v1` with
   its methods and looked for each path's last fixed part in `mobile/src`: a call nobody names is a
   feature the app lacks. Worth repeating after the site gains a feature.

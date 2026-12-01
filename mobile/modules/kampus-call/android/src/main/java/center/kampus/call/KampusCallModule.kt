@@ -5,12 +5,14 @@ import android.os.Build
 import androidx.core.app.OnPictureInPictureModeChangedProvider
 import androidx.core.app.PictureInPictureModeChangedInfo
 import androidx.core.util.Consumer
+import com.facebook.react.bridge.ReactContext
 import expo.modules.kotlin.modules.Module
 import expo.modules.kotlin.modules.ModuleDefinition
 
 /**
  * What the app's JavaScript may ask for: start and stop the lesson's foreground
- * service (A-208), and let the lesson float over other apps as a small window
+ * service (A-208) together with the task that keeps the room's clocks running
+ * behind other apps, and let the lesson float over other apps as a small window
  * (A-275).
  */
 class KampusCallModule : Module() {
@@ -27,11 +29,14 @@ class KampusCallModule : Module() {
 
     Function("start") { title: String, text: String, channel: String ->
       val context = appContext.reactContext
+      // The room keeps talking to the server while the app is not in front.
+      (context as? ReactContext)?.let { LessonTask.start(it) }
       if (context == null) false else CallService.start(context, title, text, channel)
     }
 
     Function("stop") {
       val context = appContext.reactContext
+      LessonTask.stop()
       if (context == null) false else CallService.stop(context)
     }
 
@@ -67,6 +72,7 @@ class KampusCallModule : Module() {
 
     OnDestroy {
       unhear()
+      LessonTask.stop()
       appContext.reactContext?.let { CallService.stop(it) }
     }
   }

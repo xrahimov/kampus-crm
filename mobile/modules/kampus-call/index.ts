@@ -1,4 +1,5 @@
 import { requireOptionalNativeModule } from "expo";
+import { AppRegistry, Platform } from "react-native";
 
 /*
  * The part of a lesson that only native code can do (A-208). On Android a call
@@ -23,6 +24,21 @@ interface KampusCallNative {
 }
 
 const native = requireOptionalNativeModule<KampusCallNative>("KampusCall");
+
+/** The name native code starts the lesson's task under (`LessonTask.kt`). */
+export const LESSON_TASK = "KampusLesson";
+
+/*
+ * On Android every timer of the app stops when the app is not in front, also
+ * as the small floating window, and the room's "I am still here" to the server
+ * is a timer: the others lost the person after about twenty seconds (A-275).
+ * Timers keep running while a "headless task" does. This is that task. It does
+ * nothing and never ends by itself: native code starts it with the lesson's
+ * service and ends it with `stop`.
+ */
+if (Platform.OS === "android") {
+  AppRegistry.registerHeadlessTask(LESSON_TASK, () => () => new Promise<void>(() => undefined));
+}
 
 export const callService = {
   start(words: { title: string; text: string; channel: string }): boolean {

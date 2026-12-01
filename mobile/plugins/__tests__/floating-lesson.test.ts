@@ -85,6 +85,37 @@ describe("the names the two sides call each other by", () => {
   });
 });
 
+describe("the room's clocks behind other apps on Android", () => {
+  const folder = "modules/kampus-call/android/src/main/java/center/kampus/call";
+  const task = read(folder, "LessonTask.kt");
+  const kotlin = read(folder, "KampusCallModule.kt");
+  const script = read("modules/kampus-call/index.ts");
+
+  it("the task has one name on both sides", () => {
+    expect(task).toContain('const val KEY = "KampusLesson"');
+    expect(script).toContain('export const LESSON_TASK = "KampusLesson"');
+    expect(script).toContain("AppRegistry.registerHeadlessTask(LESSON_TASK");
+  });
+
+  it("starts with the lesson's service and ends with it", () => {
+    const start = kotlin.slice(
+      kotlin.indexOf('Function("start")'),
+      kotlin.indexOf('Function("stop")'),
+    );
+    const stop = kotlin.slice(kotlin.indexOf('Function("stop")'), kotlin.indexOf("setFloating"));
+    expect(start).toContain("LessonTask.start(");
+    expect(start).toContain("CallService.start(");
+    expect(stop).toContain("LessonTask.stop()");
+    expect(stop).toContain("CallService.stop(");
+    // A reloaded or closed app leaves no task behind.
+    expect(kotlin.slice(kotlin.indexOf("OnDestroy {"))).toContain("LessonTask.stop()");
+  });
+
+  it("has no time limit and may start while the app is in front", () => {
+    expect(task).toContain("HeadlessJsTaskConfig(KEY, Arguments.createMap(), 0, true)");
+  });
+});
+
 describe("the iPhone's settings", () => {
   it("keeps sound behind other apps and says the app makes calls, which keeps the camera", () => {
     const config = read("app.config.ts");
