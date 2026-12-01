@@ -32,6 +32,7 @@ import {
 import {
   Keyboard,
   KeyboardAvoidingView,
+  Linking,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -64,7 +65,7 @@ import { BreakoutPanel, useNow } from "./breakout-panel";
 import { FilesPanel } from "./files-panel";
 import { controlBar, gridColumns, room } from "./look";
 import { MaterialStage } from "./material-stage";
-import { floatingSubject } from "./floating";
+import { floatingSubject, windowDetail, windowMiss, type WindowMiss } from "./floating";
 import { floatingLesson, RemoteAudio, screenShare, useFloatingLesson } from "./platform";
 import { PollCard, PollPanel } from "./poll-panel";
 import { Tile } from "./tile";
@@ -172,6 +173,27 @@ export function CallScreen({
   );
   if (floating && panel) setPanel(null);
 
+  // An iPhone opens the window by itself, and switches the camera off when it
+  // does not (A-277). The phone is asked each time the person leaves the app;
+  // "no window" becomes a notice that waits for them in the lesson.
+  const floatName =
+    floatId === SELF ? self.displayName : (peers.find((p) => p.id === floatId)?.displayName ?? "");
+  const [windowMissed, setWindowMissed] = useState<{ why: WindowMiss; detail: string } | null>(
+    null,
+  );
+  useEffect(
+    () =>
+      floatingLesson.hear((report) => {
+        const why = windowMiss(report);
+        setWindowMissed(why ? { why, detail: windowDetail(report) } : null);
+      }),
+    [],
+  );
+  useEffect(() => {
+    floatingLesson.watch(!ownScreen, floatName);
+  }, [ownScreen, floatName]);
+  useEffect(() => () => floatingLesson.watch(false, ""), []);
+
   // Chat lines count as read while the chat is open.
   useEffect(() => {
     if (panel === "chat") engine.markChatRead();
@@ -242,6 +264,7 @@ export function CallScreen({
           reaction={reactionOf(null)}
           spotlight={spotlightId === SELF}
           big={big}
+          floats={!ownScreen && floatId === SELF}
           onPress={press}
           style={style}
         />
@@ -495,6 +518,21 @@ export function CallScreen({
         {shareError ? (
           <Banner onClose={() => engine.dismissShareError()} testID="share-failed">
             {shareError.reason === "blocked" ? tm("shareBlocked") : tm("shareFailed")}
+          </Banner>
+        ) : null}
+        {windowMissed ? (
+          <Banner
+            onClose={() => setWindowMissed(null)}
+            action={
+              windowMissed.why === "setting"
+                ? { label: tm("openSettings"), onPress: () => void Linking.openSettings() }
+                : undefined
+            }
+            testID="window-missed"
+          >
+            {windowMissed.why === "setting"
+              ? tm("windowOff")
+              : tm("windowFailed", { detail: windowMissed.detail })}
           </Banner>
         ) : null}
         {engine.noShow && isHost ? <Banner>{t("noShow")}</Banner> : null}
@@ -974,18 +1012,36 @@ function PanelFrame({
 function Banner({
   children,
   onClose,
+  action,
   testID,
 }: {
   children: ReactNode;
   onClose?: () => void;
+  /** One thing the person can do about what the banner says. */
+  action?: { label: string; onPress: () => void };
   testID?: string;
 }) {
   const t = useTranslations("video.room");
   return (
     <View style={styles.banner} testID={testID}>
-      <Text variant="small" style={[styles.ink, styles.fill]}>
-        {children}
-      </Text>
+      <View style={styles.fill}>
+        <Text variant="small" style={styles.ink}>
+          {children}
+        </Text>
+        {action ? (
+          <Pressable
+            onPress={action.onPress}
+            hitSlop={8}
+            accessibilityRole="button"
+            style={styles.bannerAction}
+            testID={testID ? `${testID}-action` : undefined}
+          >
+            <Text variant="smallStrong" style={styles.bannerActionText}>
+              {action.label}
+            </Text>
+          </Pressable>
+        ) : null}
+      </View>
       {onClose ? (
         <Pressable
           onPress={onClose}
@@ -1170,6 +1226,8 @@ const styles = StyleSheet.create({
     backgroundColor: room.surface,
     marginBottom: space[1],
   },
+  bannerAction: { alignSelf: "flex-start", marginTop: space[1], paddingVertical: 2 },
+  bannerActionText: { color: room.active },
   body: { flex: 1, padding: GAP },
   strip: { flexGrow: 0, marginTop: GAP },
   stripSide: { flexGrow: 0, width: 204 },

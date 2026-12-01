@@ -16,7 +16,7 @@ notes), A-218 (the teacher's course plan, coins and tests of a group), A-219 (a 
 by topic, comments on students and history), A-220 (Students for teachers: the list and one
 student's page), A-221 (announcements), A-222 (the whiteboard saved from the app), A-223
 (screen sharing from an iPhone or iPad), A-224 (glass and smooth motion), A-275 (a lesson
-that floats over other apps) and A-276 (report, hide and remove in a group's chat).
+that floats over other apps), A-276 (report, hide and remove in a group's chat) and A-277 (the iPhone's floating window in every lesson, with a notice when the phone does not open it).
 
 Why React Native and not the site in a wrapper: kai's choice on 2026-11-23 ("rewrite it in react
 native"), with two requirements said the same day: one code base in the end, and teachers must be
@@ -97,6 +97,7 @@ able to work from an iPad or a phone.
 | The same three as functions Gemini can call on Android 16 and later (A-274)                                                                                                                                                  | Built; waits for Google: its preview programme for assistants and the app's Play record ([PLAY-STORE.md](PLAY-STORE.md#gemini))                                                                    |
 | A lesson floats over other apps as a small window: Android picture-in-picture, Apple's floating picture on iPhone and iPad (A-275)                                                                                           | Built; needs a new build of the app. The iPhone's camera behind other apps is to be tried on a real iPhone                                                                                         |
 | Report a message, hide a person's messages and remove a message in a group's chat, for students and staff, with **Remove** and **Keep** on a reported message for the group's teachers (A-276)                               | Built with the site's side. In iPhone build 1.0.0 (4) and the Play bundle `kampus-play-24`; on the live site since 1 December 2026. Tried in the app's tests and in a browser, not yet on a device |
+| On iPhone and iPad the floating window also opens when the person in it has no picture and when nobody else is in the lesson, and a notice with **Open settings** waits in the lesson when the phone did not open it (A-277) | Built and in the app's tests; needs iPhone build 1.0.0 (5). Whether it cures what kai saw on the iPhone 17 Pro Max is to be tried there                                                            |
 | What stays on the site                                                                                                                                                                                                       | The organisations page with the server's status, the print layouts (receipt, badge, cash desk sheet, certificate), recording a video lesson                                                        |
 | The site running on the app's code                                                                                                                                                                                           | Part by part, the student side first; wide tables, Excel and print last                                                                                                                            |
 
@@ -421,6 +422,22 @@ mobile/
   `within(SYNC_LIMIT_MS, …)` gives a request up after six seconds, aborts it and lets the usual
   retry run; the limit is under half of the server's `PEER_TIMEOUT_MS` so that a second try fits.
   On the Android emulator a hung request used to silence the phone for about twenty seconds.
+- **The iPhone's window, watched (A-277).** `StreamView` gives `iosPIP` a `preferredSize`: 640 by
+  360 until the view's `onDimensionsChange` says the picture's own size. The view's key holds
+  whether it floats, because the library sets the window up when the view is made. A tile whose
+  person floats and has no picture draws `FloatingAnchor`, an `RTCView` without a stream, under
+  the initials: the library then shows its fallback view in the window, and
+  `LessonWindowWatch` in `KampusCallModule.swift` writes a crossed-out camera and the name on it
+  with Auto Layout (a React child would keep the tile's size, not the window's). The same object
+  finds the one `RTCVideoView` that has a `pipController` by walking the app's windows, takes the
+  `AVPictureInPictureController` out of it by name, makes itself its delegate (the library's own
+  delegate only logs, and never called the handler that iOS waits for when the window closes),
+  notes `isPictureInPicturePossible` at `willResignActive`, and two seconds after
+  `didEnterBackground` sends `onWindow` with `started`, `found`, `supported`, `possible` and
+  `reason`. A lock in between (`protectedDataWillBecomeUnavailable`) sends nothing. The room
+  calls `floatingLesson.watch(on, name)` with the floating person's name and `hear` for the
+  reports; `windowMiss` in `floating.ts` decides between "setting" and "phone". The simulator
+  cannot show any of it: it refuses the window with `PGPegasusErrorDomain -1003`.
 - **Looking after a chat (A-276).** `features/shared/chat-thread.tsx` takes `actions`
   (`chatActions(token)` in `api/portal.ts`, `groupChatActions(id)` in `api/group-pages.ts`); the
   lead conversation uses the same thread without them. One sheet serves the menu, the report's
@@ -432,7 +449,7 @@ mobile/
 - **Finding what is missing.** The last sweep listed every `route.ts` under `src/app/api/v1` with
   its methods and looked for each path's last fixed part in `mobile/src`: a call nobody names is a
   feature the app lacks. Worth repeating after the site gains a feature.
-  Next free number: A-277.
+  Next free number: A-278.
 - **Finance and payroll (A-237).** `src/features/finance/` and `src/api/office-finance.ts`.
   `FinanceScreen` is the site's Finance page; `EntriesScreen` the entries of a kind or of a
   category (`entries-routes.tsx` reads which from the address), with `EntrySheet`, the site's one

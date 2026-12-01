@@ -20,7 +20,28 @@ interface KampusCallNative {
   isFloating?(): boolean;
   /** iPhone and iPad: keeps the camera on while another app is in front. */
   keepCamera?(): boolean;
+  /** iPhone and iPad: watches what the phone does with the lesson's window; `name` is written on it. */
+  watchWindow?(on: boolean, name: string): Promise<void>;
   addListener?(event: "onFloating", listener: (event: { on: boolean }) => void): { remove(): void };
+  addListener?(event: "onWindow", listener: (event: WindowReport) => void): { remove(): void };
+}
+
+/**
+ * What an iPhone or iPad did with the lesson's small window two seconds after
+ * the person left the app (A-277). Without the window the phone switches the
+ * camera off, so "not started" is worth a notice.
+ */
+export interface WindowReport {
+  /** The window is on the screen. */
+  started: boolean;
+  /** The picture that should float was found in the app. */
+  found: boolean;
+  /** This device has such windows at all. */
+  supported: boolean;
+  /** The phone said the window could open, just before the person left. */
+  possible: boolean;
+  /** The phone's own words when it tried and failed; empty otherwise. */
+  reason: string;
 }
 
 const native = requireOptionalNativeModule<KampusCallNative>("KampusCall");
@@ -99,6 +120,27 @@ export const lessonWindow = {
       return native?.keepCamera?.() ?? false;
     } catch {
       return false;
+    }
+  },
+  /**
+   * iPhone and iPad: starts (or ends) watching whether the window opens when
+   * the person leaves the app. `name` is what the window shows while the
+   * person in it has no picture.
+   */
+  watch(on: boolean, name = ""): void {
+    try {
+      native?.watchWindow?.(on, name)?.catch(() => undefined);
+    } catch {
+      // An older build of the app: the window works as before, without the notice.
+    }
+  },
+  /** Hears each report about the window; the answer ends the listening. */
+  hear(listener: (report: WindowReport) => void): () => void {
+    try {
+      const heard = native?.addListener?.("onWindow", listener);
+      return () => heard?.remove();
+    } catch {
+      return () => undefined;
     }
   },
 };

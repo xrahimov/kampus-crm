@@ -1,6 +1,8 @@
 import { createElement, useCallback } from "react";
 import { StyleSheet, type StyleProp, type ViewStyle } from "react-native";
 
+import type { WindowReport } from "../../../modules/kampus-call";
+
 /*
  * The web build's side of `platform.native.tsx` (A-207): a browser already has
  * WebRTC, so nothing is registered, and a picture is a <video> element.
@@ -65,7 +67,16 @@ export function StreamView({
 /** The lesson over other apps (A-275) is the phone's; the web build stays as it is. */
 export const floatingLesson = {
   allow(_on: boolean): void {},
+  watch(_on: boolean, _name: string): void {},
+  hear(_listener: (report: WindowReport) => void): () => void {
+    return () => undefined;
+  },
 };
+
+/** An iPhone's floating window needs a video view to open from; a browser has no such window. */
+export function FloatingAnchor(_props: { style?: StyleProp<ViewStyle> }) {
+  return null;
+}
 
 export function useFloatingLesson(): boolean {
   return false;

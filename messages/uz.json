@@ -6484,6 +6484,8 @@
       "denied": "Kampus kamera va mikrofondan foydalana olmayapti. Ko'rish va tinglash uchun kirishingiz mumkin. Sizni ko'rishlari va eshitishlari uchun telefon sozlamalarida ikkalasiga ruxsat bering.",
       "partial": "Kampus qurilmalaringizning faqat bir qismidan foydalana olyapti. Baribir kirishingiz mumkin. Kamera ham, mikrofon ham ishlashi uchun telefon sozlamalarida ruxsat bering.",
       "openSettings": "Sozlamalarni ochish",
+      "windowOff": "Siz boshqa ilovada bo'lganingizda dars ekranda kichik oyna bo'lib qolmadi va telefon kamerangizni boshqalar uchun o'chirdi. Buni tuzatish uchun telefon Sozlamalarini oching, «Основные» (General), so'ng «Картинка в картинке» (Picture in Picture) bo'limidagi tugmani yoqing. Quyidagi tugma Sozlamalarni Kampus sahifasida ochadi: u yerdan bir qadam orqaga qayting.",
+      "windowFailed": "Siz boshqa ilovada bo'lganingizda telefon darsni kichik oynada ko'rsatmadi va kamerangizni boshqalar uchun o'chirdi. Bu takrorlansa, markazingizga shu so'zlarni yuboring: {detail}",
       "unavailable": "Bu qurilmada videodarsni ochib bo'lmaydi.",
       "peerFailed": "Bu ishtirokchi bilan bog'lanib bo'lmadi. Uning tarmog'i to'g'ridan-to'g'ri qo'ng'iroqlarni o'tkazmayotgan bo'lishi mumkin.",
       "shareStarted": "Endi hamma ekraningizni ko'rmoqda. Ko'rsatmoqchi bo'lgan narsangizni oching, to'xtatish uchun shu yerga qayting.",
