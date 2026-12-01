@@ -1,6 +1,6 @@
 import { SELF } from "@kampus/lib/video/room-view";
 
-import { floatingSubject, type FloatingPerson } from "../floating";
+import { floatingSubject, windowDetail, windowMiss, type FloatingPerson } from "../floating";
 
 const person = (id: string, more: Partial<FloatingPerson> = {}): FloatingPerson => ({
   id,
@@ -48,5 +48,31 @@ describe("who the small floating window shows", () => {
   it("shows this person when nobody else is in the lesson", () => {
     expect(floatingSubject(SELF, [])).toBe(SELF);
     expect(floatingSubject(null, [])).toBe(SELF);
+  });
+});
+
+describe("why an iPhone showed no window", () => {
+  const report = { started: false, found: true, supported: true, possible: true, reason: "" };
+
+  it("has nothing to say when the window opened", () => {
+    expect(windowMiss({ ...report, started: true })).toBeNull();
+  });
+
+  it("points at the person's own switch when the phone was ready and did not try", () => {
+    expect(windowMiss(report)).toBe("setting");
+  });
+
+  it("points at the phone when the phone tried and failed", () => {
+    const failed = { ...report, reason: "PGPegasusErrorDomain -1003: no" };
+    expect(windowMiss(failed)).toBe("phone");
+    expect(windowDetail(failed)).toBe("PGPegasusErrorDomain -1003: no");
+  });
+
+  it("points at the phone when the window could not open at all", () => {
+    expect(windowMiss({ ...report, possible: false })).toBe("phone");
+    expect(windowDetail({ ...report, possible: false })).toBe("not-possible");
+    expect(windowMiss({ ...report, found: false })).toBe("phone");
+    expect(windowDetail({ ...report, found: false })).toBe("no-view");
+    expect(windowDetail({ ...report, supported: false })).toBe("unsupported");
   });
 });

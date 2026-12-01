@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   Dimensions,
   PermissionsAndroid,
@@ -13,7 +13,12 @@ import { mediaDevices, registerGlobals, RTCView } from "react-native-webrtc";
 
 import { SCREEN_MAX_WIDTH } from "@kampus/lib/video/call-engine";
 
-import { broadcast, callService, lessonWindow } from "../../../modules/kampus-call";
+import {
+  broadcast,
+  callService,
+  lessonWindow,
+  type WindowReport,
+} from "../../../modules/kampus-call";
 
 import { startBroadcast } from "./ios-broadcast";
 
@@ -73,22 +78,74 @@ export function StreamView({
 }) {
   // The native view reads the stream's tracks when it is given the address, so a
   // picture that arrives later (or a switched camera) needs a fresh view: the key.
+  // The floating window is set up when the view is made, so it is part of the key too.
   const track = stream.getVideoTracks()[0];
+  const floating = Platform.OS === "ios" && floats;
+  const [shape, setShape] = useState<WindowShape | null>(null);
+  const iosPIP = useMemo(() => (floating ? floatingWindow(shape) : undefined), [floating, shape]);
   return (
     <RTCView
-      key={track?.id ?? "none"}
+      key={`${track?.id ?? "none"}:${floating ? "floats" : "stays"}`}
       streamURL={(stream as unknown as NativeStream).toURL()}
       mirror={mirror}
       objectFit={fit}
-      iosPIP={floats && Platform.OS === "ios" ? FLOATS : undefined}
+      iosPIP={iosPIP}
+      onDimensionsChange={
+        floating
+          ? (event) => {
+              const { width, height } = event.nativeEvent;
+              if (width > 0 && height > 0) {
+                setShape((had) =>
+                  had && had.width === width && had.height === height ? had : { width, height },
+                );
+              }
+            }
+          : undefined
+      }
       style={style}
       testID={testID}
     />
   );
 }
 
-/** The window opens when the app leaves the screen and closes when it comes back. */
-const FLOATS = { enabled: true, startAutomatically: true, stopAutomatically: true } as const;
+interface WindowShape {
+  width: number;
+  height: number;
+}
+
+/** A laptop's camera and a shared screen are wide; the window starts out so. */
+const WIDE: WindowShape = { width: 640, height: 360 };
+
+/**
+ * What an iPhone is told about the floating window (A-275, A-277). It opens
+ * when the app leaves the screen and closes when it comes back. The phone
+ * wants to know the window's shape beforehand: the picture's own once it is
+ * known, a wide one until then.
+ */
+function floatingWindow(shape: WindowShape | null) {
+  return {
+    enabled: true,
+    startAutomatically: true,
+    stopAutomatically: true,
+    preferredSize: shape ?? WIDE,
+  };
+}
+
+/**
+ * The floating window's place in a tile whose person has no picture (A-277):
+ * an iPhone opens the window from a video view, so a camera that is off would
+ * mean no window, and without the window the phone stops this person's own
+ * camera. The view draws nothing; the window shows the person's name, which
+ * native code writes (`floatingLesson.watch`). Nothing on Android.
+ */
+export function FloatingAnchor({ style }: { style?: StyleProp<ViewStyle> }) {
+  if (Platform.OS !== "ios") return null;
+  return (
+    <RTCView iosPIP={NAMED_WINDOW} pointerEvents="none" style={style} testID="floating-anchor" />
+  );
+}
+
+const NAMED_WINDOW = floatingWindow(null);
 
 /**
  * The lesson over other apps (A-275). On Android the app itself shrinks into a
@@ -100,6 +157,19 @@ export const floatingLesson = {
   /** Android: leaving the app during a lesson opens the small window. */
   allow(on: boolean): void {
     if (Platform.OS === "android") lessonWindow.allow(on);
+  },
+  /**
+   * iPhone and iPad: watches whether the window opens when the person leaves
+   * the app (A-277). `name` is the person in the window, shown while they have
+   * no picture. `on` false ends the watching.
+   */
+  watch(on: boolean, name: string): void {
+    if (Platform.OS === "ios") lessonWindow.watch(on, name);
+  },
+  /** Hears what the phone did with the window each time the person left the app. */
+  hear(listener: (report: WindowReport) => void): () => void {
+    if (Platform.OS !== "ios") return () => undefined;
+    return lessonWindow.hear(listener);
   },
 };
 

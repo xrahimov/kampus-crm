@@ -211,6 +211,9 @@ The site has it from that update; the app has it from its next build, and an app
 keeps working against the updated server without the new menu. A message removed from a chat stays
 in the database with who removed it and when; nothing deletes it.
 
+The iPhone's floating window in every lesson, and the notice when the phone does not open it
+(A-277), are in the app only and reach people with its next build: nothing for the server.
+
 A lesson that floats over other apps as a small window (A-275) is in the app and reaches people
 with its next build: no migration, no setting. One line of it is also the site's: the lesson
 room in a browser now gives up a request to the server that got no answer in six seconds and asks

@@ -6,7 +6,7 @@ import { useTranslations } from "@/lib/i18n";
 import { font, radius, space } from "@/lib/theme";
 
 import { room } from "./look";
-import { StreamView } from "./platform";
+import { FloatingAnchor, StreamView } from "./platform";
 
 export interface TileProps {
   stream: MediaStream;
@@ -27,7 +27,10 @@ export interface TileProps {
   status?: string | null;
   /** The big tile on the stage: the whole picture, larger labels. */
   big?: boolean;
-  /** An iPhone carries this person's picture on as the floating window (A-275). */
+  /**
+   * An iPhone carries this person on as the floating window (A-275): their
+   * picture, or their name while they have none (A-277).
+   */
   floats?: boolean;
   onPress?: () => void;
   style?: StyleProp<ViewStyle>;
@@ -82,6 +85,7 @@ export function Tile({
         />
       ) : (
         <View style={styles.center}>
+          {floats ? <FloatingAnchor style={StyleSheet.absoluteFill} /> : null}
           <View style={[styles.initials, big && styles.initialsBig]}>
             <Text style={[styles.initialsText, big && styles.initialsTextBig]}>
               {initials(name)}
