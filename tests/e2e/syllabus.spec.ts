@@ -38,6 +38,9 @@ test.describe("course syllabus (A-137)", () => {
   test("the office writes a syllabus, lessons take its topics and the group shows the progress", async ({
     page,
   }) => {
+    // One long story (syllabus, content, an exercise, the student's side, Today, the grid): it
+    // takes about half a minute in CI and ran out of the default 30 seconds on a first try.
+    test.setTimeout(90_000);
     await signIn(page, CEO_PHONE);
     const headers = await apiHeaders(page);
     const today = todayTashkent();
