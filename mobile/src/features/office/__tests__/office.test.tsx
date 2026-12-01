@@ -415,6 +415,12 @@ describe("where a page of the site lives in the app", () => {
       pathname: "/staff/group/[id]",
       params: { id: "g1" },
     });
+    // A notice about a reported message opens the group's chat (A-276).
+    expect(nativeRoute("/groups/g1?tab=chat")).toEqual({
+      pathname: "/staff/chat/[id]",
+      params: { id: "g1" },
+    });
+    expect(nativeRoute("/groups/g1?tab=students")).toBeNull();
     expect(nativeRoute("/dashboard")).toBe("/staff/home");
     expect(nativeRoute("/today")).toBe("/staff");
     expect(nativeRoute("/account/salary")).toBe("/staff/salary");

@@ -1,9 +1,10 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useLocalSearchParams } from "expo-router";
-import { useCallback } from "react";
+import { useCallback, useMemo } from "react";
 
 import { usePortal } from "@/api/hooks";
 import {
+  chatActions,
   fetchChat,
   fetchChatAfter,
   markChatRead,
@@ -35,6 +36,7 @@ export function ChatScreen() {
     [token],
   );
   const send = useCallback((text: string) => sendChatMessage(token, text), [token]);
+  const actions = useMemo(() => chatActions(token), [token]);
   // Reading the chat clears the count on the group's page too.
   const markRead = useCallback(() => {
     void markChatRead(token)
@@ -47,9 +49,9 @@ export function ChatScreen() {
   }, [client, token]);
   // What was written here is there when the chat is opened again.
   const keep = useCallback(
-    (messages: ChatMessage[]) => {
+    (messages: ChatMessage[], care: Pick<PortalChat, "hidden" | "openReports">) => {
       client.setQueryData<PortalChat>(portalKeys.chat(token), (old) =>
-        old ? { ...old, messages } : old,
+        old ? { ...old, messages, ...care } : old,
       );
     },
     [client, token],
@@ -90,6 +92,8 @@ export function ChatScreen() {
       send={send}
       markRead={markRead}
       onMessages={keep}
+      actions={actions}
+      initialHidden={query.data.hidden}
     />
   );
 }

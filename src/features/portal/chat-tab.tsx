@@ -1,9 +1,9 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useCallback } from "react";
+import { useCallback, useMemo } from "react";
 
-import { ChatThread } from "@/features/shared/chat-thread";
+import { ChatThread, type ChatActions } from "@/features/shared/chat-thread";
 import { ApiError, type ApiErrorBody } from "@/lib/api-client";
 import type {
   ChatMessageDto,
@@ -54,6 +54,20 @@ export function PortalChatTab({
     () => portalFetch(token, "/chat/read", { method: "POST" }).then(() => undefined),
     [token],
   );
+  const actions = useMemo<ChatActions>(() => {
+    const done = () => undefined;
+    return {
+      report: (id, reason) =>
+        portalFetch(token, `/chat/${id}/report`, {
+          method: "POST",
+          body: JSON.stringify(reason ? { reason } : {}),
+        }).then(done),
+      hide: (id) => portalFetch(token, `/chat/${id}/hide`, { method: "POST" }).then(done),
+      show: (hiddenId) =>
+        portalFetch(token, `/chat/hidden/${hiddenId}`, { method: "DELETE" }).then(done),
+      remove: (id) => portalFetch(token, `/chat/${id}`, { method: "DELETE" }).then(done),
+    };
+  }, [token]);
   return (
     <div className="space-y-3">
       {initial.teachers.length > 0 && (
@@ -66,6 +80,7 @@ export function PortalChatTab({
         load={load}
         send={send}
         markRead={markRead}
+        actions={actions}
         canWrite
         emptyText={t("empty")}
         placeholder={t("placeholder")}

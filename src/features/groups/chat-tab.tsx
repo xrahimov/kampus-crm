@@ -1,9 +1,9 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useCallback } from "react";
+import { useCallback, useMemo } from "react";
 
-import { ChatThread } from "@/features/shared/chat-thread";
+import { ChatThread, type ChatActions } from "@/features/shared/chat-thread";
 import { api } from "@/lib/api-client";
 import type { ChatMessageDto, GroupChatDto } from "@/server/services/chat/group-chat.service";
 
@@ -32,6 +32,18 @@ export function GroupChatTab({
     () => api(`/groups/${groupId}/chat/read`, { method: "POST" }).then(() => undefined),
     [groupId],
   );
+  const actions = useMemo<ChatActions>(() => {
+    const at = `/groups/${groupId}/chat`;
+    const done = () => undefined;
+    return {
+      report: (id, reason) =>
+        api(`${at}/${id}/report`, { method: "POST", body: reason ? { reason } : {} }).then(done),
+      hide: (id) => api(`${at}/${id}/hide`, { method: "POST" }).then(done),
+      show: (hiddenId) => api(`${at}/hidden/${hiddenId}`, { method: "DELETE" }).then(done),
+      remove: (id) => api(`${at}/${id}`, { method: "DELETE" }).then(done),
+      keep: (id) => api(`${at}/${id}/keep`, { method: "POST" }).then(done),
+    };
+  }, [groupId]);
   return (
     <div className="space-y-3">
       <p className="text-sm text-muted-foreground">{t("hint")}</p>
@@ -40,6 +52,7 @@ export function GroupChatTab({
         load={load}
         send={send}
         markRead={markRead}
+        actions={actions}
         canWrite={canWrite}
         readOnlyHint={t("archived")}
         emptyText={t("empty")}

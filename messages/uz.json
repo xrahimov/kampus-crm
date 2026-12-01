@@ -618,7 +618,9 @@
     "passwordNeedsTelegram": "Joriy parolsiz yangi parol qo‘yish uchun avval Telegram kodi bilan kiring.",
     "reviewSignInNobody": "Markazingizda bu raqamli hech kim yo‘q.",
     "reviewSignInRealPerson": "Bu haqiqiy odamning akkaunti: u Telegram orqali o‘zi kirgan. Hech kim ishlatmaydigan demo akkauntni tanlang.",
-    "reviewSignInSharedPhone": "Bu raqam bir nechta o‘quvchida bor. Raqami faqat o‘ziniki bo‘lgan o‘quvchini tanlang."
+    "reviewSignInSharedPhone": "Bu raqam bir nechta o‘quvchida bor. Raqami faqat o‘ziniki bo‘lgan o‘quvchini tanlang.",
+    "chatOwnMessage": "O‘z xabaringiz ustidan shikoyat qilib bo‘lmaydi.",
+    "chatStaffMessage": "O‘qituvchilar va ofis xabarlarini yashirib bo‘lmaydi."
   },
   "validation": {
     "phone": "+998 90 123 45 67 ko‘rinishida raqam kiriting.",
@@ -5247,7 +5249,8 @@
       "LEAD_FOLLOW_UP": "Bugun {count} lidga qo‘ng‘iroq qilish kerak ({overdue} tasi kechikkan)",
       "LEAD_MESSAGE": "{name} Telegramda yozdi: {text}",
       "JOIN_REQUEST": "{name} ({phone}) Telegram orqali kirdi va ruxsat kutmoqda",
-      "ACCOUNT_DELETION": "{name} ({phone}) o‘z hisobini o‘chirishni so‘rayapti. Uni Sozlamalar → Xodimlar bo‘limida arxivga o‘tkazing"
+      "ACCOUNT_DELETION": "{name} ({phone}) o‘z hisobini o‘chirishni so‘rayapti. Uni Sozlamalar → Xodimlar bo‘limida arxivga o‘tkazing",
+      "CHAT_REPORT": "{name} {group} guruhi chatidagi xabar ustidan shikoyat qildi"
     }
   },
   "portal": {
@@ -6049,6 +6052,25 @@
       "issuedOn": "Berilgan sana",
       "number": "Raqami"
     }
+  },
+  "chatActions": {
+    "menu": "Xabar bilan amallar",
+    "report": "Shikoyat qilish",
+    "reported": "Shikoyat yuborilgan",
+    "reportTitle": "Xabar ustidan shikoyat",
+    "reportHint": "Shikoyatni guruh o‘qituvchilari va ofis ko‘radi; xabar qolishi yoki qolmasligini ular hal qiladi.",
+    "reportReason": "Nimasi noto‘g‘ri? (ixtiyoriy)",
+    "reportSend": "Shikoyat qilish",
+    "hide": "{name} xabarlarini yashirish",
+    "hiddenList": "Siz uchun yashirilgan:",
+    "show": "Yana ko‘rsatish",
+    "remove": "Xabarni o‘chirish",
+    "removeTitle": "Bu xabar o‘chirilsinmi?",
+    "removeHint": "U chatdan hamma uchun yo‘qoladi. Telegramga yetkazilgan nusxasi o‘sha yerda qoladi.",
+    "removeConfirm": "O‘chirish",
+    "reportsCount": "{count, plural, one {# ta shikoyat} other {# ta shikoyat}}",
+    "keep": "Qoldirish",
+    "waiting": "{count, plural, one {Shikoyat qilingan # ta xabar qaroringizni kutmoqda} other {Shikoyat qilingan # ta xabar qaroringizni kutmoqda}}"
   },
   "recorder": {
     "start": "Yozib olish",

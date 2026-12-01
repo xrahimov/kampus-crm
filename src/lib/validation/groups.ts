@@ -342,6 +342,11 @@ export const chatMessageSchema = z.object({
   text: z.string().trim().min(1, "validation.required").max(2000, "validation.tooLong"),
 });
 export type ChatMessageInput = z.infer<typeof chatMessageSchema>;
+/** Why a reader reports a chat message (A-276); the reason may be left out. */
+export const chatReportSchema = z.object({
+  reason: z.string().trim().max(300, "validation.tooLong").optional(),
+});
+export type ChatReportInput = z.infer<typeof chatReportSchema>;
 /** Where the student's player is in a recording (A-175). */
 export const materialProgressSchema = z.object({
   positionSec: z.coerce

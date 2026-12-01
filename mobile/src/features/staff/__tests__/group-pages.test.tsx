@@ -2,7 +2,13 @@ import { act, fireEvent, screen, waitFor } from "@testing-library/react-native";
 import * as DocumentPicker from "expo-document-picker";
 import { Linking } from "react-native";
 
-import type { ChatMessage, CheckingItem, GroupMaterial, GroupMaterials } from "@/api/types";
+import type {
+  ChatMessage,
+  CheckingItem,
+  GroupChat,
+  GroupMaterial,
+  GroupMaterials,
+} from "@/api/types";
 import { CheckingScreen } from "@/features/staff/checking-screen";
 import { GroupChatScreen } from "@/features/staff/group-chat-screen";
 import {
@@ -215,6 +221,112 @@ describe("the group's chat on the teacher's side", () => {
     await fireEvent.press(screen.getByTestId("chat-send"));
     expect(await screen.findByTestId("chat-message-mine")).toHaveTextContent(/Yes, at nine\./);
     expect(sentBody(calls("POST", "/groups/g1/chat")[0]![1])).toEqual({ text: "Yes, at nine." });
+    await settle();
+  });
+
+  /** Plays a server that keeps one chat and takes the calls that look after it (A-276). */
+  function serveChat(first: GroupChat, later: GroupChat = first) {
+    let chat = first;
+    fetchMock.mockImplementation(async (url, init) => {
+      const method = init?.method ?? "GET";
+      if (url.endsWith("/groups/g1")) return answer(200, GROUP);
+      if (url.endsWith("/chat/read")) return answer(200, { ok: true });
+      if (method !== "GET" && url.includes("/groups/g1/chat/")) {
+        chat = later;
+        return answer(200, { ok: true });
+      }
+      if (url.includes("/groups/g1/chat")) return answer(200, chat);
+      return answer(404, { error: { code: "errors.notFound" } });
+    });
+  }
+
+  it("reports a student's message with a reason and shows it as reported", async () => {
+    const can = { report: true, hide: true, remove: false };
+    serveChat(
+      { messages: [message({ can, reported: false })], unread: 0, removed: [], hidden: [] },
+      { messages: [message({ can, reported: true })], unread: 0, removed: [], hidden: [] },
+    );
+    await renderScreen(<GroupChatScreen />);
+    await fireEvent.press(await screen.findByTestId("chat-menu"));
+    // What may not be done with this message is not offered.
+    expect(await screen.findByTestId("chat-hide")).toHaveTextContent(
+      "Hide messages from Demo Student One",
+    );
+    expect(screen.queryByTestId("chat-remove")).toBeNull();
+    await fireEvent.press(screen.getByTestId("chat-report"));
+    await fireEvent.changeText(await screen.findByTestId("chat-reason"), " Rude words ");
+    await fireEvent.press(screen.getByTestId("chat-report-send"));
+    expect(await screen.findByTestId("chat-reported")).toHaveTextContent("Reported");
+    expect(sentBody(calls("POST", "/groups/g1/chat/c1/report")[0]![1])).toEqual({
+      reason: "Rude words",
+    });
+    await settle();
+  });
+
+  it("hides a student for the reader and brings them back", async () => {
+    const can = { report: true, hide: true, remove: false };
+    const shown: GroupChat = { messages: [message({ can })], unread: 0, removed: [], hidden: [] };
+    const hidden: GroupChat = {
+      messages: [],
+      unread: 0,
+      removed: [],
+      hidden: [{ id: "h1", name: "Demo Student One" }],
+    };
+    serveChat(shown, hidden);
+    await renderScreen(<GroupChatScreen />);
+    await fireEvent.press(await screen.findByTestId("chat-menu"));
+    await fireEvent.press(await screen.findByTestId("chat-hide"));
+    expect(await screen.findByTestId("chat-hidden")).toHaveTextContent(/Demo Student One/);
+    expect(screen.queryByText("Is there a lesson tomorrow?")).toBeNull();
+    expect(calls("POST", "/groups/g1/chat/c1/hide")).toHaveLength(1);
+
+    serveChat(shown);
+    await fireEvent.press(screen.getByTestId("chat-show"));
+    expect(await screen.findByText("Is there a lesson tomorrow?")).toBeTruthy();
+    expect(calls("DELETE", "/groups/g1/chat/hidden/h1")).toHaveLength(1);
+    expect(screen.queryByTestId("chat-hidden")).toBeNull();
+    await settle();
+  });
+
+  it("shows a teacher the reports on a message, to keep it or remove it", async () => {
+    const reported = message({
+      can: { report: true, hide: true, remove: true },
+      reports: { count: 2, reasons: ["Rude words"] },
+    });
+    const clean: GroupChat = { messages: [], unread: 0, removed: ["c1"], hidden: [] };
+    serveChat(
+      { messages: [reported], unread: 0, removed: [], hidden: [], openReports: 1 },
+      { ...clean, messages: [{ ...reported, reports: undefined }], removed: [] },
+    );
+    await renderScreen(<GroupChatScreen />);
+    expect(await screen.findByTestId("chat-reports")).toHaveTextContent(
+      /Reported by 2 people.*Rude words/,
+    );
+    expect(screen.getByTestId("chat-waiting")).toHaveTextContent(
+      "1 reported message waits for your decision",
+    );
+    await fireEvent.press(screen.getByTestId("chat-reports-keep"));
+    await waitFor(() => expect(screen.queryByTestId("chat-reports")).toBeNull());
+    expect(calls("POST", "/groups/g1/chat/c1/keep")).toHaveLength(1);
+    expect(screen.queryByTestId("chat-waiting")).toBeNull();
+    expect(screen.getByText("Is there a lesson tomorrow?")).toBeTruthy();
+
+    // Removing asks first, then the message is gone for everyone.
+    serveChat({ ...clean, messages: [reported], removed: [] }, clean);
+    await fireEvent.press(screen.getByTestId("chat-menu"));
+    await fireEvent.press(await screen.findByTestId("chat-remove"));
+    expect(calls("DELETE", "/groups/g1/chat/c1")).toHaveLength(0);
+    await fireEvent.press(await screen.findByTestId("chat-remove-confirm"));
+    await waitFor(() => expect(screen.queryByText("Is there a lesson tomorrow?")).toBeNull());
+    expect(calls("DELETE", "/groups/g1/chat/c1")).toHaveLength(1);
+    await settle();
+  });
+
+  it("offers no menu when the server is from before these actions", async () => {
+    serveChat({ messages: [message({})], unread: 0 });
+    await renderScreen(<GroupChatScreen />);
+    expect(await screen.findByText("Is there a lesson tomorrow?")).toBeTruthy();
+    expect(screen.queryByTestId("chat-menu")).toBeNull();
     await settle();
   });
 });

@@ -549,6 +549,7 @@ export const uz: HelpContent = {
           body: [
             "Guruh sahifasidagi **Chat** yorlig‘i siz, ofis va guruh o‘quvchilari o‘rtasidagi suhbat. Eslatma yozing yoki savolga javob bering; o‘quvchilar buni o‘z sahifasida, Telegramni ulaganlar esa botdan xabar sifatida ham o‘qiydi. Chatni guruhdagi hamma ko‘radi, shuning uchun shaxsiy masalalarni izoh yoki qo‘ng‘iroqqa qoldiring.",
             "O‘quvchi o‘z sahifasidan yoki shunchaki botga yozib javob beradi: xabar shu chatga **Telegram orqali** belgisi bilan tushadi, markaz botining xabarnomalarini oladigan o‘qituvchilarga nusxasi Telegramga keladi. Yorliqni ochish chatni o‘qilgan deb belgilaydi; arxivlangan guruh chati o‘qiladi, lekin hech kim yoza olmaydi.",
+            "Xabar yonidagi uch nuqta amallarni ochadi. **Shikoyat qilish** guruh o‘qituvchilari va ofisga xabar bu yerda bo‘lmasligi kerakligini bildiradi; **… xabarlarini yashirish** bitta o‘quvchining xabarlarini, chat ustidagi **Yana ko‘rsatish** ni bosguningizcha, faqat sizda yashiradi; **Xabarni o‘chirish** xabarni chatdan hamma uchun olib tashlaydi. O‘z xabarlaringizni doim o‘chira olasiz, guruh o‘qituvchisi (yoki guruhlarni tahrirlash huquqi bor xodim) esa istalgan xabarni o‘chiradi. Xabar ustidan shikoyat tushganda qo‘ng‘iroqchada bildirishnoma olasiz, chat ustidagi qator nechta xabar qaror kutayotganini aytadi, xabar ostida esa shikoyatlar sabablari bilan turadi: **O‘chirish** yoki **Qoldirish** ni bosing. Har bir shikoyat, o‘chirish va qaror amallar jurnaliga yoziladi.",
           ],
         },
         materials: {
@@ -1423,6 +1424,7 @@ export const uz: HelpContent = {
           body: [
             "**Chat** yorlig‘i guruhning o‘qituvchi bilan suhbati; yorliqdagi raqam o‘qilmagan xabarlar soni. Savolingizni yozib **Yuborish** ni bosing (Enter yuboradi, Shift+Enter yangi qator ochadi). Chatni butun guruh ko‘radi, shuning uchun hamma o‘qishi mumkin bo‘lgan narsani yozing.",
             "Telegram ulangan bo‘lsa, o‘qituvchi xabarlari botdan ham keladi va javobni shu yerda yozishingiz mumkin: botga yozgan va uning buyrug‘i bo‘lmagan har qanday xabar chatga tushadi. Bir nechta guruhda bo‘lsangiz, bot qaysi guruhni nazarda tutganingizni bir marta so‘raydi va ularni tugma sifatida taklif qiladi; keyin xabarlaringiz, boshqasini tanlamaguningizcha, o‘qituvchisi oxirgi yozgan guruhga boradi.",
+            "Xabar yonidagi uch nuqta amallarni ochadi. **Shikoyat qilish** o‘qituvchilar va markaz ofisiga xabar chatda bo‘lmasligi kerakligini bildiradi; nimasi noto‘g‘riligini yozib qo‘yishingiz mumkin. **… xabarlarini yashirish** bitta guruhdoshingiz xabarlarini sizga ko‘rsatmay qo‘yadi (faqat sizda; chat ustidagi **Yana ko‘rsatish** ularni qaytaradi). **Xabarni o‘chirish** o‘z xabaringizni chatdan hamma uchun olib tashlaydi. O‘qituvchilar xabarlari ustidan shikoyat qilish mumkin, lekin ularni yashirib bo‘lmaydi.",
           ],
         },
         materials: {

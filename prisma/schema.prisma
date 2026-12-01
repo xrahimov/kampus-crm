@@ -1309,6 +1309,7 @@ model GroupMembership {
   onlinePayments   OnlinePayment[]
   homework         HomeworkSubmission[]
   chatMessages     GroupChatMessage[]
+  chatHiddenBy     GroupChatHidden[]    @relation("chatHidden")
   adjustments      BalanceAdjustment[]
   instalments      Instalment[]
   absenceCases     AbsenceCase[]
@@ -2129,12 +2130,58 @@ model GroupChatMessage {
   text         String
   source       ChatSource @default(WEB)
   createdAt    DateTime   @default(now())
+  /// Set when the message was taken out of the chat (A-276): by its author, or by
+  /// staff who look after the group. The text stays in the row for the record
+  /// and is never sent to a reader again.
+  removedAt    DateTime?
+  /// The staff member who removed it; null when a student removed their own.
+  removedById  String?
 
-  group      Group            @relation(fields: [groupId], references: [id], onDelete: Cascade)
-  user       User?            @relation("chatAuthor", fields: [userId], references: [id], onDelete: SetNull)
-  membership GroupMembership? @relation(fields: [membershipId], references: [id], onDelete: Cascade)
+  group      Group             @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  user       User?             @relation("chatAuthor", fields: [userId], references: [id], onDelete: SetNull)
+  membership GroupMembership?  @relation(fields: [membershipId], references: [id], onDelete: Cascade)
+  reports    GroupChatReport[]
 
   @@index([groupId, createdAt])
+}
+
+/// A reader said a chat message should not be there (A-276). One per reader and
+/// message. The reader is a staff member (`userId`) or a student's membership
+/// (`membershipId`); both are plain ids, so a report outlives its reader.
+model GroupChatReport {
+  id           String    @id @default(cuid())
+  messageId    String
+  userId       String?
+  membershipId String?
+  /// What the reader wrote about it, if anything.
+  reason       String?
+  createdAt    DateTime  @default(now())
+  /// Set when staff answered it: the message was removed, or kept.
+  resolvedAt   DateTime?
+  resolvedById String?
+
+  message GroupChatMessage @relation(fields: [messageId], references: [id], onDelete: Cascade)
+
+  @@unique([messageId, userId])
+  @@unique([messageId, membershipId])
+  @@index([messageId, resolvedAt])
+}
+
+/// A reader no longer wants to see one student's messages in a group's chat
+/// (A-276). The reader is a staff member or a student's membership, as above;
+/// the hidden author is always a student's membership. Staff messages cannot
+/// be hidden: they are the centre's own word.
+model GroupChatHidden {
+  id                 String   @id @default(cuid())
+  userId             String?
+  membershipId       String?
+  hiddenMembershipId String
+  createdAt          DateTime @default(now())
+
+  hidden GroupMembership @relation("chatHidden", fields: [hiddenMembershipId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, hiddenMembershipId])
+  @@unique([membershipId, hiddenMembershipId])
 }
 
 /// When a staff member last opened a group's chat (A-170).
@@ -3200,6 +3247,8 @@ enum NotificationKind {
   JOIN_REQUEST
   /// A staff member asked for their own account to be deleted (A-267).
   ACCOUNT_DELETION
+  /// Someone reported a message in a group's chat (A-276).
+  CHAT_REPORT
 }
 
 model Notification {

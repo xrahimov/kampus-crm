@@ -618,7 +618,9 @@
     "passwordNeedsTelegram": "To set a password without the current one, sign in with a code from Telegram first.",
     "reviewSignInNobody": "Nobody in your centre has this phone number.",
     "reviewSignInRealPerson": "This is a real person’s account: they have signed in with Telegram themself. Choose a demo account nobody uses.",
-    "reviewSignInSharedPhone": "More than one student has this phone number. Choose a student whose number is theirs alone."
+    "reviewSignInSharedPhone": "More than one student has this phone number. Choose a student whose number is theirs alone.",
+    "chatOwnMessage": "You cannot report your own message.",
+    "chatStaffMessage": "Messages from teachers and the office cannot be hidden."
   },
   "validation": {
     "phone": "Enter a number like +998 90 123 45 67.",
@@ -5247,7 +5249,8 @@
       "LEAD_FOLLOW_UP": "{count, plural, one {# lead is} other {# leads are}} due for a call today ({overdue} overdue)",
       "LEAD_MESSAGE": "{name} wrote in Telegram: {text}",
       "JOIN_REQUEST": "{name} ({phone}) signed in with Telegram and waits to be let in",
-      "ACCOUNT_DELETION": "{name} ({phone}) asks for their account to be deleted. Archive it under Settings → Staff"
+      "ACCOUNT_DELETION": "{name} ({phone}) asks for their account to be deleted. Archive it under Settings → Staff",
+      "CHAT_REPORT": "{name} reported a message in the chat of {group}"
     }
   },
   "portal": {
@@ -6049,6 +6052,25 @@
       "issuedOn": "Issued on",
       "number": "Number"
     }
+  },
+  "chatActions": {
+    "menu": "Actions for this message",
+    "report": "Report",
+    "reported": "Reported",
+    "reportTitle": "Report this message",
+    "reportHint": "The group's teachers and the office see the report and decide whether the message stays.",
+    "reportReason": "What is wrong with it? (optional)",
+    "reportSend": "Report",
+    "hide": "Hide messages from {name}",
+    "hiddenList": "Hidden for you:",
+    "show": "Show again",
+    "remove": "Remove message",
+    "removeTitle": "Remove this message?",
+    "removeHint": "It disappears from the chat for everyone. A copy already delivered in Telegram stays there.",
+    "removeConfirm": "Remove",
+    "reportsCount": "{count, plural, one {Reported by # person} other {Reported by # people}}",
+    "keep": "Keep",
+    "waiting": "{count, plural, one {# reported message waits for your decision} other {# reported messages wait for your decision}}"
   },
   "recorder": {
     "start": "Record",

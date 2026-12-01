@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { api } from "@/lib/api";
 
 import type {
+  ChatActions,
   ChatMessage,
   CourseProgress,
   ExerciseAnswer,
@@ -107,6 +108,19 @@ export function sendChatMessage(token: string, text: string): Promise<ChatMessag
 
 export function markChatRead(token: string): Promise<unknown> {
   return api<unknown>(`${base(token)}/chat/read`, { method: "POST", anonymous: true });
+}
+
+/** Report, hide and remove in the chat from the student's side (A-276). */
+export function chatActions(token: string): ChatActions {
+  const at = `${base(token)}/chat`;
+  const call = (path: string, method: "POST" | "DELETE", body?: unknown) =>
+    api<unknown>(`${at}${path}`, { method, anonymous: true, ...(body ? { body } : {}) });
+  return {
+    report: (id, reason) => call(`/${id}/report`, "POST", reason ? { reason } : {}),
+    hide: (id) => call(`/${id}/hide`, "POST"),
+    show: (hiddenId) => call(`/hidden/${hiddenId}`, "DELETE"),
+    remove: (id) => call(`/${id}`, "DELETE"),
+  };
 }
 
 /** The tests the group was given, with what the student already took. */

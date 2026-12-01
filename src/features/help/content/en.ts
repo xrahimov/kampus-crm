@@ -546,6 +546,7 @@ export const en: HelpContent = {
           body: [
             "The **Chat** tab on the group page is a thread between you, the office and the group's students. Write a reminder or answer a question; students read it on their page and, when they have connected Telegram, as a message from the bot. Everyone in the group sees the whole chat, so keep personal matters to a comment or a call.",
             "A student answers from their page or simply by writing to the bot: the message lands in this chat marked **via Telegram**, and teachers who receive the centre's bot notifications get a copy in Telegram. Open the tab to mark the chat read; an archived group's chat stays readable but nobody can write.",
+            "The three dots beside a message open its actions. **Report** tells the group's teachers and the office that a message should not be there; **Hide messages from …** takes one student's messages out of your own view until you press **Show again** above the chat; **Remove message** takes a message out of the chat for everyone. You can always remove your own messages, and the group's teacher (or anyone who may edit groups) can remove any. When a message is reported you get a notice in the bell, a line above the chat says how many reported messages wait, and the message shows the reports with their reasons: press **Remove** or **Keep**. Every report, removal and decision is written to the action log.",
           ],
         },
         materials: {
@@ -1419,6 +1420,7 @@ export const en: HelpContent = {
           body: [
             "The **Chat** tab is the group's conversation with the teacher; the number on the tab is how many messages you have not read. Write your question and press **Send** (Enter sends, Shift+Enter makes a new line). The whole group sees the chat, so write what everyone may read.",
             "With Telegram connected, the teacher's messages also arrive from the bot, and you can answer right there: anything you write to the bot that is not one of its commands goes into the chat. If you are in several groups, the bot asks once which group you mean and offers them as buttons; afterwards your messages go to the group whose teacher wrote last, until you pick another.",
+            "The three dots beside a message open its actions. **Report** tells the teachers and the centre's office that a message should not be in the chat; you can add what is wrong with it. **Hide messages from …** stops showing you one classmate's messages (only for you; **Show again** above the chat brings them back). **Remove message** takes your own message out of the chat for everyone. Teachers' messages can be reported but not hidden.",
           ],
         },
         materials: {
