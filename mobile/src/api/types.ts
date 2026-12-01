@@ -408,12 +408,40 @@ export interface ChatMessage {
   source: "WEB" | "TELEGRAM";
   author: { kind: "STAFF" | "STUDENT"; name: string };
   mine: boolean;
+  /** What the reader may do with this message (A-276); a server from before it sends none. */
+  can?: { report: boolean; hide: boolean; remove: boolean };
+  /** The reader has reported it and staff have not answered yet. */
+  reported?: boolean;
+  /** Only for staff who look after the group: the reports that wait for them. */
+  reports?: { count: number; reasons: string[] };
 }
 
 export interface GroupChat {
   messages: ChatMessage[];
   /** Messages by others since the reader last opened the chat. */
   unread: number;
+  /** Messages taken out lately: an open chat drops them (A-276). */
+  removed?: string[];
+  /** Students whose messages the reader hid, to bring them back. */
+  hidden?: ChatHidden[];
+  /** For staff who look after the group: messages with a report that waits. */
+  openReports?: number;
+}
+
+export interface ChatHidden {
+  id: string;
+  name: string;
+}
+
+/** Looking after a chat (A-276): each call ends once the server has taken it. */
+export interface ChatActions {
+  report: (messageId: string, reason: string) => Promise<unknown>;
+  hide: (messageId: string) => Promise<unknown>;
+  /** `hiddenId` comes from the chat's `hidden` list. */
+  show: (hiddenId: string) => Promise<unknown>;
+  remove: (messageId: string) => Promise<unknown>;
+  /** Only staff: leave a reported message in the chat. */
+  keep?: (messageId: string) => Promise<unknown>;
 }
 
 export interface PortalChat extends GroupChat {

@@ -62,6 +62,9 @@ export function nativeRoute(path: string): Href | null {
       const day = /^date=(\d{4}-\d{2}-\d{2})$/.exec(filter)?.[1];
       return day ? { pathname: "/staff", params: { date: day } } : null;
     }
+    // A group's chat (A-276): where the notice about a reported message leads.
+    const chatOf = filter === "tab=chat" ? /^\/groups\/([^/]+)$/.exec(pathname)?.[1] : undefined;
+    if (chatOf) return { pathname: "/staff/chat/[id]", params: { id: chatOf } } as Href;
     return null;
   }
   const parts = pathname.split("/").filter(Boolean);

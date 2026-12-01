@@ -204,6 +204,13 @@ A-201) has no migration and no setting. Two things to know after it:
   on an `https` address (the live site is one). Nothing on the server switches it
   on or off; a person can switch it off for the site in the browser.
 
+Report, hide and remove in a group's chat (A-276) arrives with the server update that carries it:
+two migrations (`20261201172249_chat_moderation`, `20261201172522_chat_report_notice`), which only
+add two columns, two tables and one notice kind, so no message changes and nothing has to be set.
+The site has it from that update; the app has it from its next build, and an app from before it
+keeps working against the updated server without the new menu. A message removed from a chat stays
+in the database with who removed it and when; nothing deletes it.
+
 A lesson that floats over other apps as a small window (A-275) is in the app and reaches people
 with its next build: no migration, no setting. One line of it is also the site's: the lesson
 room in a browser now gives up a request to the server that got no answer in six seconds and asks

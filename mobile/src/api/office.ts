@@ -115,7 +115,8 @@ export type NotificationKind =
   | "LEAD_FOLLOW_UP"
   | "LEAD_MESSAGE"
   | "JOIN_REQUEST"
-  | "ACCOUNT_DELETION";
+  | "ACCOUNT_DELETION"
+  | "CHAT_REPORT";
 
 export interface StaffNotification {
   id: string;

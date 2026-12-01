@@ -144,7 +144,13 @@ from the system (https and the video call's own), `ITSAppUsesNonExemptEncryption
 > one of today's lessons to see the video lesson with camera, whiteboard and screen sharing. A
 > student deletes their account with "Delete my account" at the bottom of their home page; a staff
 > member asks for it on their account page. Payments in the app are tuition a student pays to their
-> learning centre for classes, through the local providers Payme and Click.
+> learning centre for classes, through the local providers Payme and Click. A group's chat is
+> between the people of one class: the three dots beside a message report it, hide that person's
+> messages or remove one's own, and the class's teachers and the centre's office get each report
+> and remove or keep the message.
+
+The last sentence is new with A-276 and is not yet in App Store Connect: it goes into the Notes
+field together with the build that carries it (build 4 or later).
 
 ## Read before publishing
 
@@ -155,6 +161,10 @@ from the system (https and the video call's own), `ITSAppUsesNonExemptEncryption
   online. A reviewer may ask about it; if Apple refuses the build over this, the way out is to hide
   the Pay button in the iPhone app and leave paying to the site. Not built, because it may not be
   needed.
+- **People write to each other (guideline 1.2).** Apple asks an app with user-written content for a
+  way to report it, a way to block a person, someone who acts on reports, and contact details.
+  Since A-276 a group's chat has the first three; the contact is the learning centre itself, and the privacy page names an address once `LEGAL_CONTACT_EMAIL` is set on the server. Build 3 is from before A-276, so a build sent for App Store review should be
+  build 4 or later, on a server that has the update.
 - **No sign-up in the app.** Apple accepts that for apps of organisations, when the review notes
   say so and a working sign-in is given.
 - **The "voip" background mode (A-275).** The app declares that it makes calls, next to "audio":

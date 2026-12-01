@@ -1,9 +1,10 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useLocalSearchParams } from "expo-router";
-import { useCallback } from "react";
+import { useCallback, useMemo } from "react";
 
 import {
   fetchGroupChat,
+  groupChatActions,
   groupPageKeys,
   markGroupChatRead,
   sendGroupMessage,
@@ -30,6 +31,7 @@ export function GroupChatScreen() {
 
   const load = useCallback((after: string | null) => fetchGroupChat(id, after), [id]);
   const send = useCallback((text: string) => sendGroupMessage(id, text), [id]);
+  const actions = useMemo(() => groupChatActions(id), [id]);
   // Reading the chat clears the count on the group's screen too.
   const markRead = useCallback(() => {
     void markGroupChatRead(id)
@@ -41,9 +43,9 @@ export function GroupChatScreen() {
       .catch(() => undefined);
   }, [client, id]);
   const keep = useCallback(
-    (messages: ChatMessage[]) => {
+    (messages: ChatMessage[], care: Pick<GroupChat, "hidden" | "openReports">) => {
       client.setQueryData<GroupChat>(groupPageKeys.chat(id), (old) =>
-        old ? { ...old, messages } : old,
+        old ? { ...old, messages, ...care } : old,
       );
     },
     [client, id],
@@ -80,6 +82,9 @@ export function GroupChatScreen() {
       send={send}
       markRead={markRead}
       onMessages={keep}
+      actions={actions}
+      initialHidden={query.data.hidden}
+      initialOpenReports={query.data.openReports}
     />
   );
 }

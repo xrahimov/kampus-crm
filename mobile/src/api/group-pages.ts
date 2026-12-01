@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 
 import { api, apiForm, type PickedFile } from "@/lib/api";
 
-import type { ChatMessage, GroupChat, GroupMaterial, GroupMaterials } from "./types";
+import type { ChatActions, ChatMessage, GroupChat, GroupMaterial, GroupMaterials } from "./types";
 
 /*
  * A group's chat and materials on the teacher's side (A-214): the same calls
@@ -34,6 +34,20 @@ export function sendGroupMessage(groupId: string, text: string): Promise<ChatMes
 
 export function markGroupChatRead(groupId: string): Promise<unknown> {
   return api<unknown>(`/groups/${groupId}/chat/read`, { method: "POST" });
+}
+
+/** Report, hide, remove and keep in the chat from the staff side (A-276). */
+export function groupChatActions(groupId: string): ChatActions {
+  const at = `/groups/${groupId}/chat`;
+  const call = (path: string, method: "POST" | "DELETE", body?: unknown) =>
+    api<unknown>(`${at}${path}`, { method, ...(body ? { body } : {}) });
+  return {
+    report: (id, reason) => call(`/${id}/report`, "POST", reason ? { reason } : {}),
+    hide: (id) => call(`/${id}/hide`, "POST"),
+    show: (hiddenId) => call(`/hidden/${hiddenId}`, "DELETE"),
+    remove: (id) => call(`/${id}`, "DELETE"),
+    keep: (id) => call(`/${id}/keep`, "POST"),
+  };
 }
 
 /** The group's files, links and recordings, with the lessons one can be tied to. */
