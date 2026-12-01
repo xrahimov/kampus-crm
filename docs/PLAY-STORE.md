@@ -8,18 +8,18 @@ Claude never handles the passwords of kai's accounts and never sees the upload k
 
 ## Where things stand
 
-| What Google asks                                                    | State                                                                                                                              |
-| ------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| The app targets Android 16 (API 36), asked since 31 August 2026     | Ready: target 36, built with 37, runs from Android 7 (API 24)                                                                      |
-| An Android App Bundle (`.aab`) signed with the app's own upload key | Ready to build: the **Google Play bundle** workflow. Waits for the key (step 3)                                                    |
-| Native libraries work with 16 KB memory pages                       | Ready: all 62 libraries of the build pass; checked on every build from now on                                                      |
-| A privacy policy on a public address                                | Written: `https://kampus.center/en/privacy` (also `/ru/`, `/uz/`). Goes live with the next server update                           |
-| A way to delete one's account, in the app and on a public address   | Built: **Delete my account** in the app and on the site, `https://kampus.center/en/delete-account`. Goes live with the same update |
-| Store page: name, texts, icon, banner, screenshots                  | Ready: `mobile/store/` and `~/Desktop/kampus-play/screenshots/` on the Mac                                                         |
-| Data safety form, content rating, target audience, permissions      | Answers below; kai enters them                                                                                                     |
-| A sign-in for Google's reviewers                                    | kai makes it (step 7)                                                                                                              |
-| Gemini can call the app's three functions (A-274)                   | In the app. Needs Google's preview programme and the Play record: [Gemini](#gemini) below                                          |
-| A Play Console developer account                                    | Open since 25 November 2026 (personal, "Kampus CRM"); Google is verifying kai's identity, and **Create app** is locked until then  |
+| What Google asks                                                    | State                                                                                                                                                                                                |
+| ------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The app targets Android 16 (API 36), asked since 31 August 2026     | Ready: target 36, built with 37, runs from Android 7 (API 24)                                                                                                                                        |
+| An Android App Bundle (`.aab`) signed with the app's own upload key | Built with kai's key on 1 December 2026: artifact `kampus-play-23` of the **Google Play bundle** workflow. Not yet uploaded to Play                                                                  |
+| Native libraries work with 16 KB memory pages                       | Ready: all 62 libraries of the build pass; checked on every build from now on                                                                                                                        |
+| A privacy policy on a public address                                | Live: `https://kampus.center/en/privacy` (also `/ru/`, `/uz/`)                                                                                                                                       |
+| A way to delete one's account, in the app and on a public address   | Live: **Delete my account** in the app and on the site, `https://kampus.center/en/delete-account`                                                                                                    |
+| Store page: name, texts, icon, banner, screenshots                  | Ready: `mobile/store/` and `~/Desktop/kampus-play/screenshots/` on the Mac                                                                                                                           |
+| Data safety form, content rating, target audience, permissions      | Entered on 1 December 2026: data safety, target audience (13 and over, kai's choice). Content rating waits for kai's tick of IARC's terms; the foreground service form appears with the first bundle |
+| A sign-in for Google's reviewers                                    | Saved on 1 December 2026: one demo number for a teacher and a student, kai typed the password                                                                                                        |
+| Gemini can call the app's three functions (A-274)                   | In the app. Needs Google's preview programme and the Play record: [Gemini](#gemini) below                                                                                                            |
+| A Play Console developer account                                    | Open since 25 November 2026 (personal, "Kampus CRM"), identity verified on 1 December 2026. The app **Kampus** exists; nothing is sent for review                                                    |
 
 The rules were read on Google's own pages on 25 November 2026:
 [target API level](https://support.google.com/googleplay/android-developer/answer/11926878),
@@ -153,8 +153,8 @@ This choice is kai's.
 - Is all of the data encrypted in transit? **Yes**.
 - Do you provide a way for users to request that their data is deleted? **Yes**:
   `https://kampus.center/en/delete-account`.
-- Account creation: the app lets people open an account ("Other": a phone number confirmed with a
-  code from Telegram, then a password). Delete account URL: the same address.
+- Account creation: "Username, password, and other authentication" (a phone number, a password,
+  and a code from Telegram the first time). Delete account URL: the same address.
 - Shared with third parties: **No** for every type. (Google does not count as sharing what goes to a
   company that only works on our behalf, such as hosting, the SMS sender or the payment page.)
 
