@@ -1,8 +1,10 @@
+import { useEffect, useState } from "react";
 import {
   Dimensions,
   PermissionsAndroid,
   PixelRatio,
   Platform,
+  useWindowDimensions,
   type StyleProp,
   type ViewStyle,
 } from "react-native";
@@ -11,7 +13,7 @@ import { mediaDevices, registerGlobals, RTCView } from "react-native-webrtc";
 
 import { SCREEN_MAX_WIDTH } from "@kampus/lib/video/call-engine";
 
-import { broadcast, callService } from "../../../modules/kampus-call";
+import { broadcast, callService, lessonWindow } from "../../../modules/kampus-call";
 
 import { startBroadcast } from "./ios-broadcast";
 
@@ -32,6 +34,8 @@ let registered = false;
 export function prepareCalls(): void {
   if (registered) return;
   registerGlobals();
+  // An iPhone keeps its camera for the others while the lesson floats over another app (A-275).
+  if (Platform.OS === "ios") lessonWindow.keepCamera();
   registered = true;
 }
 
@@ -48,6 +52,7 @@ export function StreamView({
   stream,
   mirror = false,
   fit = "cover",
+  floats = false,
   style,
   testID,
 }: {
@@ -58,6 +63,11 @@ export function StreamView({
   fit?: "cover" | "contain";
   /** The web build has no sound from a picture unless told; a phone plays it by itself. */
   muted?: boolean;
+  /**
+   * An iPhone or iPad carries this picture on as a small floating window when
+   * the person goes to another app (A-275). One picture at a time.
+   */
+  floats?: boolean;
   style?: StyleProp<ViewStyle>;
   testID?: string;
 }) {
@@ -70,10 +80,42 @@ export function StreamView({
       streamURL={(stream as unknown as NativeStream).toURL()}
       mirror={mirror}
       objectFit={fit}
+      iosPIP={floats && Platform.OS === "ios" ? FLOATS : undefined}
       style={style}
       testID={testID}
     />
   );
+}
+
+/** The window opens when the app leaves the screen and closes when it comes back. */
+const FLOATS = { enabled: true, startAutomatically: true, stopAutomatically: true } as const;
+
+/**
+ * The lesson over other apps (A-275). On Android the app itself shrinks into a
+ * small window: the room says when that is wanted and asks here whether it is
+ * that window now, to draw itself small. An iPhone floats one picture by
+ * itself (`floats` above), and the room there never becomes small.
+ */
+export const floatingLesson = {
+  /** Android: leaving the app during a lesson opens the small window. */
+  allow(on: boolean): void {
+    if (Platform.OS === "android") lessonWindow.allow(on);
+  },
+};
+
+/**
+ * True while the app is the small floating window (Android). The phone is asked
+ * on every drawing; Android's word that the window opened or closed, and a new
+ * window size (an old phone may send no word), are what make the room draw again.
+ */
+export function useFloatingLesson(): boolean {
+  const [, heard] = useState(0);
+  useWindowDimensions();
+  useEffect(() => {
+    if (Platform.OS !== "android") return;
+    return lessonWindow.listen(() => heard((count) => count + 1));
+  }, []);
+  return Platform.OS === "android" && lessonWindow.active();
 }
 
 /** A phone plays everyone's sound by itself; only the web build needs an element for it. */

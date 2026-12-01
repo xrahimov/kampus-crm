@@ -64,7 +64,8 @@ import { BreakoutPanel, useNow } from "./breakout-panel";
 import { FilesPanel } from "./files-panel";
 import { controlBar, gridColumns, room } from "./look";
 import { MaterialStage } from "./material-stage";
-import { RemoteAudio, screenShare } from "./platform";
+import { floatingSubject } from "./floating";
+import { floatingLesson, RemoteAudio, screenShare, useFloatingLesson } from "./platform";
 import { PollCard, PollPanel } from "./poll-panel";
 import { Tile } from "./tile";
 
@@ -149,6 +150,27 @@ export function CallScreen({
     if (sharer && pinned && pinned !== sharer) setPinned(null);
   }
   const handPlace = (id: string) => handQueue.findIndex((h) => h.id === id) + 1;
+
+  // The lesson over other apps (A-275). Not while this person shares their own screen:
+  // they leave the app to show another one, and a window of the lesson would cover it.
+  const floating = useFloatingLesson();
+  const ownScreen = media.screen;
+  useEffect(() => {
+    floatingLesson.allow(!ownScreen);
+  }, [ownScreen]);
+  useEffect(() => () => floatingLesson.allow(false), []);
+  const stagePerson = stageKey === SELF || peers.some((p) => p.id === stageKey) ? stageKey : null;
+  const floatId = floatingSubject(
+    stagePerson,
+    peers
+      .filter((p) => !hidden.has(p.id))
+      .map((p) => ({
+        id: p.id,
+        host: p.role === "HOST",
+        picture: Boolean(p.media?.video || p.media?.screen) && p.stream.getVideoTracks().length > 0,
+      })),
+  );
+  if (floating && panel) setPanel(null);
 
   // Chat lines count as read while the chat is open.
   useEffect(() => {
@@ -242,6 +264,7 @@ export function CallScreen({
         spotlight={spotlightId === p.id}
         status={statusText(p)}
         big={big}
+        floats={!ownScreen && p.id === floatId}
         onPress={press}
         style={style}
       />
@@ -362,6 +385,44 @@ export function CallScreen({
         </View>
       </PanelFrame>
     ) : null;
+
+  // The app is the small window (Android): one person, no buttons. A tap on the
+  // window brings its own "back to the app" button, which is Android's.
+  if (floating) {
+    const shown = floatId === SELF ? null : peers.find((p) => p.id === floatId);
+    return (
+      <View style={styles.page} testID="call-room-floating">
+        {peers.map((p) => (
+          <RemoteAudio key={p.id} stream={p.stream} />
+        ))}
+        {shown ? (
+          <Tile
+            key={shown.id}
+            stream={shown.stream}
+            name={shown.displayName}
+            audioOn={Boolean(shown.media?.audio)}
+            videoOn={Boolean(shown.media?.video || shown.media?.screen)}
+            screen={Boolean(shown.media?.screen)}
+            hand={Boolean(shown.media?.hand)}
+            reaction={reactionOf(shown.id)}
+            status={statusText(shown)}
+            style={styles.floatingTile}
+          />
+        ) : (
+          <Tile
+            key={SELF}
+            stream={engine.localStream}
+            name={self.displayName}
+            isSelf
+            audioOn={media.audio}
+            videoOn={media.video || media.screen}
+            screen={media.screen}
+            style={styles.floatingTile}
+          />
+        )}
+      </View>
+    );
+  }
 
   return (
     <View style={[styles.page, { paddingTop: insets.top }]} testID="call-room">
@@ -1075,6 +1136,8 @@ function RoomButton({
 const styles = StyleSheet.create({
   page: { flex: 1, backgroundColor: room.background },
   fill: { flex: 1 },
+  // The whole window is the picture: Android rounds the window's corners itself.
+  floatingTile: { flex: 1, borderRadius: 0, borderWidth: 0 },
   row: { flexDirection: "row", gap: GAP },
   ink: { color: room.ink },
   buttonLabel: { flexGrow: 1, flexShrink: 1, textAlign: "center" },

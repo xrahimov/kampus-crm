@@ -1,7 +1,7 @@
 {
   "platforms": ["apple", "android"],
   "apple": {
-    "modules": ["KampusBroadcastModule"]
+    "modules": ["KampusBroadcastModule", "KampusCallModule"]
   },
   "android": {
     "modules": ["center.kampus.call.KampusCallModule", "center.kampus.call.KampusShortcutsModule"]

@@ -149,8 +149,10 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
       NSMicrophoneUsageDescription: PERMISSIONS.en.microphone,
       // A photo of the notebook as a homework answer (A-212).
       NSPhotoLibraryUsageDescription: PERMISSIONS.en.photos,
-      // A lesson keeps its sound when the teacher looks at another app for a moment.
-      UIBackgroundModes: ["audio"],
+      // A lesson keeps its sound when the teacher looks at another app for a moment, and
+      // floats there as a small picture. "voip" says the app makes calls: only then does
+      // iOS (18 and later) leave the camera on behind another app (A-275).
+      UIBackgroundModes: ["audio", "voip"],
       // Siri hears "Kampus" as the word it knows: people may say either (A-273).
       INAlternativeAppNames: [
         { INAlternativeAppName: "Campus", INAlternativeAppNamePronunciationHint: "campus" },
@@ -217,6 +219,8 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
       "./plugins/with-screen-share",
       { words: { en: shareWords(en), ru: shareWords(ru), uz: shareWords(uz) } },
     ],
+    // A lesson floats over other apps as a small window on Android (A-275).
+    "./plugins/with-floating-lesson",
     // Google Play's upload key signs a release when the build is given one (A-268).
     "./plugins/with-release-signing",
     // Siri on iPhone and iPad; the code is in `app-intents/` (A-273).

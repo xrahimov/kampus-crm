@@ -2,7 +2,7 @@ Pod::Spec.new do |s|
   s.name           = 'KampusCall'
   s.version        = '1.0.0'
   s.summary        = 'What only native code can do for a Kampus lesson'
-  s.description    = 'On iPhone and iPad: opens the system sheet that starts sharing the screen, and hears from the broadcast extension when sharing begins and ends.'
+  s.description    = 'On iPhone and iPad: opens the system sheet that starts sharing the screen, hears from the broadcast extension when sharing begins and ends, and keeps the camera on while a lesson floats over another app.'
   s.license        = 'UNLICENSED'
   s.author         = 'Kampus'
   s.homepage       = 'https://kampus.center'
