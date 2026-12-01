@@ -22,6 +22,7 @@ Mac's keychain and with Apple, none is in the repository.
 | Price and countries                                 | Not set. Free; the countries are kai's choice                                                                                              |
 | A sign-in and contact details for Apple's reviewers | Contact saved in TestFlight; the sign-in is made on the site (A-272) and typed by kai                                                      |
 | Siri shortcuts (A-273)                              | In the code since 26 November 2026; they reach people with the next build. The voice itself needs a real iPhone to be tried                |
+| A lesson floats over other apps (A-275)             | In the code since 1 December 2026; reaches people with the next build. Adds the "voip" background mode, see "Read before publishing"       |
 | Copyright line, trader status for the EU            | kai's                                                                                                                                      |
 | Sent for review                                     | No. Nothing is sent before kai says so                                                                                                     |
 
@@ -156,6 +157,14 @@ from the system (https and the video call's own), `ITSAppUsesNonExemptEncryption
   needed.
 - **No sign-up in the app.** Apple accepts that for apps of organisations, when the review notes
   say so and a working sign-in is given.
+- **The "voip" background mode (A-275).** The app declares that it makes calls, next to "audio":
+  live video lessons are calls, and iOS keeps a person's camera on behind another app only for
+  apps that say so. The app uses no call pushes (PushKit) and no CallKit. If a reviewer asks what
+  the mode is for, the answer is: "Live video lessons between a teacher and students. The lesson
+  continues as a picture-in-picture window when the person opens another app, and the mode keeps
+  their camera on for the others." If Apple refuses it, the mode can be taken out of
+  `mobile/app.config.ts` again: the floating window stays, and the person's own camera pauses
+  while they are in another app.
 - **The privacy policy, where the data is kept, and children**: the same three points as in
   [PLAY-STORE.md](PLAY-STORE.md#read-before-publishing).
 

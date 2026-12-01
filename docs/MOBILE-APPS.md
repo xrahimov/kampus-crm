@@ -15,7 +15,8 @@ schedule with booking, time zone, paying online, Telegram, invite code and certi
 notes), A-218 (the teacher's course plan, coins and tests of a group), A-219 (a group's exams, knowledge
 by topic, comments on students and history), A-220 (Students for teachers: the list and one
 student's page), A-221 (announcements), A-222 (the whiteboard saved from the app), A-223
-(screen sharing from an iPhone or iPad) and A-224 (glass and smooth motion).
+(screen sharing from an iPhone or iPad), A-224 (glass and smooth motion) and A-275 (a lesson
+that floats over other apps).
 
 Why React Native and not the site in a wrapper: kai's choice on 2026-11-23 ("rewrite it in react
 native"), with two requirements said the same day: one code base in the end, and teachers must be
@@ -94,6 +95,7 @@ able to work from an iPad or a phone.
 | A sign-in for Apple's and Google's reviewers that needs no Telegram code, made by the site owner on Settings → Organisations (A-272)                                                                                         | Built on the site; needs the server update (one migration)                                                                                  |
 | "My next lesson", "Start my lesson" and "My homework" said to Siri on iPhone and iPad, and under the app's picture on Android's home screen (A-273)                                                                          | Built, tried on the iPhone, iPad and Android simulators; needs a new build of the app; Siri's voice itself is to be tried on a real iPhone  |
 | The same three as functions Gemini can call on Android 16 and later (A-274)                                                                                                                                                  | Built; waits for Google: its preview programme for assistants and the app's Play record ([PLAY-STORE.md](PLAY-STORE.md#gemini))             |
+| A lesson floats over other apps as a small window: Android picture-in-picture, Apple's floating picture on iPhone and iPad (A-275)                                                                                           | Built; needs a new build of the app. The iPhone's camera behind other apps is to be tried on a real iPhone                                  |
 | What stays on the site                                                                                                                                                                                                       | The organisations page with the server's status, the print layouts (receipt, badge, cash desk sheet, certificate), recording a video lesson |
 | The site running on the app's code                                                                                                                                                                                           | Part by part, the student side first; wide tables, Excel and print last                                                                     |
 
@@ -392,10 +394,22 @@ mobile/
   `adb shell "cmd app_function execute-app-function --package center.kampus.app --function 'center.kampus.app.functions.BaseKampusAppFunctionService#getNextLesson' --parameters '{}'"`;
   the Android 16 emulator image of November 2026 (API 36) has the service and not this shell tool
   ("No shell command implementation"), a newer image is needed for them.
+- **A lesson over other apps (A-275).** Android: `plugins/with-floating-lesson.js` gives the main
+  screen `supportsPictureInPicture` and the `configChanges` that keep it alive through resizing.
+  `modules/kampus-call` has `setFloating(on, width, height)` (the window's params, with auto-enter
+  from Android 12; `LessonWindow.leaving` enters on Android 8 to 11 from `OnUserLeavesActivity`),
+  `isFloating()` and the event `onFloating`. The room asks through `useFloatingLesson()` in
+  `platform.native.tsx` and draws `call-room-floating` (one `Tile`) while the app is the window;
+  `floatingSubject` in `floating.ts` chooses the person. iPhone: the same person's `StreamView`
+  gets `floats`, which becomes the library's `iosPIP` on its `RTCView`; only one view at a time
+  has it. `modules/kampus-call/ios/KampusCallModule.swift` sets the library's
+  `enableMultitaskingCameraAccess` by name (no header of the library is imported), called from
+  `prepareCalls()` before any camera is opened; it only has an effect with the "voip" background
+  mode in `app.config.ts` and on iOS 18 or later. Nothing floats while `media.screen` is on.
 - **Finding what is missing.** The last sweep listed every `route.ts` under `src/app/api/v1` with
   its methods and looked for each path's last fixed part in `mobile/src`: a call nobody names is a
   feature the app lacks. Worth repeating after the site gains a feature.
-  Next free number: A-275.
+  Next free number: A-276.
 - **Finance and payroll (A-237).** `src/features/finance/` and `src/api/office-finance.ts`.
   `FinanceScreen` is the site's Finance page; `EntriesScreen` the entries of a kind or of a
   category (`entries-routes.tsx` reads which from the address), with `EntrySheet`, the site's one
