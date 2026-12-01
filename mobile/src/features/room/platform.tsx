@@ -41,6 +41,8 @@ export function StreamView({
   fit?: "cover" | "contain";
   /** Pictures are silent; everyone's sound plays through `RemoteAudio`. */
   muted?: boolean;
+  /** A phone's floating window (A-275); a browser has none here. */
+  floats?: boolean;
   style?: StyleProp<ViewStyle>;
   testID?: string;
 }) {
@@ -58,6 +60,15 @@ export function StreamView({
       backgroundColor: "transparent",
     },
   });
+}
+
+/** The lesson over other apps (A-275) is the phone's; the web build stays as it is. */
+export const floatingLesson = {
+  allow(_on: boolean): void {},
+};
+
+export function useFloatingLesson(): boolean {
+  return false;
 }
 
 /** Someone's sound, apart from their picture (a student hidden by focus mode is still heard). */

@@ -1,4 +1,5 @@
 import { requireOptionalNativeModule } from "expo";
+import { AppRegistry, Platform } from "react-native";
 
 /*
  * The part of a lesson that only native code can do (A-208). On Android a call
@@ -6,30 +7,98 @@ import { requireOptionalNativeModule } from "expo";
  * the screen, or to answer a message) has to run as a foreground service with
  * a visible notice; without it the phone silences the microphone and soon
  * stops the app. iOS keeps a call alive by itself (the "audio" background
- * mode), and a browser needs nothing, so this part exists on Android only.
+ * mode), and a browser needs nothing, so the service exists on Android only.
  */
 interface KampusCallNative {
-  /** Starts the lesson's service and shows its notice. False when the phone refused. */
-  start(title: string, text: string, channel: string): boolean;
-  /** Stops the service and removes the notice. */
-  stop(): boolean;
+  /** Android: starts the lesson's service and shows its notice. False when the phone refused. */
+  start?(title: string, text: string, channel: string): boolean;
+  /** Android: stops the service and removes the notice. */
+  stop?(): boolean;
+  /** Android: whether leaving the app opens the lesson's small window, and its shape. */
+  setFloating?(on: boolean, width: number, height: number): boolean;
+  /** Android: true while the app is that small window. */
+  isFloating?(): boolean;
+  /** iPhone and iPad: keeps the camera on while another app is in front. */
+  keepCamera?(): boolean;
+  addListener?(event: "onFloating", listener: (event: { on: boolean }) => void): { remove(): void };
 }
 
 const native = requireOptionalNativeModule<KampusCallNative>("KampusCall");
 
+/** The name native code starts the lesson's task under (`LessonTask.kt`). */
+export const LESSON_TASK = "KampusLesson";
+
+/*
+ * On Android every timer of the app stops when the app is not in front, also
+ * as the small floating window, and the room's "I am still here" to the server
+ * is a timer: the others lost the person after about twenty seconds (A-275).
+ * Timers keep running while a "headless task" does. This is that task. It does
+ * nothing and never ends by itself: native code starts it with the lesson's
+ * service and ends it with `stop`.
+ */
+if (Platform.OS === "android") {
+  AppRegistry.registerHeadlessTask(LESSON_TASK, () => () => new Promise<void>(() => undefined));
+}
+
 export const callService = {
   start(words: { title: string; text: string; channel: string }): boolean {
     try {
-      return native?.start(words.title, words.text, words.channel) ?? false;
+      return native?.start?.(words.title, words.text, words.channel) ?? false;
     } catch {
       return false;
     }
   },
   stop(): void {
     try {
-      native?.stop();
+      native?.stop?.();
     } catch {
       // Nothing was running.
+    }
+  },
+};
+
+/*
+ * The lesson as a small window over other apps (A-275). On Android the whole
+ * app becomes the window (picture-in-picture): native code is told when that
+ * is wanted, and says when it happened so that the room can draw itself small.
+ * On an iPhone or iPad the window is the system's own and takes one person's
+ * picture straight from the video view; what native code adds there is the
+ * camera, which iOS would otherwise switch off behind another app.
+ */
+export const lessonWindow = {
+  /** True where the app itself turns into the window (Android 8 and later). */
+  shrinks: typeof native?.setFloating === "function",
+  /** Says whether leaving the app should open the window. False where it cannot. */
+  allow(on: boolean, shape: { width: number; height: number } = { width: 16, height: 9 }): boolean {
+    try {
+      return native?.setFloating?.(on, shape.width, shape.height) ?? false;
+    } catch {
+      return false;
+    }
+  },
+  /** Whether the app is the small window right now. */
+  active(): boolean {
+    try {
+      return native?.isFloating?.() ?? false;
+    } catch {
+      return false;
+    }
+  },
+  /** Hears the app go into and come out of the window; the answer ends the listening. */
+  listen(listener: (on: boolean) => void): () => void {
+    try {
+      const heard = native?.addListener?.("onFloating", (event) => listener(event.on));
+      return () => heard?.remove();
+    } catch {
+      return () => undefined;
+    }
+  },
+  /** iPhone and iPad: asks for the camera to stay on behind another app. */
+  keepCamera(): boolean {
+    try {
+      return native?.keepCamera?.() ?? false;
+    } catch {
+      return false;
     }
   },
 };

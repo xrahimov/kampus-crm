@@ -122,6 +122,37 @@ export interface CallEngineOptions {
 const POLL_FAST_MS = 400;
 const POLL_MS = 1200;
 
+/**
+ * How long one sync request may take. The next one is only sent after the last
+ * has answered, and the server counts a person as gone after twenty seconds of
+ * silence, so a request that hangs (seen on a phone whose network changed) must
+ * be given up while there is still time for another.
+ */
+export const SYNC_LIMIT_MS = 6000;
+
+/**
+ * Runs `work` and gives up on it after `limitMs`: its signal is aborted, and the
+ * result rejects even where an aborted request would never settle by itself.
+ */
+export async function within<T>(
+  limitMs: number,
+  work: (signal: AbortSignal) => Promise<T>,
+): Promise<T> {
+  const controller = new AbortController();
+  let timer: ReturnType<typeof setTimeout> | null = null;
+  const late = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => {
+      controller.abort();
+      reject(new Error("timeout"));
+    }, limitMs);
+  });
+  try {
+    return await Promise.race([work(controller.signal), late]);
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
+
 /** Upload budget per outgoing video stream, by how many people receive it. */
 export function videoBitrate(role: PeerDto["role"], receivers: number): number {
   if (role === "HOST") return receivers <= 4 ? 900_000 : 600_000;
@@ -983,29 +1014,37 @@ export class CallEngine {
     const sentBreakout = this.breakoutDraft;
     let result: SyncDto;
     try {
-      const response = await fetch(this.syncUrl, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          secret: this.self.secret,
-          after: this.cursor,
-          signals,
-          state: this.media,
-          ...(sentStage ? { room: sentStage } : {}),
-          ...(sentIssue ? { issue: sentIssue } : {}),
-          ...(sentPoll ? { poll: sentPoll } : {}),
-          ...(sentBreakout ? { breakout: sentBreakout } : {}),
-        }),
+      const body = JSON.stringify({
+        secret: this.self.secret,
+        after: this.cursor,
+        signals,
+        state: this.media,
+        ...(sentStage ? { room: sentStage } : {}),
+        ...(sentIssue ? { issue: sentIssue } : {}),
+        ...(sentPoll ? { poll: sentPoll } : {}),
+        ...(sentBreakout ? { breakout: sentBreakout } : {}),
       });
-      if (response.status === 403 || response.status === 404) {
+      // The limit covers the answer's body too: a request that hangs anywhere is given up.
+      const answer = await within(SYNC_LIMIT_MS, async (signal) => {
+        const response = await fetch(this.syncUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body,
+          signal,
+        });
+        if (response.status === 403 || response.status === 404) return null;
+        if (!response.ok) throw new Error(String(response.status));
+        return (await response.json()) as SyncDto;
+      });
+      if (answer === null) {
         this.finish("gone");
         return;
       }
-      if (!response.ok) throw new Error(String(response.status));
-      result = (await response.json()) as SyncDto;
+      result = answer;
       this.failures = 0;
     } catch {
-      // Network blip: put the messages back and retry, giving up after about a minute.
+      // Network blip, or no answer in time: put the messages back and retry, giving up after
+      // forty tries in a row.
       this.outbox.unshift(...signals);
       this.failures += 1;
       if (this.failures > 40) {

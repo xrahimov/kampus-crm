@@ -45,7 +45,10 @@ test.describe("absence follow-up", () => {
     ).json()) as { items: Array<{ id: string; name: string; branchId: string }> };
     const group = groups.items.find((g) => g.name === "GE-Morning A1")!;
     const lessons: Lesson[] = [];
-    for (const month of [today.slice(0, 7), shift(today, -31).slice(0, 7)]) {
+    // This month and the one before it. Counted from the first of the month: 31 days back
+    // from the 1st of December is October, and the lessons the rules look at are November's.
+    const lastMonth = shift(`${today.slice(0, 7)}-01`, -1).slice(0, 7);
+    for (const month of [today.slice(0, 7), lastMonth]) {
       const grid = (await (
         await page.request.get(`/api/v1/groups/${group.id}/lessons?month=${month}`, { headers })
       ).json()) as Grid;

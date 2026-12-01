@@ -84,8 +84,10 @@ const TEACHER: SessionState = {
 
 // A day whose one lesson runs around the clock, so that it is "on" whenever the test runs.
 const DAY: Today = {
-  date: "2026-11-26",
-  today: "2026-11-26",
+  // A day that has not come: "the lesson that is on" is the first one that has not ended,
+  // and a date already behind the real clock would leave this teacher with none.
+  date: "2099-06-01",
+  today: "2099-06-01",
   lessons: [
     {
       id: "l1",
@@ -93,7 +95,7 @@ const DAY: Today = {
       groupName: "English A1",
       courseName: "English",
       color: null,
-      date: "2026-11-26",
+      date: "2099-06-01",
       startTime: "00:00",
       endTime: "23:59",
       roomName: "Room 3",
@@ -250,7 +252,7 @@ describe("the screen behind a shortcut", () => {
     await waitFor(() =>
       expect(mockRedirect).toHaveBeenCalledWith({
         pathname: "/staff/lesson/[id]",
-        params: { id: "l1", date: "2026-11-26" },
+        params: { id: "l1", date: "2099-06-01" },
       }),
     );
   });

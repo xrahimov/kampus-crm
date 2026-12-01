@@ -27,6 +27,8 @@ export interface TileProps {
   status?: string | null;
   /** The big tile on the stage: the whole picture, larger labels. */
   big?: boolean;
+  /** An iPhone carries this person's picture on as the floating window (A-275). */
+  floats?: boolean;
   onPress?: () => void;
   style?: StyleProp<ViewStyle>;
   testID?: string;
@@ -46,6 +48,7 @@ export function Tile({
   spotlight = false,
   status,
   big = false,
+  floats = false,
   onPress,
   style,
   testID,
@@ -74,6 +77,7 @@ export function Tile({
           stream={stream}
           mirror={isSelf && !screen}
           fit={screen || big ? "contain" : "cover"}
+          floats={floats}
           style={styles.fill}
         />
       ) : (

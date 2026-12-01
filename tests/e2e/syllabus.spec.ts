@@ -38,6 +38,9 @@ test.describe("course syllabus (A-137)", () => {
   test("the office writes a syllabus, lessons take its topics and the group shows the progress", async ({
     page,
   }) => {
+    // One long story (syllabus, content, an exercise, the student's side, Today, the grid): it
+    // takes about half a minute in CI and ran out of the default 30 seconds on a first try.
+    test.setTimeout(90_000);
     await signIn(page, CEO_PHONE);
     const headers = await apiHeaders(page);
     const today = todayTashkent();
@@ -114,15 +117,22 @@ test.describe("course syllabus (A-137)", () => {
     await expect(page.getByTestId("syllabus-topic")).toHaveCount(3);
 
     // Marking attendance on a past lesson gives it the first topic.
-    const grid = (await (
-      await page.request.get(`/api/v1/groups/${groupId}/lessons?month=${today.slice(0, 7)}`, {
-        headers,
-      })
-    ).json()) as Grid;
-    const past = grid.lessons
+    // The group began a week ago: in the first days of a month its past lessons are last month's.
+    const months = [...new Set([shift(today, -7), today].map((day) => day.slice(0, 7)))];
+    const grids: Grid[] = [];
+    for (const month of months) {
+      grids.push(
+        (await (
+          await page.request.get(`/api/v1/groups/${groupId}/lessons?month=${month}`, { headers })
+        ).json()) as Grid,
+      );
+    }
+    const past = grids
+      .flatMap((grid) => grid.lessons)
       .filter((l) => l.date < today)
       .sort((a, b) => a.date.localeCompare(b.date));
-    const membershipId = grid.members[0]!.membershipId;
+    expect(past.length).toBeGreaterThan(0);
+    const membershipId = grids[grids.length - 1]!.members[0]!.membershipId;
     const marked = await page.request.put(`/api/v1/lessons/${past[0]!.id}/attendance`, {
       headers,
       data: { marks: [{ membershipId, status: "PRESENT" }] },
@@ -268,8 +278,9 @@ test.describe("course syllabus (A-137)", () => {
     await expect(card.getByTestId("today-suggested-topic")).toHaveCount(0);
     await expect(card).toContainText("Greetings");
 
-    // The lesson topic dialog in the grid lists the syllabus topics.
-    await page.goto(`/en/groups/${groupId}`);
+    // The lesson topic dialog in the grid lists the syllabus topics. The grid opens on the
+    // month of the lesson that took the first topic, which may be last month.
+    await page.goto(`/en/groups/${groupId}?month=${past[0]!.date.slice(0, 7)}`);
     await page.getByTestId("attendance-grid").locator("button[title*='Alphabet']").click();
     const topicDialog = page.getByTestId("topic-dialog");
     await expect(topicDialog).toBeVisible();

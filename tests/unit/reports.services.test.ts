@@ -3,7 +3,7 @@
  * member imports, and the seven reports. Rows carry a run-specific tag and are
  * removed at the end.
  */
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
 import { DEFAULT_ROLE_PERMISSIONS } from "@/lib/rbac/default-roles";
 import { leaveReasonUpdateSchema } from "@/lib/validation/reports";
@@ -531,7 +531,7 @@ describe("students report", () => {
       take: 2,
     });
     expect(lessons).toHaveLength(2);
-    const [l1, l2] = lessons as unknown as [{ id: string }, { id: string }];
+    const [l1, l2] = lessons as unknown as [{ id: string }, { id: string; date: Date }];
     const dave = await addMember(ceo, groupA, {
       newStudent: { fullName: `${TAG} Dave`, phone: phone(14) },
       joinedAt: MONTH_START,
@@ -543,7 +543,13 @@ describe("students report", () => {
     await markAttendance(ceo, l2.id, [{ membershipId: dave.id, status: "ABSENT" }]);
     await setGrades(ceo, l1.id, [{ membershipId: dave.id, score: 80 }]);
     await setGrades(ceo, l2.id, [{ membershipId: dave.id, score: 60 }]);
-    const report = await getStudentsReport(ceo, { branchId: branchA, groupId: groupA });
+    // The report counts lessons up to today, and in the first days of a month the
+    // group's second lesson is still ahead: the report is read on the day after it.
+    vi.useFakeTimers({ toFake: ["Date"], now: new Date(l2.date.getTime() + 36 * 60 * 60 * 1000) });
+    const report = await getStudentsReport(ceo, {
+      branchId: branchA,
+      groupId: groupA,
+    }).finally(() => vi.useRealTimers());
     expect(report.from).toBe(MONTH_START);
     const row = report.attendance.rows.find((r) => r.groupId === groupA);
     expect(row).toMatchObject({
