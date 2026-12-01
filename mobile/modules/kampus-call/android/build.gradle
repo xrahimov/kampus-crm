@@ -13,3 +13,8 @@ android {
     versionName '1.0.0'
   }
 }
+
+dependencies {
+  // React Native's own classes: the lesson's headless task (LessonTask.kt).
+  implementation 'com.facebook.react:react-android'
+}

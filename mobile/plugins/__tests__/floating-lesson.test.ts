@@ -111,6 +111,14 @@ describe("the room's clocks behind other apps on Android", () => {
     expect(kotlin.slice(kotlin.indexOf("OnDestroy {"))).toContain("LessonTask.stop()");
   });
 
+  it("the module is built with React Native's classes, which the task is made of", () => {
+    // Without this line the Kotlin does not compile; only a device build would say so.
+    expect(task).toContain("import com.facebook.react.jstasks.HeadlessJsTaskContext");
+    expect(read("modules/kampus-call/android/build.gradle")).toContain(
+      "implementation 'com.facebook.react:react-android'",
+    );
+  });
+
   it("has no time limit and may start while the app is in front", () => {
     expect(task).toContain("HeadlessJsTaskConfig(KEY, Arguments.createMap(), 0, true)");
   });
