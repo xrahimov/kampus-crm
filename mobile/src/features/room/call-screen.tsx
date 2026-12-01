@@ -33,6 +33,7 @@ import {
   Keyboard,
   KeyboardAvoidingView,
   Linking,
+  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -193,6 +194,8 @@ export function CallScreen({
     floatingLesson.watch(!ownScreen, floatName);
   }, [ownScreen, floatName]);
   useEffect(() => () => floatingLesson.watch(false, ""), []);
+  // An iPad keeps the window's switch in another place of its Settings than an iPhone.
+  const onTablet = Platform.OS === "ios" && Platform.isPad;
 
   // Chat lines count as read while the chat is open.
   useEffect(() => {
@@ -531,7 +534,7 @@ export function CallScreen({
             testID="window-missed"
           >
             {windowMissed.why === "setting"
-              ? tm("windowOff")
+              ? tm(onTablet ? "windowOffTablet" : "windowOff")
               : tm("windowFailed", { detail: windowMissed.detail })}
           </Banner>
         ) : null}

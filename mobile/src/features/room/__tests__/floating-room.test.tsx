@@ -1,5 +1,5 @@
 import { act, fireEvent, screen } from "@testing-library/react-native";
-import { Linking } from "react-native";
+import { Linking, Platform } from "react-native";
 
 import { floatingLesson } from "@/features/room/platform";
 import { fakeEngine, peer, renderRoom, stream, type Stream } from "@/features/room/test-support";
@@ -237,10 +237,23 @@ describe("the lesson over other apps", () => {
     await fireEvent.press(screen.getByTestId("window-missed-action"));
     expect(open).toHaveBeenCalledTimes(1);
 
+    expect(screen.getByText(/then General, then Picture in Picture/)).toBeTruthy();
+
     // The next time the window opens, the notice has nothing left to say.
     await act(async () => mockWindow.say?.({ ...MISSED, started: true }));
     expect(screen.queryByTestId("window-missed")).toBeNull();
     open.mockRestore();
+  });
+
+  it("names an iPad's own way to the switch", async () => {
+    const pad = jest.spyOn(Platform as unknown as { isPad: boolean }, "isPad", "get");
+    pad.mockReturnValue(true);
+    const engine = fakeEngine("STUDENT", [peer("t", "Demo Teacher", { role: "HOST" })]);
+    await renderRoom(engine);
+    await screen.findByTestId("call-room");
+    await act(async () => mockWindow.say?.(MISSED));
+    expect(screen.getByText(/Multitasking & Gestures/)).toBeTruthy();
+    pad.mockRestore();
   });
 
   it("passes on the phone's own reason when the fault is not the person's switch", async () => {

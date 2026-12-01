@@ -22,11 +22,12 @@ public final class KampusCallModule: Module {
     // Watches what the phone does with the lesson's small window while a lesson
     // is open (A-277), and writes the person's name on the window for the time
     // their camera is off. `on` false ends the watching.
-    AsyncFunction("watchWindow") { (on: Bool, name: String) in
-      self.window.tell = { [weak self] report in
-        self?.sendEvent("onWindow", report)
+    AsyncFunction("watchWindow") { [weak self] (on: Bool, name: String) in
+      guard let module = self else { return }
+      module.window.tell = { [weak module] report in
+        module?.sendEvent("onWindow", report)
       }
-      self.window.watch(on: on, name: name)
+      module.window.watch(on: on, name: name)
     }
     .runOnQueue(.main)
 
@@ -118,6 +119,9 @@ final class LessonWindowWatch: NSObject, AVPictureInPictureControllerDelegate {
       self, selector: #selector(left), name: UIApplication.didEnterBackgroundNotification,
       object: nil)
     center.addObserver(
+      self, selector: #selector(back), name: UIApplication.didBecomeActiveNotification,
+      object: nil)
+    center.addObserver(
       self, selector: #selector(lockedNow),
       name: UIApplication.protectedDataWillBecomeUnavailableNotification, object: nil)
   }
@@ -135,6 +139,18 @@ final class LessonWindowWatch: NSObject, AVPictureInPictureControllerDelegate {
     locked = false
     prepare()
     possible = controller?.isPictureInPicturePossible ?? false
+  }
+
+  /**
+   * The app has the screen again. The library closes the window half a second
+   * after the app starts coming forward, which iOS ignores when the app is not
+   * yet active by then (seen coming straight from another app): the window then
+   * stayed on top of the lesson. Closing it here, once the app is active, is
+   * what the library meant.
+   */
+  @objc private func back() {
+    guard on, let controller = controller, controller.isPictureInPictureActive else { return }
+    controller.stopPictureInPicture()
   }
 
   /** A locked phone shows no window and that is not a fault. */
