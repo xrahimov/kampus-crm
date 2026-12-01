@@ -114,15 +114,22 @@ test.describe("course syllabus (A-137)", () => {
     await expect(page.getByTestId("syllabus-topic")).toHaveCount(3);
 
     // Marking attendance on a past lesson gives it the first topic.
-    const grid = (await (
-      await page.request.get(`/api/v1/groups/${groupId}/lessons?month=${today.slice(0, 7)}`, {
-        headers,
-      })
-    ).json()) as Grid;
-    const past = grid.lessons
+    // The group began a week ago: in the first days of a month its past lessons are last month's.
+    const months = [...new Set([shift(today, -7), today].map((day) => day.slice(0, 7)))];
+    const grids: Grid[] = [];
+    for (const month of months) {
+      grids.push(
+        (await (
+          await page.request.get(`/api/v1/groups/${groupId}/lessons?month=${month}`, { headers })
+        ).json()) as Grid,
+      );
+    }
+    const past = grids
+      .flatMap((grid) => grid.lessons)
       .filter((l) => l.date < today)
       .sort((a, b) => a.date.localeCompare(b.date));
-    const membershipId = grid.members[0]!.membershipId;
+    expect(past.length).toBeGreaterThan(0);
+    const membershipId = grids[grids.length - 1]!.members[0]!.membershipId;
     const marked = await page.request.put(`/api/v1/lessons/${past[0]!.id}/attendance`, {
       headers,
       data: { marks: [{ membershipId, status: "PRESENT" }] },
