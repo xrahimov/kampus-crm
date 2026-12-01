@@ -415,6 +415,11 @@ mobile/
   `OnDestroy`; `index.ts` registers a task under that name that never settles. Anything else that
   must tick behind another app during a lesson gets this for free; outside a lesson timers still
   stop, as React Native intends.
+- **A sync request has a time limit (A-275).** The call engine is the site's
+  (`src/lib/video/call-engine.ts`) and sends the next sync only after the last one answered.
+  `within(SYNC_LIMIT_MS, …)` gives a request up after six seconds, aborts it and lets the usual
+  retry run; the limit is under half of the server's `PEER_TIMEOUT_MS` so that a second try fits.
+  On the Android emulator a hung request used to silence the phone for about twenty seconds.
 - **Finding what is missing.** The last sweep listed every `route.ts` under `src/app/api/v1` with
   its methods and looked for each path's last fixed part in `mobile/src`: a call nobody names is a
   feature the app lacks. Worth repeating after the site gains a feature.
