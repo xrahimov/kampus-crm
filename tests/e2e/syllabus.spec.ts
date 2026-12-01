@@ -275,8 +275,9 @@ test.describe("course syllabus (A-137)", () => {
     await expect(card.getByTestId("today-suggested-topic")).toHaveCount(0);
     await expect(card).toContainText("Greetings");
 
-    // The lesson topic dialog in the grid lists the syllabus topics.
-    await page.goto(`/en/groups/${groupId}`);
+    // The lesson topic dialog in the grid lists the syllabus topics. The grid opens on the
+    // month of the lesson that took the first topic, which may be last month.
+    await page.goto(`/en/groups/${groupId}?month=${past[0]!.date.slice(0, 7)}`);
     await page.getByTestId("attendance-grid").locator("button[title*='Alphabet']").click();
     const topicDialog = page.getByTestId("topic-dialog");
     await expect(topicDialog).toBeVisible();
