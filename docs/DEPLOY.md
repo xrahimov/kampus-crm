@@ -204,8 +204,11 @@ A-201) has no migration and no setting. Two things to know after it:
   on an `https` address (the live site is one). Nothing on the server switches it
   on or off; a person can switch it off for the site in the browser.
 
-A lesson that floats over other apps as a small window (A-275) is in the app alone and reaches
-people with its next build: no server update, no migration, no setting.
+A lesson that floats over other apps as a small window (A-275) is in the app and reaches people
+with its next build: no migration, no setting. One line of it is also the site's: the lesson
+room in a browser now gives up a request to the server that got no answer in six seconds and asks
+again, where it used to wait for as long as the browser did. That part arrives with the next
+server update and needs nothing else.
 
 The shortcuts for Siri and for Android's home screen (A-273) and the functions for Gemini (A-274)
 are in the app and reach people with its next build. The update that carries them has no migration
