@@ -6723,6 +6723,7 @@
       "startLessonAbout": "Kampusda hozirgi yoki keyingi darsingizni ochadi.",
       "homework": "Uy vazifam",
       "homeworkAbout": "Qanday uy vazifalari kutayotganini yoki nechta javob tekshirilishi kerakligini aytadi.",
+      "functionsAbout": "Keyingi darsni so'rash, uni ochish va qaysi uy vazifasi kutayotganini eshitish.",
       "say": {
         "signedOut": "Avval Kampusni ochib, tizimga kiring.",
         "stale": "Darslaringizni tekshirishi uchun Kampusni bir marta oching.",

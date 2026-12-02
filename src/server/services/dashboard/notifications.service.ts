@@ -4,7 +4,8 @@ import type { Page } from "@/lib/validation/common";
 import type { MarkReadInput, NotificationsQuery } from "@/lib/validation/dashboard";
 import { prisma, type DbClient } from "@/server/db/prisma";
 import type { Actor } from "@/server/rbac/authorize";
-import { organizationOfBranch } from "@/server/services/settings/shared";
+import { isAppError } from "@/server/errors/app-error";
+import { organizationOfBranch, prismaCode } from "@/server/services/settings/shared";
 import { membershipBalances } from "@/server/services/students/balances";
 
 /* EXP §11 bell: in-app notifications for staff (A-97). */
@@ -137,6 +138,26 @@ export async function markRead(
  * the branch staff and a debtor count for whoever takes payments. Keyed by day,
  * so a second run adds nothing.
  */
+/**
+ * One notice of the daily job. The job reads every branch and every staff
+ * member first and writes afterwards, so a branch or a person removed in
+ * between (rare on a server, common when test files share one database) made
+ * the whole run fail: a vanished branch is skipped, and a recipient that
+ * vanished is noticed by its foreign key, after which the recipients are read
+ * again once. The job runs outside a transaction, so a second try is possible.
+ */
+async function daily(db: DbClient, input: Parameters<typeof notifyUsers>[1]): Promise<number> {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      return await notifyUsers(db, input);
+    } catch (error) {
+      if (isAppError(error) && error.code === "NOT_FOUND") return 0;
+      if (prismaCode(error) === "P2003" && attempt === 0) continue;
+      throw error;
+    }
+  }
+}
+
 export async function runDailyNotifications(
   db: DbClient,
   todayIso: string,
@@ -155,7 +176,7 @@ export async function runDailyNotifications(
       AND EXTRACT(MONTH FROM "birthDate") = ${month}
       AND EXTRACT(DAY FROM "birthDate") = ${day}`;
   for (const s of birthdays) {
-    created += await notifyUsers(db, {
+    created += await daily(db, {
       kind: "BIRTHDAY",
       params: { name: s.fullName, day: todayIso, year },
       href: `/students/${s.id}`,
@@ -180,7 +201,7 @@ export async function runDailyNotifications(
     debtorsByBranch.set(m.group.branchId, set);
   }
   for (const [branchId, students] of debtorsByBranch) {
-    created += await notifyUsers(db, {
+    created += await daily(db, {
       kind: "DEBTORS",
       params: { count: students.size, day: todayIso, marker },
       href: "/debts",

@@ -6723,6 +6723,7 @@
       "startLessonAbout": "Opens your current or next lesson in Kampus.",
       "homework": "My homework",
       "homeworkAbout": "Says what homework is waiting, or how many answers wait to be checked.",
+      "functionsAbout": "Ask for your next lesson, open it, and hear which homework is waiting.",
       "say": {
         "signedOut": "Open Kampus and sign in first.",
         "stale": "Open Kampus once so it can check your lessons.",
