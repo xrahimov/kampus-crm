@@ -211,6 +211,8 @@ The site has it from that update; the app has it from its next build, and an app
 keeps working against the updated server without the new menu. A message removed from a chat stays
 in the database with who removed it and when; nothing deletes it.
 
+The Gemini functions file's line for people (A-278) is in the Android app only: nothing for the server.
+
 The iPhone's floating window in every lesson, and the notice when the phone does not open it
 (A-277), are in the app only and reach people with its next build: nothing for the server.
 

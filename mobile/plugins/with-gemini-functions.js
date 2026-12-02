@@ -102,12 +102,36 @@ function escapeXml(text) {
     .replace(/'/g, "&apos;");
 }
 
-/** What the app is for, in the words an assistant reads before it chooses a function. */
+/** The name of the string that says, to a person, what the app's functions are for. */
+const SHOWN = "kampus_functions_display_description";
+
+/**
+ * What the app is for, in the words an assistant reads before it chooses a
+ * function (`instructions`), and a line a person may read in the assistant's
+ * list of connected apps (`displayDescription`, a string resource so that it
+ * can be translated). Google Play refuses a bundle whose file has no
+ * `displayDescription` or an empty one (seen with `kampus-play-24`, A-278).
+ */
 function appMetadata(instructions) {
   return `<?xml version="1.0" encoding="utf-8"?>
 <AppFunctionAppMetadata
     xmlns:appfn="http://schemas.android.com/apk/androidx.appfunctions"
-    appfn:instructions="${escapeXml(instructions)}" />
+    appfn:instructions="${escapeXml(instructions)}"
+    appfn:displayDescription="@string/${SHOWN}" />
+`;
+}
+
+/** An Android string resource: apostrophes and quotes need a backslash there. */
+function shownStrings(text) {
+  const escaped = text
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/'/g, "\\'")
+    .replace(/"/g, '\\"');
+  return `<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="${SHOWN}">${escaped}</string>
+</resources>
 `;
 }
 
@@ -146,8 +170,14 @@ function declareService(application) {
   return application;
 }
 
-/** @param instructions one English sentence saying what the app is for. */
-module.exports = function withGeminiFunctions(config, { instructions }) {
+/**
+ * @param instructions one English sentence saying what the app is for.
+ * @param shown the line a person reads, per language; English is the default.
+ */
+module.exports = function withGeminiFunctions(config, { instructions, shown }) {
+  if (!shown || !shown.en || !shown.en.trim()) {
+    throw new Error("with-gemini-functions: an English display description is required");
+  }
   config = withAppBuildGradle(config, (mod) => {
     mod.modResults.contents = addLibrary(mod.modResults.contents);
     return mod;
@@ -179,6 +209,15 @@ module.exports = function withGeminiFunctions(config, { instructions }) {
         path.join(main, "res/xml/kampus_app_metadata.xml"),
         appMetadata(instructions),
       );
+      for (const [locale, text] of Object.entries(shown)) {
+        if (!text || !text.trim()) continue;
+        const folder = locale === "en" ? "values" : `values-b+${locale}`;
+        fs.mkdirSync(path.join(main, "res", folder), { recursive: true });
+        fs.writeFileSync(
+          path.join(main, "res", folder, "kampus_functions_strings.xml"),
+          shownStrings(text),
+        );
+      }
       return mod;
     },
   ]);
@@ -186,6 +225,8 @@ module.exports = function withGeminiFunctions(config, { instructions }) {
 module.exports.addLibrary = addLibrary;
 module.exports.addMemory = addMemory;
 module.exports.appMetadata = appMetadata;
+module.exports.shownStrings = shownStrings;
+module.exports.SHOWN = SHOWN;
 module.exports.declareService = declareService;
 module.exports.SERVICE = SERVICE;
 module.exports.PACKAGE = PACKAGE;

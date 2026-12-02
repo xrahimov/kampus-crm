@@ -44,6 +44,8 @@ interface ShortcutWords {
   startLessonAbout: string;
   homework: string;
   homeworkAbout: string;
+  /** What the app's functions do, as the assistant's list shows it to a person (A-278). */
+  functionsAbout: string;
   say: Record<string, string>;
 }
 const SHORTCUT_WORDS = {
@@ -234,7 +236,17 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
       },
     ],
     // What Gemini can ask the app for on Android 16 and later (A-274).
-    ["./plugins/with-gemini-functions", { instructions: GEMINI_ABOUT }],
+    [
+      "./plugins/with-gemini-functions",
+      {
+        instructions: GEMINI_ABOUT,
+        shown: {
+          en: SHORTCUT_WORDS.en.functionsAbout,
+          ru: SHORTCUT_WORDS.ru.functionsAbout,
+          uz: SHORTCUT_WORDS.uz.functionsAbout,
+        },
+      },
+    ],
     [
       "expo-splash-screen",
       {

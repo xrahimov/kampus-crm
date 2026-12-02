@@ -16,7 +16,7 @@ notes), A-218 (the teacher's course plan, coins and tests of a group), A-219 (a 
 by topic, comments on students and history), A-220 (Students for teachers: the list and one
 student's page), A-221 (announcements), A-222 (the whiteboard saved from the app), A-223
 (screen sharing from an iPhone or iPad), A-224 (glass and smooth motion), A-275 (a lesson
-that floats over other apps), A-276 (report, hide and remove in a group's chat) and A-277 (the iPhone's floating window in every lesson, with a notice when the phone does not open it).
+that floats over other apps), A-276 (report, hide and remove in a group's chat) A-277 (the iPhone's floating window in every lesson, with a notice when the phone does not open it) and A-278 (the Gemini functions file gets a line for people, which Google Play demands).
 
 Why React Native and not the site in a wrapper: kai's choice on 2026-11-23 ("rewrite it in react
 native"), with two requirements said the same day: one code base in the end, and teachers must be
@@ -383,6 +383,11 @@ mobile/
   (`res/xml/kampus_shortcuts.xml`), each a link `kampus://shortcut/<wish>`; a fourth shortcut is
   one more line in `SHORTCUTS` there and in `targets.ts`. A screen a person reaches by hand calls
   `useDonation` so the iPhone learns the hour.
+- **A line for people in the Gemini functions file (A-278).** Google Play refuses a bundle whose
+  `res/xml/kampus_app_metadata.xml` has no non-empty `appfn:displayDescription` (found with
+  `kampus-play-24`). `appMetadata()` in `plugins/with-gemini-functions.js` now writes it as
+  `@string/kampus_functions_display_description`, and the plugin writes that string into
+  `res/values`, `values-b+ru` and `values-b+uz` from `mobile.shortcuts.functionsAbout`.
 - **Functions for Gemini (A-274).** The Kotlin is `plugins/gemini/KampusFunctions.kt`, copied into
   the generated project's app module by `plugins/with-gemini-functions.js`, which also adds Google's
   library `androidx.appfunctions`, its code generator (KSP) and the service's manifest entry. The
@@ -452,7 +457,7 @@ mobile/
 - **Finding what is missing.** The last sweep listed every `route.ts` under `src/app/api/v1` with
   its methods and looked for each path's last fixed part in `mobile/src`: a call nobody names is a
   feature the app lacks. Worth repeating after the site gains a feature.
-  Next free number: A-278.
+  Next free number: A-279.
 - **Finance and payroll (A-237).** `src/features/finance/` and `src/api/office-finance.ts`.
   `FinanceScreen` is the site's Finance page; `EntriesScreen` the entries of a kind or of a
   category (`entries-routes.tsx` reads which from the address), with `EntrySheet`, the site's one

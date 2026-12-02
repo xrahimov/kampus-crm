@@ -1,5 +1,9 @@
 import { staffSnapshot } from "@/features/shortcuts/snapshot";
 
+import en from "../../../messages/en.json";
+import ru from "../../../messages/ru.json";
+import uz from "../../../messages/uz.json";
+
 // Node's own file reading, typed here because the app's code has no Node types.
 declare const __dirname: string;
 // eslint-disable-next-line @typescript-eslint/no-require-imports
@@ -16,6 +20,8 @@ const plugin = require("../with-gemini-functions") as {
   addLibrary: (gradle: string) => string;
   addMemory: (jvmargs: string) => string;
   appMetadata: (instructions: string) => string;
+  shownStrings: (text: string) => string;
+  SHOWN: string;
   declareService: (application: Application) => Application;
   SERVICE: string;
   PACKAGE: string;
@@ -123,6 +129,27 @@ describe("the manifest", () => {
     expect(plugin.appMetadata(`A centre's "app" & more`)).toContain(
       `appfn:instructions="A centre&apos;s &quot;app&quot; &amp; more"`,
     );
+  });
+
+  it("also gives a line for people, as a string, because Google Play refuses a file without one", () => {
+    const xml = plugin.appMetadata("Kampus is an app.");
+    expect(xml).toContain(`appfn:displayDescription="@string/${plugin.SHOWN}"`);
+    expect(xml).toContain('appfn:instructions="Kampus is an app."');
+  });
+
+  it("writes that line as an Android string, with the marks Android needs escaped", () => {
+    const xml = plugin.shownStrings(`Today's "lesson" & <homework>`);
+    expect(xml).toContain(
+      `<string name="${plugin.SHOWN}">Today\\'s \\"lesson\\" &amp; &lt;homework></string>`,
+    );
+  });
+
+  it("has a non-empty line in every language of the app", () => {
+    for (const messages of [en, ru, uz]) {
+      const line = (messages as { mobile: { shortcuts: { functionsAbout: string } } }).mobile
+        .shortcuts.functionsAbout;
+      expect(line.trim().length).toBeGreaterThan(10);
+    }
   });
 });
 
