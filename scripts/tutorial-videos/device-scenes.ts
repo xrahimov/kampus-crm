@@ -180,7 +180,7 @@ const IOS_CSS = `
   .ios .ghost { height: 10px; border-radius: 5px; background: #e3e3e8; flex: 1; max-width: 150px; }
   .ios .ghost-mark { width: 30px; height: 30px; border-radius: 7px; background: #dcdce2; flex: none; }
   .ask { position: absolute; left: 50%; top: 50%; width: 274px; transform: translate(-50%, -50%); border-radius: 14px;
-    background: rgb(246 246 248 / .97); color: #14161f; text-align: center; overflow: hidden; }
+    background: #f2f2f6; color: #14161f; text-align: center; overflow: hidden; }
   .ask b { display: block; padding: 18px 16px 4px; font-size: 17px; line-height: 1.25; }
   .ask p { margin: 0; padding: 0 16px 16px; font-size: 13px; line-height: 1.3; }
   .ask .answers { display: flex; border-top: 1px solid #d0d0d5; }
