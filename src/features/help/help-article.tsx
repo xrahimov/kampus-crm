@@ -4,12 +4,12 @@ import { getTranslations } from "next-intl/server";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 
-import type { HelpArticleSpec, HelpSectionSpec } from "./catalog";
+import { HELP_AUDIENCES, type HelpArticleSpec, type HelpSectionSpec } from "./catalog";
 import type { HelpArticleText, HelpBlock, HelpContent, HelpSectionText } from "./content";
 import { HelpMarkup } from "./help-markup";
 import { HelpScreenshot } from "./help-screenshot";
 import { HelpVideo } from "./help-video";
-import { helpVideoSrc, helpVideoText, type HelpVideoId } from "./videos";
+import { helpVideoSrc, helpVideoText, isUprightHelpVideo, type HelpVideoId } from "./videos";
 
 type AnyArticleText = HelpArticleText<HelpArticleSpec["id"]>;
 
@@ -50,7 +50,8 @@ function Block({ block }: { block: HelpBlock }) {
 /**
  * One manual article: the sections in order with their screenshots, a sticky
  * "on this page" list on wide screens, and previous / next links. Used inside
- * the app (`/help/<slug>`) and on the student's page (`/class/<token>/help`).
+ * the app (`/help/<slug>`), on the student's page (`/class/<token>/help`) and
+ * at `/microphone`, which anyone may open (A-280).
  */
 export async function HelpArticle({
   locale,
@@ -66,8 +67,8 @@ export async function HelpArticle({
   content: HelpContent;
   /** The how-to videos that exist in this language on this server (A-199). */
   videos?: ReadonlySet<HelpVideoId>;
-  /** Where "All manuals" goes. */
-  homeHref: string;
+  /** Where "All manuals" goes; a page that stands alone (A-280) has no such link. */
+  homeHref?: string;
   previous?: { href: string; title: string };
   next?: { href: string; title: string };
 }) {
@@ -78,15 +79,21 @@ export async function HelpArticle({
     ...s,
     text: texts[s.id]!,
   }));
-  const audiences = spec.audiences.map((a) => content.audiences[a].title).join(", ");
+  // An article for every reader (A-280) says so instead of listing all six.
+  const audiences =
+    spec.audiences.length === HELP_AUDIENCES.length
+      ? null
+      : spec.audiences.map((a) => content.audiences[a].title).join(", ");
 
   return (
     <div className="space-y-6" data-testid="help-article">
-      <Button asChild variant="ghost" size="sm" className="-ml-2">
-        <Link href={homeHref}>
-          <ArrowLeft /> {t("allManuals")}
-        </Link>
-      </Button>
+      {homeHref && (
+        <Button asChild variant="ghost" size="sm" className="-ml-2">
+          <Link href={homeHref}>
+            <ArrowLeft /> {t("allManuals")}
+          </Link>
+        </Button>
+      )}
 
       <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-10">
         <article className="min-w-0 max-w-3xl">
@@ -94,7 +101,7 @@ export async function HelpArticle({
             <h1 className="text-3xl font-semibold tracking-tight">{text.title}</h1>
             <p className="mt-2 text-base text-muted-foreground">{text.summary}</p>
             <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
-              <span>{t("writtenFor", { roles: audiences })}</span>
+              <span>{audiences ? t("writtenFor", { roles: audiences }) : t("writtenForAll")}</span>
               {spec.path && (
                 <Link
                   href={spec.path}
@@ -121,6 +128,7 @@ export async function HelpArticle({
                     title={helpVideoText(locale, section.video).title}
                     note={helpVideoText(locale, section.video).note}
                     label={t("video")}
+                    upright={isUprightHelpVideo(section.video)}
                   />
                 )}
                 {section.screenshot && (

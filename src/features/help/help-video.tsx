@@ -17,6 +17,7 @@ export function HelpVideo({
   note,
   label,
   compact = false,
+  upright = false,
   className,
 }: {
   src: string;
@@ -25,6 +26,8 @@ export function HelpVideo({
   /** "Video" in the reader's language; read out and shown with the title. */
   label: string;
   compact?: boolean;
+  /** A video recorded upright, like a phone's screen (A-280): played no taller than the window. */
+  upright?: boolean;
   className?: string;
 }) {
   const [playing, setPlaying] = useState(false);
@@ -34,7 +37,10 @@ export function HelpVideo({
       controls
       autoPlay
       playsInline
-      className="block aspect-video w-full bg-black"
+      className={cn(
+        "block bg-black",
+        upright ? "mx-auto aspect-[9/16] h-[min(78vh,40rem)]" : "aspect-video w-full",
+      )}
       data-testid="help-video-player"
     />
   );
@@ -46,7 +52,7 @@ export function HelpVideo({
         data-testid="help-video"
       >
         {playing ? (
-          player
+          <div className="bg-black">{player}</div>
         ) : (
           <button
             type="button"
@@ -73,7 +79,7 @@ export function HelpVideo({
       data-testid="help-video"
     >
       {playing ? (
-        player
+        <div className="bg-black">{player}</div>
       ) : (
         <button
           type="button"

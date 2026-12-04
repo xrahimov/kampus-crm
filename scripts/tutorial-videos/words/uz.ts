@@ -404,6 +404,124 @@ export const uz: Words = {
         key: "Unga API kalit kerak: u bir marta “{nav.settings}” → “{settings.nav.integrations}” bo‘limida kiritiladi. Yordamchi faqat o‘qiydi, hech narsani o‘zgartirmaydi; o‘quvchilar va ota-onalar uni ko‘rmaydi.",
       },
     },
+    /* Mikrofon va kamera (A-280): telefon haqidagi ikkita video tik, yozuvlari 160 belgigacha. */
+    "mic-iphone": {
+      title: "iPhone va iPadda mikrofon va kamera",
+      note: "Kampus ilovasi yoki Safari sizni eshitmasa yoki ko‘rmasa, ikkita tugma qayerda.",
+      steps: {
+        ask: "Darsni birinchi marta ochganingizda iPhone yoki iPad mikrofon, keyin kamera haqida so‘raydi. Ikkalasida ham ruxsat bering.",
+        blocked:
+          "Bir marta «yo‘q» deyilgan bo‘lsa, u qayta so‘ramaydi. Kampus nima taqiqlanganini yozadi. “{mobile.room.openSettings}” tugmasini bosing.",
+        switches: "Sozlamalarda Kampus sahifasi ochiladi. Mikrofon va Kamera tugmalarini yoqing.",
+        path: "Boshqa sahifa ochilsa, uni o‘zingiz toping: Sozlamalar, keyin Ilovalar, keyin Kampus.",
+        back: "Kampusga qayting va darsni qayta oching. Tasviringiz joyida, mikrofon belgisi esa endi ustiga chizilmagan.",
+        safari:
+          "Ilovasiz, Safari’da: Sozlamalar, Ilovalar, Safari. Veb-saytlar sozlamalarida Kamera va Mikrofon uchun So‘rash yoki Ruxsat berishni tanlang.",
+        call: "Telefon qo‘ng‘irog‘i, Siri yoki budilnik davom etguncha mikrofonni olib qo‘yadi. Kampusga qayting, ovoz qaytadi.",
+      },
+    },
+    "mic-android": {
+      title: "Androidda mikrofon va kamera",
+      note: "Kampus ilovasi va Chrome uchun ruxsat qayerda.",
+      steps: {
+        ask: "Darsni birinchi marta ochganingizda Android mikrofon, keyin kamera haqida so‘raydi. Ikkalasida ham «Ilovadan foydalanilganda» ni tanlang.",
+        blocked:
+          "Bir marta «yo‘q» deyilgan bo‘lsa, Kampus nima taqiqlanganini yozadi. “{mobile.room.openSettings}” tugmasini bosing.",
+        info: "Kampusning «Ilova haqida» sahifasi ochiladi. «Ruxsatlar» ni, keyin «Mikrofon» ni bosing.",
+        allow:
+          "«Faqat ilovadan foydalanilganda ruxsat berilsin» ni tanlang. Kamera uchun ham shunday qiling.",
+        back: "Kampusga qayting va darsni qayta oching. Tasviringiz joyida, mikrofon belgisi esa endi ustiga chizilmagan.",
+        panel:
+          "Hali ham ovoz yo‘qmi? Yuqori panelni ikki marta pastga torting. Mikrofonga va kameraga ruxsat tugmalari yoniq bo‘lishi kerak.",
+        chrome:
+          "Ilovasiz, Chrome’da: manzilning chap tomonidagi belgini, keyin «Ruxsatlar» ni bosing va Mikrofon hamda Kamerani yoqing.",
+      },
+    },
+    "mic-computer": {
+      title: "Kompyuterda mikrofon va kamera",
+      note: "Brauzerning manzil yonidagi ruxsati hamda Windows va Mac sozlamalari.",
+      steps: {
+        ask: "Darsni birinchi marta ochganingizda brauzer manzil ostida so‘raydi. Saytga kirganda ruxsat berishni bosing.",
+        blocked:
+          "Qachondir «Bloklash» ni bosgan bo‘lsangiz, dars mikrofon yoki kamera yo‘qligini yozadi. Manzilning chap tomonidagi belgini bosing.",
+        site: "Shu sayt uchun Mikrofon va Kamerani yoqing.",
+        reload:
+          "So‘ng sahifani yangilang. Tasviringiz joyida, gapirganingizda uning atrofida ramka yonadi.",
+        others:
+          "Mac’dagi Safari’da xuddi shu tugmalar Safari menyusida, shu veb-sayt sozlamalarida. Firefox’da manzil yonidagi belgini bosing va «Bloklangan» ni olib tashlang.",
+        windows:
+          "Windows’da hali ham yo‘qmi? Parametrlar, Maxfiylik va himoya, Mikrofon bo‘limini oching va oddiy dasturlarga ruxsatni yoqing. Kamera bo‘limida ham shunday.",
+        mac: "Mac’da: Tizim sozlamalari, Maxfiylik va xavfsizlik, Mikrofon. Brauzeringizni yoqing, Kamera bo‘limida ham shunday qiling va brauzerni qayta oching.",
+        last: "Tasvir qora bo‘lib qolsa, kameradan foydalanayotgan boshqa dasturlarni, masalan Zoom yoki Teamsni yoping va noutbukdagi mikrofon tugmasini tekshiring.",
+      },
+    },
+  },
+  /**
+   * Mikrofon va kamera haqidagi videolarning chizilgan ekranlaridagi so‘zlar
+   * (A-280). Windows va Mac o‘zbekchada kam uchraydi, shuning uchun ularning
+   * tugmalari ruscha yozilgan, ko‘pchilik kompyuterlardagi kabi.
+   */
+  screens: {
+    settings: "Sozlamalar",
+    apps: "Ilovalar",
+    search: "Qidirish",
+    general: "Asosiy",
+    privacy: "Maxfiylik va xavfsizlik",
+    screenTime: "Ekran vaqti",
+    microphone: "Mikrofon",
+    camera: "Kamera",
+    notifications: "Bildirishnomalar",
+    iosAskMic: "“Kampus” mikrofondan foydalanmoqchi",
+    iosDeny: "Ruxsat bermaslik",
+    iosAllow: "Ruxsat berish",
+    iosAccess: "Kampusga ruxsat berish",
+    websites: "Veb-saytlar uchun sozlamalar",
+    ask: "So‘rash",
+    call: "Qo‘ng‘iroq",
+    andAskMic: "Kampus ilovasiga audio yozib olishga ruxsat berilsinmi?",
+    andWhile: "Ilovadan foydalanilganda",
+    andOnce: "Faqat shu safar",
+    andDeny: "Ruxsat berilmasin",
+    appInfo: "Ilova haqida",
+    open: "Ochish",
+    uninstall: "O‘chirib tashlash",
+    forceStop: "Majburiy to‘xtatish",
+    permissions: "Ruxsatlar",
+    storage: "Xotira",
+    allowed: "Ruxsat berilgan",
+    notAllowed: "Ruxsat berilmagan",
+    noneAllowed: "Hech qanday ruxsat berilmagan",
+    micPermission: "Mikrofon ruxsati",
+    andAllowWhile: "Faqat ilovadan foydalanilganda ruxsat berilsin",
+    andAskEvery: "Har safar so‘ralsin",
+    internet: "Internet",
+    flashlight: "Fonar",
+    micAccess: "Mikrofonga ruxsat",
+    cameraAccess: "Kameraga ruxsat",
+    wants: "kampus.center quyidagilarga ruxsat so‘ramoqda:",
+    useMic: "Mikrofondan foydalanish",
+    useCamera: "Kameradan foydalanish",
+    allowVisiting: "Saytga kirganda ruxsat berish",
+    allowOnce: "Bu safar ruxsat berish",
+    never: "Hech qachon ruxsat bermaslik",
+    secure: "Ulanish xavfsiz",
+    siteSettings: "Sayt sozlamalari",
+    safariMenu: "Safari → kampus.center uchun sozlamalar…",
+    firefox: "Firefox: manzil yonidagi belgi",
+    blocked: "Bloklangan",
+    winSettings: "Параметры",
+    winPrivacy: "Конфиденциальность и защита",
+    winSystem: "Система",
+    winMicAccess: "Доступ к микрофону",
+    winApps: "Разрешить приложениям доступ к микрофону",
+    winDesktop: "Разрешить классическим приложениям доступ к микрофону",
+    macSettings: "Системные настройки",
+    macSound: "Звук",
+    macScreen: "Запись экрана и системного звука",
+    deskGeneral: "Основные",
+    deskPrivacy: "Конфиденциальность и безопасность",
+    deskMicrophone: "Микрофон",
+    deskInternet: "Сеть и Интернет",
   },
   /** Ilovaning o‘zida yozilgan videolar, ilovaning kirish ekrani uchun (A-229). */
   appSeries: "Kampus ilovasi qo‘llanmasi",

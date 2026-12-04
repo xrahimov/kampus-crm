@@ -30,6 +30,9 @@ export const HELP_VIDEO_IDS = [
   "student-portal",
   "integrations",
   "assistant",
+  "mic-iphone",
+  "mic-android",
+  "mic-computer",
 ] as const;
 export type HelpVideoId = (typeof HELP_VIDEO_IDS)[number];
 
@@ -47,6 +50,16 @@ export function isHelpVideoLocale(value: string): value is HelpVideoLocale {
 /** The file the recorder writes for a video, inside the folder of its language. */
 export function helpVideoFile(id: HelpVideoId): string {
   return `${String(HELP_VIDEO_IDS.indexOf(id) + 1).padStart(2, "0")}-${id}.mp4`;
+}
+
+/**
+ * The videos about a phone's own settings (A-280) are upright, like the phone
+ * they are watched on and speak of; every other video of the manual is wide.
+ */
+const UPRIGHT_HELP_VIDEOS: ReadonlySet<HelpVideoId> = new Set(["mic-iphone", "mic-android"]);
+
+export function isUprightHelpVideo(id: HelpVideoId): boolean {
+  return UPRIGHT_HELP_VIDEOS.has(id);
 }
 
 /**
@@ -178,6 +191,18 @@ export const HELP_VIDEO_TEXT: Record<HelpVideoLocale, Record<HelpVideoId, HelpVi
       title: "The AI assistant",
       note: "A daily summary of the centre and answers to questions in plain words.",
     },
+    "mic-iphone": {
+      title: "Microphone and camera on an iPhone or iPad",
+      note: "Where the two switches are when the Kampus app or Safari cannot hear or see you.",
+    },
+    "mic-android": {
+      title: "Microphone and camera on Android",
+      note: "Where the permission is for the Kampus app and for Chrome.",
+    },
+    "mic-computer": {
+      title: "Microphone and camera on a computer",
+      note: "The browser’s permission beside the address, and the switches of Windows and of a Mac.",
+    },
   },
   ru: {
     "sign-in": {
@@ -272,6 +297,18 @@ export const HELP_VIDEO_TEXT: Record<HelpVideoLocale, Record<HelpVideoId, HelpVi
       title: "ИИ-ассистент",
       note: "Ежедневная сводка по центру и ответы на вопросы простыми словами.",
     },
+    "mic-iphone": {
+      title: "Микрофон и камера на iPhone и iPad",
+      note: "Где два переключателя, если приложение Kampus или Safari вас не слышит и не видит.",
+    },
+    "mic-android": {
+      title: "Микрофон и камера на Android",
+      note: "Где находится разрешение для приложения Kampus и для Chrome.",
+    },
+    "mic-computer": {
+      title: "Микрофон и камера на компьютере",
+      note: "Разрешение браузера рядом с адресом и переключатели Windows и Mac.",
+    },
   },
   uz: {
     "sign-in": {
@@ -365,6 +402,18 @@ export const HELP_VIDEO_TEXT: Record<HelpVideoLocale, Record<HelpVideoId, HelpVi
     assistant: {
       title: "AI yordamchi",
       note: "Markaz bo‘yicha kunlik xulosa va savollarga oddiy so‘zlar bilan javoblar.",
+    },
+    "mic-iphone": {
+      title: "iPhone va iPadda mikrofon va kamera",
+      note: "Kampus ilovasi yoki Safari sizni eshitmasa yoki ko‘rmasa, ikkita tugma qayerda.",
+    },
+    "mic-android": {
+      title: "Androidda mikrofon va kamera",
+      note: "Kampus ilovasi va Chrome uchun ruxsat qayerda.",
+    },
+    "mic-computer": {
+      title: "Kompyuterda mikrofon va kamera",
+      note: "Brauzerning manzil yonidagi ruxsati hamda Windows va Mac sozlamalari.",
     },
   },
 };

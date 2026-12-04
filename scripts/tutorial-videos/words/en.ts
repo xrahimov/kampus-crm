@@ -401,6 +401,127 @@ export const en = {
         key: "It needs an API key, entered once under {nav.settings} → {settings.nav.integrations}. The assistant only reads: it changes nothing, and students and parents never see it.",
       },
     },
+    /*
+     * Microphone and camera (A-280). The two about a phone are upright, like the
+     * app's videos: keep their captions under about 160 characters. The pictures
+     * are drawn (`device-scenes.ts`), with the words of `screens` below on them.
+     */
+    "mic-iphone": {
+      title: "Microphone and camera on an iPhone or iPad",
+      note: "Where the two switches are when the Kampus app or Safari cannot hear or see you.",
+      steps: {
+        ask: "The first time you open a lesson, the iPhone or iPad asks for the microphone, then for the camera. Press Allow both times.",
+        blocked:
+          "If the answer was once no, it does not ask again. Kampus says what is blocked. Press “{mobile.room.openSettings}”.",
+        switches: "The page of Kampus in Settings opens. Switch on Microphone and Camera.",
+        path: "If another page opens, find it by hand: Settings, then Apps, then Kampus.",
+        back: "Go back to Kampus and open the lesson again. Your picture is there, and the microphone is no longer crossed out.",
+        safari:
+          "Without the app, in Safari: Settings, Apps, Safari. Under Settings for Websites choose Ask or Allow for Camera and Microphone.",
+        call: "A phone call, Siri or an alarm takes the microphone while it lasts. Come back to Kampus and the sound returns.",
+      },
+    },
+    "mic-android": {
+      title: "Microphone and camera on Android",
+      note: "Where the permission is for the Kampus app and for Chrome.",
+      steps: {
+        ask: "The first time you open a lesson, Android asks for the microphone, then for the camera. Choose While using the app both times.",
+        blocked:
+          "If the answer was once no, Kampus says what is blocked. Press “{mobile.room.openSettings}”.",
+        info: "The App info page of Kampus opens. Press Permissions, then Microphone.",
+        allow: "Choose Allow only while using the app. Then do the same for Camera.",
+        back: "Go back to Kampus and open the lesson again. Your picture is there, and the microphone is no longer crossed out.",
+        panel:
+          "Still silent? Pull the top panel down twice. Mic access and Camera access must be on: when they are off, no app hears or sees you.",
+        chrome:
+          "Without the app, in Chrome: press the icon at the left of the address, then Permissions, and switch on Microphone and Camera.",
+      },
+    },
+    "mic-computer": {
+      title: "Microphone and camera on a computer",
+      note: "The browser’s permission beside the address, and the switches of Windows and of a Mac.",
+      steps: {
+        ask: "The first time you open a lesson, the browser asks under the address. Press Allow while visiting the site.",
+        blocked:
+          "If you once pressed Block, the lesson says the microphone or the camera is not available. Press the icon at the left of the address.",
+        site: "Switch on Microphone and Camera for this site.",
+        reload:
+          "Then reload the page. Your picture is there, and a frame lights up around it when you speak.",
+        others:
+          "In Safari on a Mac the same switches are in the menu Safari, Settings for this website. In Firefox, press the icon by the address and remove Blocked.",
+        windows:
+          "Still nothing on Windows? Open Settings, Privacy and security, Microphone, and switch on access for desktop apps. Do the same under Camera.",
+        mac: "On a Mac: System Settings, Privacy and Security, Microphone. Switch on your browser, do the same under Camera, then open the browser again.",
+        last: "If the picture stays black, close other programs that use the camera, such as Zoom or Teams, and check the laptop’s microphone key.",
+      },
+    },
+  },
+  /**
+   * The words on the drawn screens of the videos about microphone and camera
+   * (A-280): what a phone's settings, a browser and a computer call their own
+   * switches in this language. Kampus's own buttons come from `messages/`.
+   */
+  screens: {
+    settings: "Settings",
+    apps: "Apps",
+    search: "Search",
+    general: "General",
+    privacy: "Privacy & Security",
+    screenTime: "Screen Time",
+    microphone: "Microphone",
+    camera: "Camera",
+    notifications: "Notifications",
+    iosAskMic: "“Kampus” Would Like to Access the Microphone",
+    iosDeny: "Don’t Allow",
+    iosAllow: "Allow",
+    iosAccess: "Allow Kampus to Access",
+    websites: "Settings for Websites",
+    ask: "Ask",
+    call: "Phone call",
+    andAskMic: "Allow Kampus to record audio?",
+    andWhile: "While using the app",
+    andOnce: "Only this time",
+    andDeny: "Don’t allow",
+    appInfo: "App info",
+    open: "Open",
+    uninstall: "Uninstall",
+    forceStop: "Force stop",
+    permissions: "Permissions",
+    storage: "Storage",
+    allowed: "Allowed",
+    notAllowed: "Not allowed",
+    noneAllowed: "No permissions allowed",
+    micPermission: "Microphone permission",
+    andAllowWhile: "Allow only while using the app",
+    andAskEvery: "Ask every time",
+    internet: "Internet",
+    flashlight: "Flashlight",
+    micAccess: "Mic access",
+    cameraAccess: "Camera access",
+    wants: "kampus.center wants to",
+    useMic: "Use your microphone",
+    useCamera: "Use your camera",
+    allowVisiting: "Allow while visiting the site",
+    allowOnce: "Allow this time",
+    never: "Never allow",
+    secure: "Connection is secure",
+    siteSettings: "Site settings",
+    safariMenu: "Safari → Settings for kampus.center…",
+    firefox: "Firefox: the icon by the address",
+    blocked: "Blocked",
+    winSettings: "Settings",
+    winPrivacy: "Privacy & security",
+    winSystem: "System",
+    winMicAccess: "Microphone access",
+    winApps: "Let apps access your microphone",
+    winDesktop: "Let desktop apps access your microphone",
+    macSettings: "System Settings",
+    macSound: "Sound",
+    macScreen: "Screen & System Audio Recording",
+    deskGeneral: "General",
+    deskPrivacy: "Privacy & Security",
+    deskMicrophone: "Microphone",
+    deskInternet: "Network & internet",
   },
   /**
    * The videos recorded in the phone app, for the app's own sign-in screen

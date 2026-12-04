@@ -24,6 +24,7 @@ import {
   type LucideIcon,
   UserRoundX,
   Megaphone,
+  Mic,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
@@ -63,6 +64,7 @@ const ARTICLE_ICON: Record<HelpArticleId, LucideIcon> = {
   integrations: Plug,
   organizations: Building2,
   studentPortal: Smartphone,
+  microphoneCamera: Mic,
 };
 
 type Filter = HelpAudience | "ALL";

@@ -26,8 +26,11 @@ function onOwnHost(request: NextRequest): boolean {
 const PUBLIC_PATHS = new Set(["/login"]);
 /** Path prefixes anyone may open (public lead forms, students' pages, centres' public pages). */
 const PUBLIC_PREFIXES = ["/forms/", "/class/", "/family/", "/c/", "/cert/"];
-/** The pages the app stores link to (A-267): open to anyone, signed in or not. */
-const OPEN_PAGES = new Set(["/privacy", "/delete-account"]);
+/**
+ * Open to anyone, signed in or not: the pages the app stores link to (A-267), and
+ * the help on microphone and camera (A-280), which the lesson's check screen links to.
+ */
+const OPEN_PAGES = new Set(["/privacy", "/delete-account", "/microphone"]);
 
 function stripLocale(pathname: string): { locale: string | null; rest: string } {
   const match = pathname.match(/^\/([a-z]{2})(\/.*)?$/);

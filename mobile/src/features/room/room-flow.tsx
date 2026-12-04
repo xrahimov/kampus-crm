@@ -6,9 +6,10 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { Text } from "@/components/text";
 import { API_ORIGIN } from "@/lib/api";
-import { errorText, useTranslations } from "@/lib/i18n";
+import { errorText, useLocaleChoice, useTranslations } from "@/lib/i18n";
 import { useLayout } from "@/lib/layout";
 import { radius, space } from "@/lib/theme";
+import { openPage } from "@/lib/web";
 import { CallEngine, openLocalMedia } from "@kampus/lib/video/call-engine";
 import type { JoinDto, VideoPeerRole } from "@kampus/lib/video/dto";
 
@@ -234,6 +235,7 @@ function Lobby({
   onJoin: (stream: MediaStream) => void;
 }) {
   const t = useTranslations();
+  const { locale } = useLocaleChoice();
   const { wide, width, height } = useLayout();
   const [stream, setStream] = useState<MediaStream | null>(null);
   const [denied, setDenied] = useState(false);
@@ -358,6 +360,12 @@ function Lobby({
                 testID="open-settings"
               />
             ) : null}
+            <RoomAction
+              label={t("video.lobby.howToAllow")}
+              quiet
+              onPress={() => void openPage(`/${locale}/microphone`)}
+              testID="devices-help"
+            />
           </View>
         ) : null}
         {error ? (
