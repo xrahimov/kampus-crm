@@ -22,8 +22,25 @@ interface KampusCallNative {
   keepCamera?(): boolean;
   /** iPhone and iPad: watches what the phone does with the lesson's window; `name` is written on it. */
   watchWindow?(on: boolean, name: string): Promise<void>;
+  /** iPhone and iPad: has the lesson's sound set up mixed with other apps' sound from the start. */
+  mixSound?(): boolean;
+  /** iPhone and iPad: keeps the sound mixed while a lesson is open, and reports what took it. */
+  keepSound?(on: boolean): Promise<void>;
   addListener?(event: "onFloating", listener: (event: { on: boolean }) => void): { remove(): void };
   addListener?(event: "onWindow", listener: (event: WindowReport) => void): { remove(): void };
+  addListener?(event: "onSound", listener: (event: SoundWord) => void): { remove(): void };
+}
+
+/**
+ * What an iPhone or iPad says about the lesson's sound (A-279): the system
+ * took it (a phone call, Siri, an alarm; another app's playing no longer
+ * does), or gave it back after so many seconds. `reason` is iOS's own number
+ * for why (0 when it gives none).
+ */
+export interface SoundWord {
+  state: "stopped" | "back";
+  reason: number;
+  seconds: number;
 }
 
 /**
@@ -138,6 +155,40 @@ export const lessonWindow = {
   hear(listener: (report: WindowReport) => void): () => void {
     try {
       const heard = native?.addListener?.("onWindow", listener);
+      return () => heard?.remove();
+    } catch {
+      return () => undefined;
+    }
+  },
+};
+
+/*
+ * The lesson's sound while another app plays its own (A-279). An iPhone or
+ * iPad gives the sound, microphone included, to whichever app played last,
+ * unless an app says its sound may mix with others'. The lesson says so; what
+ * still takes the sound is reported. Android and a browser need none of it.
+ */
+export const lessonSound = {
+  /** Before the first lesson: the WebRTC library sets its sound up mixed. False where it cannot. */
+  mix(): boolean {
+    try {
+      return native?.mixSound?.() ?? false;
+    } catch {
+      return false;
+    }
+  },
+  /** A lesson began (`on`) or was left. */
+  keep(on: boolean): void {
+    try {
+      native?.keepSound?.(on)?.catch(() => undefined);
+    } catch {
+      // An older build of the app: the lesson's sound is as it was.
+    }
+  },
+  /** Hears each word about the sound; the answer ends the listening. */
+  hear(listener: (word: SoundWord) => void): () => void {
+    try {
+      const heard = native?.addListener?.("onSound", listener);
       return () => heard?.remove();
     } catch {
       return () => undefined;

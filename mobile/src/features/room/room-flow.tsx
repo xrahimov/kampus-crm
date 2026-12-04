@@ -13,6 +13,7 @@ import { CallEngine, openLocalMedia } from "@kampus/lib/video/call-engine";
 import type { JoinDto, VideoPeerRole } from "@kampus/lib/video/dto";
 
 import { CallScreen } from "./call-screen";
+import { allowHow, blocked } from "./devices";
 import { room } from "./look";
 import { callAudio, CALLS_AVAILABLE, prepareCalls, screenShare, StreamView } from "./platform";
 import { initials } from "./tile";
@@ -276,7 +277,9 @@ function Lobby({
   };
 
   const sideBySide = wide && width > height;
-  const nothing = stream !== null && !hasAudio && !hasVideo;
+  // Which of the two the device keeps from Kampus, and where this device has the switch (A-279).
+  const missing = stream !== null && denied ? blocked(hasAudio, hasVideo) : null;
+  const how = allowHow(Platform.OS, Platform.OS === "ios" && Platform.isPad);
 
   if (!CALLS_AVAILABLE) {
     return (
@@ -342,10 +345,10 @@ function Lobby({
           {t("video.lobby.check")}
         </Text>
         <Text style={styles.inkMuted}>{name}</Text>
-        {denied ? (
-          <View style={styles.note}>
+        {missing ? (
+          <View style={styles.note} testID="devices-blocked">
             <Text variant="small" style={styles.ink}>
-              {nothing ? t("mobile.room.denied") : t("mobile.room.partial")}
+              {t(`mobile.room.${missing}`, { how: t(`mobile.room.${how}`) })}
             </Text>
             {Platform.OS !== "web" ? (
               <RoomAction

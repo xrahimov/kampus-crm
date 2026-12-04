@@ -125,11 +125,16 @@ beforeAll(async () => {
   membershipTwo = two.id;
 
   // Two past lessons: student one present with a grade, then absent; student two present twice.
-  const lessons = await prisma.lesson.findMany({
-    where: { groupId, date: { lt: new Date() } },
-    orderBy: { date: "asc" },
-    take: 2,
-  });
+  // The two latest days before today: the portal lists the last 40 lessons, and the group's
+  // very first ones fell out of that list on 4 December 2026, three months after it began.
+  const today = new Date(new Date().toISOString().slice(0, 10));
+  const lessons = (
+    await prisma.lesson.findMany({
+      where: { groupId, date: { lt: today } },
+      orderBy: { date: "desc" },
+      take: 2,
+    })
+  ).reverse();
   expect(lessons).toHaveLength(2);
   const [first, second] = lessons as [(typeof lessons)[0], (typeof lessons)[0]];
   firstLessonId = first.id;

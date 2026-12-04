@@ -66,8 +66,9 @@ import { BreakoutPanel, useNow } from "./breakout-panel";
 import { FilesPanel } from "./files-panel";
 import { controlBar, gridColumns, room } from "./look";
 import { MaterialStage } from "./material-stage";
+import { allowHow, soundCut, soundDetail } from "./devices";
 import { floatingSubject, windowDetail, windowMiss, type WindowMiss } from "./floating";
-import { floatingLesson, RemoteAudio, screenShare, useFloatingLesson } from "./platform";
+import { callSound, floatingLesson, RemoteAudio, screenShare, useFloatingLesson } from "./platform";
 import { PollCard, PollPanel } from "./poll-panel";
 import { Tile } from "./tile";
 
@@ -196,6 +197,21 @@ export function CallScreen({
   useEffect(() => () => floatingLesson.watch(false, ""), []);
   // An iPad keeps the window's switch in another place of its Settings than an iPhone.
   const onTablet = Platform.OS === "ios" && Platform.isPad;
+
+  // What the device took the lesson's sound for while the person was away (A-279): a
+  // phone call, Siri, an alarm. Told once the sound is back, with words for support.
+  const [soundWasCut, setSoundWasCut] = useState<string | null>(null);
+  useEffect(
+    () =>
+      callSound.hear((word) => {
+        if (soundCut(word)) setSoundWasCut(soundDetail(word));
+      }),
+    [],
+  );
+  // A microphone or camera the device does not let Kampus use (A-279): its button
+  // says why and where the switch is, instead of doing nothing.
+  const [blockedNote, setBlockedNote] = useState<"micBlocked" | "cameraBlocked" | null>(null);
+  const how = allowHow(Platform.OS, Platform.OS === "ios" && Platform.isPad);
 
   // Chat lines count as read while the chat is open.
   useEffect(() => {
@@ -538,6 +554,24 @@ export function CallScreen({
               : tm("windowFailed", { detail: windowMissed.detail })}
           </Banner>
         ) : null}
+        {soundWasCut ? (
+          <Banner onClose={() => setSoundWasCut(null)} testID="sound-cut">
+            {tm("soundCut", { detail: soundWasCut })}
+          </Banner>
+        ) : null}
+        {blockedNote ? (
+          <Banner
+            onClose={() => setBlockedNote(null)}
+            action={
+              Platform.OS === "web"
+                ? undefined
+                : { label: tm("openSettings"), onPress: () => void Linking.openSettings() }
+            }
+            testID="device-blocked"
+          >
+            {tm(blockedNote, { how: tm(how) })}
+          </Banner>
+        ) : null}
         {engine.noShow && isHost ? <Banner>{t("noShow")}</Banner> : null}
         {isStudent ? <PollCard engine={engine} /> : null}
       </View>
@@ -602,8 +636,10 @@ export function CallScreen({
               <Control
                 label={media.audio ? t("mute") : t("unmute")}
                 off={!media.audio}
-                disabled={!hasAudio}
-                onPress={() => engine.setAudio(!media.audio)}
+                unavailable={!hasAudio}
+                onPress={() =>
+                  hasAudio ? engine.setAudio(!media.audio) : setBlockedNote("micBlocked")
+                }
                 testID="toggle-mic"
               >
                 {media.audio ? (
@@ -615,8 +651,10 @@ export function CallScreen({
               <Control
                 label={media.video ? t("cameraOff") : t("cameraOn")}
                 off={!media.video}
-                disabled={!hasCamera}
-                onPress={() => engine.setVideo(!media.video)}
+                unavailable={!hasCamera}
+                onPress={() =>
+                  hasCamera ? engine.setVideo(!media.video) : setBlockedNote("cameraBlocked")
+                }
                 testID="toggle-camera"
               >
                 {media.video ? (
@@ -1068,6 +1106,7 @@ function Control({
   off = false,
   danger = false,
   disabled = false,
+  unavailable = false,
   badge = 0,
   testID,
 }: {
@@ -1080,6 +1119,8 @@ function Control({
   off?: boolean;
   danger?: boolean;
   disabled?: boolean;
+  /** Looks switched off for good, and still takes a press: the press explains why. */
+  unavailable?: boolean;
   badge?: number;
   testID?: string;
 }) {
@@ -1100,7 +1141,7 @@ function Control({
         { width: size, height: size },
         on && styles.controlOn,
         (off || danger) && styles.controlDanger,
-        disabled && styles.disabled,
+        (disabled || unavailable) && styles.disabled,
       ]}
     >
       {children}
