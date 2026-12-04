@@ -13,11 +13,12 @@ import UIKit
  */
 public final class KampusCallModule: Module {
   private let window = LessonWindowWatch()
+  private let sound = LessonSound()
 
   public func definition() -> ModuleDefinition {
     Name("KampusCall")
 
-    Events("onWindow")
+    Events("onWindow", "onSound")
 
     // Watches what the phone does with the lesson's small window while a lesson
     // is open (A-277), and writes the person's name on the window for the time
@@ -31,9 +32,30 @@ public final class KampusCallModule: Module {
     }
     .runOnQueue(.main)
 
+    // Keeps the lesson's sound mixed with other apps' sound while a lesson is open
+    // (A-279), and says when the system took the sound all the same. `on` false ends it.
+    AsyncFunction("keepSound") { [weak self] (on: Bool) in
+      guard let module = self else { return }
+      module.sound.tell = { [weak module] word in
+        module?.sendEvent("onSound", word)
+      }
+      module.sound.keep(on: on)
+    }
+    .runOnQueue(.main)
+
+    // Asks the WebRTC library to set its sound up mixed with other apps' from the start.
+    // False when the library's configuration could not be reached.
+    Function("mixSound") { () -> Bool in
+      return LessonSound.mixByDefault()
+    }
+
     OnDestroy {
       let window = self.window
-      DispatchQueue.main.async { window.watch(on: false, name: "") }
+      let sound = self.sound
+      DispatchQueue.main.async {
+        window.watch(on: false, name: "")
+        sound.keep(on: false)
+      }
     }
 
     // Asks the WebRTC library to keep the camera while the app is behind another one.

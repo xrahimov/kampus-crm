@@ -1,7 +1,7 @@
 import { createElement, useCallback } from "react";
 import { StyleSheet, type StyleProp, type ViewStyle } from "react-native";
 
-import type { WindowReport } from "../../../modules/kampus-call";
+import type { SoundWord, WindowReport } from "../../../modules/kampus-call";
 
 /*
  * The web build's side of `platform.native.tsx` (A-207): a browser already has
@@ -69,6 +69,13 @@ export const floatingLesson = {
   allow(_on: boolean): void {},
   watch(_on: boolean, _name: string): void {},
   hear(_listener: (report: WindowReport) => void): () => void {
+    return () => undefined;
+  },
+};
+
+/** Only an iPhone or iPad gives the lesson's sound away to other apps (A-279); a browser has nothing to say. */
+export const callSound = {
+  hear(_listener: (word: SoundWord) => void): () => void {
     return () => undefined;
   },
 };

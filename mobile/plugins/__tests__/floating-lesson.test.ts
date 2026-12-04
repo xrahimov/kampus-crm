@@ -85,6 +85,39 @@ describe("the names the two sides call each other by", () => {
   });
 });
 
+describe("the lesson's sound beside other apps' sound on an iPhone (A-279)", () => {
+  const swift = read("modules/kampus-call/ios/KampusCallModule.swift");
+  const sound = read("modules/kampus-call/ios/LessonSound.swift");
+  const script = read("modules/kampus-call/index.ts");
+
+  it("the iPhone has what JavaScript asks for", () => {
+    expect(swift).toContain('Function("mixSound")');
+    expect(script).toContain("native?.mixSound?.()");
+    expect(swift).toContain('AsyncFunction("keepSound")');
+    expect(script).toContain("native?.keepSound?.(on)");
+    expect(swift).toContain('Events("onWindow", "onSound")');
+    expect(swift).toContain('sendEvent("onSound"');
+    expect(script).toContain('addListener?.("onSound"');
+  });
+
+  it("the session mixes with others, and is put back when a library undoes it", () => {
+    expect(sound).toContain(".mixWithOthers");
+    expect(sound).toContain("AVAudioSession.routeChangeNotification");
+    expect(sound).toContain(".categoryChange");
+    expect(sound).toContain("AVAudioSession.interruptionNotification");
+    // The video library's own configuration, reached by name like its options.
+    expect(sound).toContain('NSClassFromString("RTCAudioSessionConfiguration")');
+    expect(sound).toContain('NSSelectorFromString("webRTCConfiguration")');
+  });
+
+  it("the words JavaScript reads are the words native code sends", () => {
+    for (const key of ['"state"', '"reason"', '"seconds"', '"stopped"', '"back"']) {
+      expect(sound).toContain(key);
+    }
+    expect(script).toContain('state: "stopped" | "back"');
+  });
+});
+
 describe("the room's clocks behind other apps on Android", () => {
   const folder = "modules/kampus-call/android/src/main/java/center/kampus/call";
   const task = read(folder, "LessonTask.kt");

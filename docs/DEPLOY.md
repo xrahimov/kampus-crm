@@ -211,6 +211,8 @@ The site has it from that update; the app has it from its next build, and an app
 keeps working against the updated server without the new menu. A message removed from a chat stays
 in the database with who removed it and when; nothing deletes it.
 
+A lesson's sound that goes on while another app plays its own on iPhone and iPad, and the notice of a blocked microphone or camera (A-279), are in the app only and reach people with iPhone build 1.0.0 (7): nothing for the server.
+
 The Gemini functions file's line for people (A-278) is in the Android app only. The same change makes the daily notices job (birthdays, debtors) skip a branch or a staff member removed while it runs; that part arrives with the next server update and needs nothing else.
 
 The iPhone's floating window in every lesson, and the notice when the phone does not open it

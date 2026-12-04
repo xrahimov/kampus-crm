@@ -16,7 +16,9 @@ import { SCREEN_MAX_WIDTH } from "@kampus/lib/video/call-engine";
 import {
   broadcast,
   callService,
+  lessonSound,
   lessonWindow,
+  type SoundWord,
   type WindowReport,
 } from "../../../modules/kampus-call";
 
@@ -40,7 +42,11 @@ export function prepareCalls(): void {
   if (registered) return;
   registerGlobals();
   // An iPhone keeps its camera for the others while the lesson floats over another app (A-275).
-  if (Platform.OS === "ios") lessonWindow.keepCamera();
+  if (Platform.OS === "ios") {
+    lessonWindow.keepCamera();
+    // The lesson's sound goes on while another app plays its own (A-279).
+    lessonSound.mix();
+  }
   registered = true;
 }
 
@@ -174,6 +180,18 @@ export const floatingLesson = {
 };
 
 /**
+ * What took the lesson's sound on an iPhone or iPad, and for how long (A-279):
+ * heard when the sound is back. Another app's playing no longer takes it; a
+ * phone call, Siri or an alarm still does.
+ */
+export const callSound = {
+  hear(listener: (word: SoundWord) => void): () => void {
+    if (Platform.OS !== "ios") return () => undefined;
+    return lessonSound.hear(listener);
+  },
+};
+
+/**
  * True while the app is the small floating window (Android). The phone is asked
  * on every drawing; Android's word that the window opened or closed, and a new
  * window size (an old phone may send no word), are what make the room draw again.
@@ -216,6 +234,8 @@ export const callAudio = {
     } catch {
       // No audio routing on this device: the call still works on the default output.
     }
+    // After the loudspeaker is chosen: that call sets the sound up without the mixing.
+    if (Platform.OS === "ios") lessonSound.keep(true);
     if (Platform.OS === "android") {
       const run = ++lessonRun;
       callService.start(words);
@@ -235,6 +255,7 @@ export const callAudio = {
     }
   },
   stop(): void {
+    if (Platform.OS === "ios") lessonSound.keep(false);
     try {
       InCallManager.setKeepScreenOn(false);
       InCallManager.stop();
