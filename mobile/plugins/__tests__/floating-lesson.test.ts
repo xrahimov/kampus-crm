@@ -110,6 +110,21 @@ describe("the lesson's sound beside other apps' sound on an iPhone (A-279)", () 
     expect(sound).toContain('NSSelectorFromString("webRTCConfiguration")');
   });
 
+  it("the module's description is a string Ruby can read", () => {
+    // An apostrophe inside single quotes ends the string early, and `pod install` stops there;
+    // no check in the cloud installs pods.
+    const lines = read("modules/kampus-call/ios/KampusCall.podspec").split("\n");
+    const sentences = /^\s*s\.(name|summary|description|license|author|homepage)\s*=/;
+    const broken = lines
+      .filter((one) => sentences.test(one))
+      .filter((line) => {
+        const value = line.slice(line.indexOf("=") + 1).trim();
+        const quote = value[0]!;
+        return !value.endsWith(quote) || value.slice(1, -1).includes(quote);
+      });
+    expect(broken).toEqual([]);
+  });
+
   it("the words JavaScript reads are the words native code sends", () => {
     for (const key of ['"state"', '"reason"', '"seconds"', '"stopped"', '"back"']) {
       expect(sound).toContain(key);
