@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { readableHelpArticles, type HelpSectionSpec } from "@/features/help/catalog";
 import { getHelpContent } from "@/features/help/content";
 import { HelpVideo } from "@/features/help/help-video";
-import { helpVideoSrc, helpVideoText } from "@/features/help/videos";
+import { helpVideoSrc, helpVideoText, isUprightHelpVideo } from "@/features/help/videos";
 import { Link } from "@/i18n/navigation";
 import { requireCurrentUser } from "@/server/auth/current-user";
 import { availableHelpVideos } from "@/server/help-videos";
@@ -62,6 +62,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                   title={text.title}
                   note={text.note}
                   label={t("video")}
+                  upright={isUprightHelpVideo(video.id)}
                   className="mb-2"
                 />
                 <Link

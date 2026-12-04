@@ -16,7 +16,7 @@ notes), A-218 (the teacher's course plan, coins and tests of a group), A-219 (a 
 by topic, comments on students and history), A-220 (Students for teachers: the list and one
 student's page), A-221 (announcements), A-222 (the whiteboard saved from the app), A-223
 (screen sharing from an iPhone or iPad), A-224 (glass and smooth motion), A-275 (a lesson
-that floats over other apps), A-276 (report, hide and remove in a group's chat) A-277 (the iPhone's floating window in every lesson, with a notice when the phone does not open it) A-278 (the Gemini functions file gets a line for people, which Google Play demands) and A-279 (a lesson's sound goes on while another app plays its own on iPhone and iPad, and a blocked microphone or camera says where its switch is).
+that floats over other apps), A-276 (report, hide and remove in a group's chat) A-277 (the iPhone's floating window in every lesson, with a notice when the phone does not open it) A-278 (the Gemini functions file gets a line for people, which Google Play demands) A-279 (a lesson's sound goes on while another app plays its own on iPhone and iPad, and a blocked microphone or camera says where its switch is) and A-280 (the check before a lesson links to the help on microphone and camera, and Help plays upright videos upright).
 
 Why React Native and not the site in a wrapper: kai's choice on 2026-11-23 ("rewrite it in react
 native"), with two requirements said the same day: one code base in the end, and teachers must be
@@ -99,6 +99,7 @@ able to work from an iPad or a phone.
 | Report a message, hide a person's messages and remove a message in a group's chat, for students and staff, with **Remove** and **Keep** on a reported message for the group's teachers (A-276)                                                                                                               | Built with the site's side. In iPhone build 1.0.0 (4) and the Play bundle `kampus-play-24`; on the live site since 1 December 2026. Tried in the app's tests and in a browser, not yet on a device                                                            |
 | On iPhone and iPad the floating window also opens when the person in it has no picture and when nobody else is in the lesson, and a notice with **Open settings** waits in the lesson when the phone did not open it (A-277)                                                                                 | Built. On the iPad simulator the window opens with the camera on and off, closes on every return to the app, and the notice appears with the switch off (iPhone build 1.0.0 (6)). Whether it cures what kai saw on the iPhone 17 Pro Max is to be tried there |
 | On iPhone and iPad a lesson's sound, microphone included, goes on while another app plays its own sound; a phone call or Siri that still takes it leaves a notice. A microphone or camera the device keeps from Kampus says so when its button is pressed, with the way to the switch on that device (A-279) | Built; in iPhone build 1.0.0 (7). The cause was found by reading: whether it cures Najotbek's iPad (microphone gone while he shares the screen from another app) is to be tried there                                                                         |
+| The check before a lesson links to **How to allow the microphone and camera**, the site's help page for every device, opened over the app; Help has the same article, and its videos about a phone's settings play upright (A-280)                                                                           | Built; in iPhone build 1.0.0 (7). The cause was found by reading: whether it cures Najotbek's iPad (microphone gone while he shares the screen from another app) is to be tried there                                                                         |
 | What stays on the site                                                                                                                                                                                                                                                                                       | The organisations page with the server's status, the print layouts (receipt, badge, cash desk sheet, certificate), recording a video lesson                                                                                                                   |
 | The site running on the app's code                                                                                                                                                                                                                                                                           | Part by part, the student side first; wide tables, Excel and print last                                                                                                                                                                                       |
 
@@ -384,6 +385,12 @@ mobile/
   (`res/xml/kampus_shortcuts.xml`), each a link `kampus://shortcut/<wish>`; a fourth shortcut is
   one more line in `SHORTCUTS` there and in `targets.ts`. A screen a person reaches by hand calls
   `useDonation` so the iPhone learns the hour.
+- **Help on microphone and camera (A-280).** The article is the site's (`microphoneCamera` in
+  `src/features/help/catalog.ts`), so the app's Help has it from the server with no app change. The
+  check screen's link (`devices-help` in `room-flow.tsx`) opens `/<language>/microphone` with
+  `openPage` (`src/lib/web.ts`): the phone's browser sheet, no sign-in handed over, so a guest can
+  read it too. A video the server marks `upright` gets a tall player (`help-parts.tsx`); a server
+  from before A-280 says nothing and every video stays wide.
 - **The lesson's sound beside other apps' (A-279).** `modules/kampus-call/ios/LessonSound.swift`.
   iOS gives the device's sound, microphone included, to the app that played last unless a session
   mixes with others. `react-native-incall-manager` (at `start`) and the WebRTC library (whenever it
@@ -471,7 +478,7 @@ mobile/
 - **Finding what is missing.** The last sweep listed every `route.ts` under `src/app/api/v1` with
   its methods and looked for each path's last fixed part in `mobile/src`: a call nobody names is a
   feature the app lacks. Worth repeating after the site gains a feature.
-  Next free number: A-280.
+  Next free number: A-281.
 - **Finance and payroll (A-237).** `src/features/finance/` and `src/api/office-finance.ts`.
   `FinanceScreen` is the site's Finance page; `EntriesScreen` the entries of a kind or of a
   category (`entries-routes.tsx` reads which from the address), with `EntrySheet`, the site's one

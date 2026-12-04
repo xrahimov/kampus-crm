@@ -130,9 +130,9 @@ export function Picture({ picture, caption }: { picture: ManualPicture; caption:
 /**
  * A how-to video of the manual. As on the site, nothing of it is fetched until
  * the reader presses play: the row stands in for the video, so an article or
- * the videos page with many of them costs nothing to open. The videos are
- * recordings of the site, wider than tall; full screen is in the player's own
- * controls.
+ * the videos page with many of them costs nothing to open. Most videos are
+ * recordings of the site, wider than tall; those about a phone's settings are
+ * upright (A-280). Full screen is in the player's own controls.
  */
 export function VideoCard({ video }: { video: ManualVideo }) {
   const t = useTranslations();
@@ -145,7 +145,11 @@ export function VideoCard({ video }: { video: ManualVideo }) {
     >
       {playing ? (
         <Animated.View entering={appear} style={styles.stage}>
-          <Player url={`${API_ORIGIN}${video.src}`} title={video.title} />
+          <Player
+            url={`${API_ORIGIN}${video.src}`}
+            title={video.title}
+            upright={video.upright === true}
+          />
         </Animated.View>
       ) : null}
       <Press
@@ -178,7 +182,7 @@ export function VideoCard({ video }: { video: ManualVideo }) {
   );
 }
 
-function Player({ url, title }: { url: string; title: string }) {
+function Player({ url, title, upright }: { url: string; title: string; upright: boolean }) {
   const player = useVideoPlayer(url, (made) => made.play());
   // In a browser the film can only start once its picture is on the page.
   useEffect(() => {
@@ -191,7 +195,7 @@ function Player({ url, title }: { url: string; title: string }) {
       contentFit="contain"
       allowsVideoFrameAnalysis={false}
       accessibilityLabel={title}
-      style={styles.video}
+      style={upright ? styles.videoUpright : styles.video}
       testID="help-video-player"
     />
   );
@@ -236,6 +240,8 @@ const styles = StyleSheet.create({
   stage: { backgroundColor: "#000" },
   // The site's films are recorded twice as wide as tall (scripts/tutorial-videos/film.ts).
   video: { width: "100%", aspectRatio: 2 },
+  // A film of a phone's own settings (A-280) is upright: no taller than most of a phone's screen.
+  videoUpright: { height: 520, aspectRatio: 9 / 16, alignSelf: "center" },
   videoRow: {
     flexDirection: "row",
     alignItems: "center",

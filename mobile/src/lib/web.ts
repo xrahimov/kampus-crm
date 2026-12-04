@@ -23,3 +23,17 @@ export async function openOnSite(path: string): Promise<void> {
   // microphone permissions a lesson room needs, and its own address bar.
   await WebBrowser.openBrowserAsync(url, { enableBarCollapsing: true });
 }
+
+/**
+ * A page of the site anyone may read (A-280: the help on microphone and
+ * camera), shown over the app in the phone's own browser sheet. No sign-in is
+ * handed over, so it also works for a guest in a lesson.
+ */
+export async function openPage(path: string): Promise<void> {
+  const url = `${API_ORIGIN}${path}`;
+  if (Platform.OS === "web") {
+    await Linking.openURL(url);
+    return;
+  }
+  await WebBrowser.openBrowserAsync(url, { enableBarCollapsing: true });
+}

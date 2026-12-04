@@ -4,8 +4,9 @@ import path from "node:path";
 
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
+import { SCENES } from "../../scripts/tutorial-videos/scenes";
 import { WORDS } from "../../scripts/tutorial-videos/words";
-import { HELP_ARTICLES, type HelpSectionSpec } from "@/features/help/catalog";
+import { HELP_ARTICLES, HELP_AUDIENCES, type HelpSectionSpec } from "@/features/help/catalog";
 import {
   APP_HELP_VIDEO_IDS,
   HELP_VIDEO_IDS,
@@ -14,6 +15,7 @@ import {
   appHelpVideoFile,
   helpVideoFile,
   helpVideoSrc,
+  isUprightHelpVideo,
 } from "@/features/help/videos";
 import { availableHelpVideos, forgetHelpVideos, helpVideoRange } from "@/server/help-videos";
 import { fileResponse } from "@/server/storage/http";
@@ -23,6 +25,9 @@ describe("how-to videos in the manual (A-199)", () => {
     expect([...HELP_VIDEO_IDS]).toEqual(Object.keys(WORDS.en.videos));
     expect(helpVideoFile("sign-in")).toBe("01-sign-in.mp4");
     expect(helpVideoFile("assistant")).toBe("23-assistant.mp4");
+    // The videos about microphone and camera come after the site's own pages (A-280).
+    expect(helpVideoFile("mic-iphone")).toBe("24-mic-iphone.mp4");
+    expect(helpVideoFile("mic-computer")).toBe("26-mic-computer.mp4");
     expect(helpVideoSrc("uz", "groups")).toBe("/api/v1/help-videos/uz/groups");
   });
 
@@ -33,6 +38,40 @@ describe("how-to videos in the manual (A-199)", () => {
         expect(HELP_VIDEO_TEXT[locale][id], `${locale} ${id}`).toEqual({ title, note });
       }
     }
+  });
+
+  it("knows which videos are upright, and keeps their captions to four lines (A-280)", () => {
+    const upright = HELP_VIDEO_IDS.filter(isUprightHelpVideo);
+    expect(upright).toEqual(["mic-iphone", "mic-android"]);
+    // The recorder films exactly these at a phone's width.
+    expect(SCENES.filter((scene) => scene.upright).map((scene) => scene.id)).toEqual(upright);
+    for (const locale of HELP_VIDEO_LOCALES) {
+      for (const id of upright) {
+        for (const [step, text] of Object.entries(WORDS[locale].videos[id].steps)) {
+          expect(text.length, `${locale} ${id} ${step}`).toBeLessThanOrEqual(170);
+        }
+      }
+    }
+  });
+
+  it("says every word of the drawn screens in every language (A-280)", () => {
+    for (const locale of HELP_VIDEO_LOCALES) {
+      for (const [key, word] of Object.entries(WORDS[locale].screens)) {
+        expect(word, `${locale} screens.${key}`).toBeTruthy();
+      }
+      expect(Object.keys(WORDS[locale].screens)).toEqual(Object.keys(WORDS.en.screens));
+    }
+  });
+
+  it("offers the article on microphone and camera to every reader, signed in or not (A-280)", () => {
+    const article = HELP_ARTICLES.find((one) => one.id === "microphoneCamera")!;
+    expect(article.isPublic).toBe(true);
+    expect(article.permission).toBeNull();
+    expect([...article.audiences]).toEqual([...HELP_AUDIENCES]);
+    const videos = (article.sections as readonly HelpSectionSpec[]).flatMap((s) =>
+      s.video ? [s.video] : [],
+    );
+    expect(videos).toEqual(["mic-iphone", "mic-android", "mic-computer"]);
   });
 
   it("puts every video in exactly one section of the manual", () => {

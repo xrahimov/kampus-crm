@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
+import { Link } from "@/i18n/navigation";
 import type { PeerDto } from "@/server/services/video/video.service";
 
 import { openLocalMedia } from "./call-engine";
@@ -131,7 +132,21 @@ export function Lobby({
           </>
         )}
       </div>
-      {denied && stream && <Alert>{hasAudio || hasVideo ? t("partial") : t("denied")}</Alert>}
+      {denied && stream && (!hasAudio || !hasVideo) && (
+        <Alert data-testid="lobby-blocked">
+          {hasVideo ? t("micBlocked") : hasAudio ? t("cameraBlocked") : t("denied")}{" "}
+          {/* A new tab: the lesson's page stays where it is (A-280). */}
+          <Link
+            href="/microphone"
+            target="_blank"
+            rel="noopener"
+            className="font-medium underline underline-offset-4"
+            data-testid="lobby-blocked-help"
+          >
+            {t("howToAllow")}
+          </Link>
+        </Alert>
+      )}
       {error && <Alert variant="destructive">{error}</Alert>}
       {!ready && waitingText && (
         <p className="flex items-center justify-center gap-2 text-center text-sm text-muted-foreground">

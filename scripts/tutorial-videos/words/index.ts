@@ -4,6 +4,7 @@ import { uz } from "./uz";
 
 export type Locale = "en" | "ru" | "uz";
 export type VideoId = keyof (typeof en)["videos"];
+export type ScreenWords = Words["screens"];
 /** The videos recorded in the phone app (A-229). */
 export type AppVideoId = keyof (typeof en)["appVideos"];
 
@@ -17,6 +18,8 @@ export type Words = {
       steps: Record<keyof (typeof en)["videos"][K]["steps"], string>;
     };
   };
+  /** What the drawn screens of the videos about microphone and camera say (A-280). */
+  screens: Record<keyof (typeof en)["screens"], string>;
   appSeries: string;
   appVideos: {
     [K in AppVideoId]: {

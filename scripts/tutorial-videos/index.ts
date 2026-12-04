@@ -18,6 +18,10 @@
  * in `words/`. A video that fails is reported and skipped; the rest are still
  * written. Needs ffmpeg with libx264 (on the PATH, or named in FFMPEG_PATH).
  *
+ * The videos about microphone and camera (`device-scenes.ts`, A-280) draw their
+ * own screens: `--only=mic-iphone,mic-android,mic-computer` records them with
+ * no Kampus running. The two about a phone are upright like the app's.
+ *
  * With `--voice` every caption is also read aloud by an Azure voice (see
  * `voice.ts` for the key), and a step lasts as long as its sentence takes to
  * say. The recordings are kept in `<out>/voice/`; `--voice-only` fetches them
@@ -96,10 +100,16 @@ async function quiet(page: Page) {
 
 async function main() {
   const failures: string[] = [];
-  const all: ReadonlyArray<{ id: string; run(shoot: Shoot): Promise<void> }> = APP
-    ? APP_SCENES
-    : SCENES;
+  const all: ReadonlyArray<{
+    id: string;
+    upright?: boolean;
+    drawn?: boolean;
+    run(shoot: Shoot): Promise<void>;
+  }> = APP ? APP_SCENES : SCENES;
   const scenes = all.filter((s) => !only || only.includes(s.id));
+  // Scenes that draw their own screens (A-280) need no Kampus: `--only=mic-iphone,…` records
+  // them with no server running and no database.
+  const needsSite = scenes.some((scene) => !scene.drawn);
   for (const locale of LOCALES) {
     const label = labels(locale);
     const words = WORDS[locale];
@@ -128,47 +138,52 @@ async function main() {
     // Backstage: the CEO's session for the API, and the demo rows the pages need.
     const backstage = await launch();
     const [, ceo] = await open(backstage);
-    await quiet(ceo);
-    await signInOn(ceo, locale, label, CEO, PASSWORD);
-    const [teacherContext, teacher] = await open(backstage);
-    await signInOn(teacher, locale, label, TEACHER, PASSWORD);
-    const groups = (await (
-      await teacher.request.get(`${BASE}/api/v1/groups?pageSize=1`)
-    ).json()) as {
-      items: Array<{ id: string }>;
-    };
-    const teacherGroupId = groups.items[0]!.id;
-    const links = (await (
-      await teacher.request.get(`${BASE}/api/v1/groups/${teacherGroupId}/video/links`)
-    ).json()) as Array<{ token: string }>;
     const base: Base = {
       locale,
       browser: backstage,
-      teacherGroupId,
-      studentToken: links[0]!.token,
+      teacherGroupId: "",
+      studentToken: "",
       packageGroupId: null,
       familyToken: null,
     };
-    const { post, comment, chatTeacher, chatStudent, packages } = SPOKEN[locale];
-    await prepare(ceo, teacher, base, { post, comment, chatTeacher, chatStudent, packages });
-    await dress(ceo, locale);
-    await teacherContext.close();
+    if (needsSite) {
+      await quiet(ceo);
+      await signInOn(ceo, locale, label, CEO, PASSWORD);
+      const [teacherContext, teacher] = await open(backstage);
+      await signInOn(teacher, locale, label, TEACHER, PASSWORD);
+      const groups = (await (
+        await teacher.request.get(`${BASE}/api/v1/groups?pageSize=1`)
+      ).json()) as {
+        items: Array<{ id: string }>;
+      };
+      base.teacherGroupId = groups.items[0]!.id;
+      const links = (await (
+        await teacher.request.get(`${BASE}/api/v1/groups/${base.teacherGroupId}/video/links`)
+      ).json()) as Array<{ token: string }>;
+      base.studentToken = links[0]!.token;
+      const { post, comment, chatTeacher, chatStudent, packages } = SPOKEN[locale];
+      await prepare(ceo, teacher, base, { post, comment, chatTeacher, chatStudent, packages });
+      await dress(ceo, locale);
+      await teacherContext.close();
+    }
 
     for (const scene of scenes) {
       const number = String(all.indexOf(scene) + 1).padStart(2, "0");
       const text = texts[scene.id]!;
       // The app's videos go into a folder of their own beside the site's: `app/01-sign-in.mp4`.
       const name = `${APP ? "app/" : ""}${number}-${scene.id}`;
-      const browser = APP ? await launch(APP_PHONE, [], UPRIGHT) : await launch();
+      // The app's videos, and those about a phone's own settings (A-280), are upright.
+      const upright = APP || scene.upright === true;
+      const browser = upright ? await launch(APP_PHONE, [], UPRIGHT) : await launch();
       const film = new Film(
         mkdtempSync(path.join(os.tmpdir(), "kampus-film-")),
         undefined,
-        APP ? UPRIGHT : undefined,
+        upright ? UPRIGHT : undefined,
       );
       // The step being filmed, named when a scene stops.
       let at = "start";
       try {
-        const [, page] = APP
+        const [, page] = upright
           ? await open(browser, APP_PHONE, { locale: LANGUAGE_TAG[locale] }, true)
           : await open(browser);
         await quiet(page);

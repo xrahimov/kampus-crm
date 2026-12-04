@@ -22,6 +22,7 @@ import {
   tashkentToday,
 } from "../help-screenshots";
 
+import { DEVICE_SCENES } from "./device-scenes";
 import { named, SPOKEN } from "./dress";
 import { DESKTOP, fit, launch, open, PHONE } from "./film";
 import { BASE, CEO, TEACHER, type Scene, type Shoot } from "./shoot";
@@ -1829,4 +1830,6 @@ export const SCENES: Scene[] = [
   studentPortal,
   integrations,
   assistant,
+  // Microphone and camera on each device (A-280): drawn screens, no page of Kampus.
+  ...DEVICE_SCENES,
 ];

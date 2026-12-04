@@ -24,6 +24,8 @@ export interface ManualVideo {
   note: string;
   /** Where its file is asked for, from the server's root. */
   src: string;
+  /** Recorded upright, like a phone's screen (A-280); a server older than that says nothing. */
+  upright?: boolean;
 }
 
 export interface ManualPicture {

@@ -1498,5 +1498,150 @@ export const uz: HelpContent = {
         },
       },
     },
+    microphoneCamera: {
+      title: "Mikrofon va kamera",
+      summary:
+        "Darsda sizni eshitishmasa yoki ko‘rishmasa: iPhone, iPad, Android telefon va kompyuterda mikrofon va kameraga qayerda ruxsat beriladi.",
+      sections: {
+        first: {
+          title: "Dars uchun nima kerak",
+          body: [
+            "Video darsga qurilmangizning ikkita ruxsati kerak: **mikrofon** va **kamera**. Kampus ularni darsni ochganingizda so‘raydi. Bir marta «yo‘q» deb javob berilgan bo‘lsa, qurilma qayta so‘ramaydi va tugmani qo‘lda yoqish kerak. Bu sahifa o‘sha tugma har bir qurilmada qayerda ekanini ko‘rsatadi.",
+            "Darsga kirishdan oldin tekshirish ekrani tasviringizni va ikkita tugmani ko‘rsatadi: mikrofon va kamera. Biror narsa taqiqlangan bo‘lsa, u aynan nima ekanini, mikrofon, kamera yoki ikkalasi, va qayerda ruxsat berilishini aytadi. Kampus ilovasida u yerga **Sozlamalarni ochish** tugmasi olib boradi. Brauzerda gapirayotganingizda tasviringiz atrofida rangli ramka paydo bo‘ladi: mikrofon ishlayapti.",
+            {
+              note: "Ularsiz ham kirib, ko‘rib va eshitib o‘tirish mumkin. Dars ochilmaguncha sizni hech kim eshitmaydi va ko‘rmaydi, keyin ham faqat mikrofon va kamera tugmalaringiz yoniq bo‘lganda.",
+            },
+          ],
+        },
+        iphone: {
+          title: "iPhone va iPadda Kampus ilovasi",
+          body: [
+            {
+              steps: [
+                "Darsni birinchi marta ochganingizda iPhone yoki iPad ikki marta so‘raydi: mikrofon va kamera haqida. Ikkalasida ham **Ruxsat berish** (ruscha telefonda **Разрешить**) tugmasini bosing.",
+                "Kampus ular taqiqlangan deb yozsa, **Sozlamalarni ochish** tugmasini bosing. Qurilma Sozlamalarida Kampus sahifasi ochiladi. Boshqa sahifa ochilsa, **Sozlamalar → Ilovalar → Kampus** (ruscha: **Настройки → Приложения → Kampus**) ga o‘ting; eski versiyalarda Kampus Sozlamalar ro‘yxatining eng pastida turadi.",
+                "**Mikrofon** va **Kamera** (ruscha: **Микрофон**, **Камера**) tugmalarini yoqing.",
+                "Kampusga qayting va darsni qayta oching.",
+              ],
+            },
+            "Xuddi shu tugmalar barcha ilovalarning umumiy ro‘yxatida ham bor: **Sozlamalar → Maxfiylik va xavfsizlik → Mikrofon** va **Kamera** (ruscha: **Настройки → Конфиденциальность и безопасность**).",
+            {
+              note: "Tugmalar kulrang bo‘lib, o‘zgarmasa, qurilmada Ekran vaqti cheklovlari yoqilgan: **Sozlamalar → Ekran vaqti → Kontent va maxfiylik cheklovlari → Mikrofon** bo‘limida o‘zgartirishga ruxsat bering (ruscha: **Экранное время → Контент и конфиденциальность → Микрофон → Разрешить изменения**). Bolaning qurilmasida buni ota-ona qiladi.",
+            },
+          ],
+        },
+        android: {
+          title: "Androidda Kampus ilovasi",
+          body: [
+            {
+              steps: [
+                "Darsni birinchi marta ochganingizda Android mikrofon va kamera haqida so‘raydi. Ikkalasida ham **Ilovadan foydalanilganda** (ruscha telefonda **При использовании приложения**) ni tanlang.",
+                "Kampus ular taqiqlangan deb yozsa, **Sozlamalarni ochish** tugmasini bosing: Kampusning **Ilova haqida** (ruscha: **О приложении**) sahifasi ochiladi. Kampus belgisini bosib turib, **Ilova haqida** ni tanlasa ham bo‘ladi.",
+                "**Ruxsatlar** (ruscha: **Разрешения**), keyin **Mikrofon** ni oching va **Faqat ilovadan foydalanilganda ruxsat berilsin** (ruscha: **Разрешить только во время использования приложения**) ni tanlang. **Kamera** uchun ham shunday qiling.",
+                "Kampusga qayting va darsni qayta oching.",
+              ],
+            },
+            "Android 12 va undan yangisida barcha ilovalar uchun birdan ishlaydigan yana ikkita tugma bor. Yuqori panelni ikki marta pastga torting va **Mikrofonga ruxsat** hamda **Kameraga ruxsat** (ruscha: **Доступ к микрофону**, **Доступ к камере**) tugmalarini toping. Biri o‘chiq bo‘lsa, sizni hech bir ilova eshitmaydi va ko‘rmaydi: uni yoqing.",
+            {
+              note: "Samsung, Xiaomi va boshqa telefonlarda so‘zlar biroz farq qiladi, lekin yo‘l bir xil: Sozlamalar, Ilovalar, Kampus, Ruxsatlar.",
+            },
+          ],
+        },
+        phoneBrowser: {
+          title: "Telefon va planshetda Safari yoki Chrome",
+          body: [
+            "Ilovasiz dars brauzerda o‘tadi: iPhone va iPadda Safari, Androidda Chrome. Dars ochilganda brauzer so‘raydi; **Ruxsat berish** (ruscha: **Разрешить**) ni bosing. So‘ramasa, unga avval «yo‘q» deb javob berilgan.",
+            {
+              steps: [
+                "iPhone va iPad: **Sozlamalar → Ilovalar → Safari** ni oching va **Veb-saytlar uchun sozlamalar** (ruscha: **Настройки для веб-сайтов**) bo‘limigacha tushing. **Kamera** va **Mikrofon** uchun **So‘rash** yoki **Ruxsat berish** (ruscha: **Спросить**, **Разрешить**) ni tanlang.",
+                "Dars sahifasini yangilang va Safari so‘raganda **Ruxsat berish** ni bosing.",
+                "Android: Chrome’da manzilning chap tomonidagi belgini, keyin **Ruxsatlar** (ruscha: **Разрешения**) ni bosing va **Mikrofon** hamda **Kamera** ni yoqing. So‘ng sahifani yangilang.",
+                "Telefonda Chrome’ning o‘zida ruxsat bo‘lmasa: **Sozlamalar → Ilovalar → Chrome → Ruxsatlar**, va **Mikrofon** hamda **Kamera** ga ruxsat bering.",
+              ],
+            },
+            {
+              note: "Telegram yoki Instagram ichida ochilgan havola mikrofonni umuman ololmasligi mumkin. Uni Safari yoki Chrome’da oching: o‘sha oynaning yuqorisidagi menyuda **Safari’da ochish** yoki **Chrome’da ochish** bor.",
+            },
+          ],
+        },
+        computer: {
+          title: "Kompyuterdagi brauzer",
+          body: [
+            {
+              steps: [
+                "Birinchi marta brauzer manzil ostida kichik oyna ko‘rsatadi: sayt mikrofon va kamerangizdan foydalanmoqchi. **Ruxsat berish** ni bosing (ruscha Chrome’da: **Разрешать при посещении сайта**).",
+                "Qachondir «Bloklash» ni bosgan bo‘lsangiz: Chrome, Edge va Yandex Brauzerda manzilning chap tomonidagi belgini bosing va **Mikrofon** hamda **Kamera** ni yoqing.",
+                "Sahifani yangilang: **F5**, Mac’da **⌘R**.",
+              ],
+            },
+            "Mac’dagi Safari: **Safari → kampus.center uchun sozlamalar…** menyusini oching va **Kamera** hamda **Mikrofon** uchun **Ruxsat berish** ni tanlang. Firefox: manzilning chap tomonidagi belgini bosing, mikrofon va kamera yonidagi **Bloklangan** belgisini olib tashlang va sahifani yangilang.",
+            {
+              note: "Dars faqat **https://** bilan boshlanadigan manzilda ishlaydi. Markazingiz bergan manzil aynan shunday.",
+            },
+          ],
+        },
+        system: {
+          title: "Windows va Mac: kompyuterning o‘z tugmalari",
+          body: [
+            "Brauzer saytga ruxsat bergan bo‘lsa-yu, ovoz yoki tasvir baribir bo‘lmasa, kompyuterning o‘zi brauzerga mikrofon yoki kamerani bermayotgan bo‘lishi mumkin.",
+            {
+              steps: [
+                "Windows 10 va 11: **Пуск → Параметры → Конфиденциальность и защита → Микрофон** (inglizcha: **Start → Settings → Privacy & security → Microphone**). **Доступ к микрофону** va **Разрешить классическим приложениям доступ к микрофону** ni yoqing. **Камера** bo‘limida ham shunday qiling.",
+                "Mac: **Apple menyusi → Системные настройки → Конфиденциальность и безопасность → Микрофон** (inglizcha: **System Settings → Privacy & Security → Microphone**), va brauzeringizni yoqing. **Камера** bo‘limida ham, ekranni ko‘rsatsangiz **Запись экрана и системного звука** bo‘limida ham shunday qiling. Shundan so‘ng Mac brauzerni yopib, qayta ochishni so‘raydi.",
+                "Ko‘p noutbuklarda mikrofon yoki kamerani o‘chiradigan tugma yoki pardacha bor: F tugmalaridan biridagi ustiga chizilgan mikrofon, obyektiv ustidagi pardacha. Ularni tekshiring.",
+              ],
+            },
+            {
+              note: "Windows’da kameradan bir vaqtda faqat bitta dastur foydalana oladi. Tasviringiz qora bo‘lib qolsa, Zoom, Teams, Telegram yoki «Kamera» dasturini yoping.",
+            },
+          ],
+        },
+        otherApps: {
+          title: "Ovozni boshqa ilova olib qo‘yganda",
+          body: [
+            "Telefon va planshetda telefon qo‘ng‘irog‘i, Telegram’da yozayotgan ovozli xabaringiz, Siri yoki budilnik davom etguncha mikrofonni darsdan olib qo‘yadi. Kampusga qaytganingizda ovoz qaytadi.",
+            "iPhone va iPaddagi Kampus ilovasida dars ovozi boshqa ilovalar ovozi bilan birga ishlaydigan qilib sozlangan (1.0.0 versiyaning 7-yig‘masidan boshlab), shuning uchun ekranni ko‘rsatayotganingizda boshqa ilovadagi video yoki musiqa mikrofoningizni o‘chirmasligi kerak. Qurilma baribir ovozni olib qo‘ygan bo‘lsa, darsda sizni shu haqdagi xabar kutib turadi.",
+            {
+              note: "Telefondagi brauzerda ochilgan dars siz brauzerdan boshqa ilovaga o‘tganingizda ovoz va tasvirni uzatmay qo‘yishi mumkin. Telefon yoki planshetdan dars o‘tish yoki ekranni ko‘rsatish uchun Kampus ilovasidan foydalaning.",
+            },
+          ],
+        },
+        screenShare: {
+          title: "Ekranni ko‘rsatish",
+          body: [
+            "Ekranni ko‘rsatish alohida ruxsat talab qiladi va qurilma uni har safar so‘raydi.",
+            {
+              steps: [
+                "iPhone va iPad, Kampus ilovasida: **Ekranni ko‘rsatish** ni bosing, ro‘yxatdan **Kampus** ni tanlang va **Start Broadcast** (ruscha: **Начать вещание**) ni bosing. To‘xtatmaguningizcha ekrandagi hamma narsa boshqalarga ko‘rinadi.",
+                "Android, Kampus ilovasida: **Ekranni ko‘rsatish** ni, keyin telefon savolida **Boshlash** (ruscha: **Начать**) ni bosing. Ko‘rsatish davom etguncha yuqorida bildirishnoma turadi.",
+                "Kompyuter: **Ekranni ko‘rsatish** ni bosing, varaq, oyna yoki butun ekranni tanlang va **Ulashish** (ruscha: **Поделиться**) ni bosing. Mac’da brauzerga yuqorida aytilgan **Запись экрана и системного звука** ruxsati kerak.",
+              ],
+            },
+          ],
+        },
+        headset: {
+          title: "Quloqchinlar va bir nechta mikrofon",
+          body: [
+            "Bluetooth quloqchin ulanganda mikrofon quloqchinga o‘tadi. Sizni yomon eshitishsa yoki umuman eshitishmasa, quloqchinni o‘chirib yoqing yoki uni yechib, qurilmaning o‘ziga gapiring.",
+            "Bir nechta mikrofoni bor kompyuter asosiy deb tanlanganidan foydalanadi. Chrome’da: manzilning chap tomonidagi belgi, keyin **Sayt sozlamalari** (ruscha: **Настройки сайтов**), keyin **Mikrofon**, va yuqorida keraklisini tanlang. Windows’da: **Параметры → Система → Звук → Ввод**. Mac’da: **Системные настройки → Звук → Вход**.",
+          ],
+        },
+        stillNot: {
+          title: "Baribir ishlamasa",
+          body: [
+            {
+              steps: [
+                "Darsdan chiqib, qayta kiring.",
+                "Ilova yoki brauzerni butunlay yopib, qayta oching.",
+                "Kampus ilovasini yoki brauzerni yangilang.",
+                "Qurilmani o‘chirib yoqing.",
+                "Nosozlik qayerda ekanini bilish uchun boshqa qurilma yoki boshqa brauzerda sinab ko‘ring.",
+              ],
+            },
+            "So‘ng o‘qituvchingizga yoki markazga tekshirish ekranida nima yozilganini so‘zma-so‘z va qaysi qurilmadan foydalanayotganingizni ayting. Darsdagi xabar **sound** so‘zi va ikkita son bilan tugasa, ularni ham yuboring: ular qurilma nima qilganini bildiradi.",
+          ],
+        },
+      },
+    },
   },
 };

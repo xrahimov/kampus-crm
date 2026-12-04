@@ -23,6 +23,7 @@ import {
   Users,
   Wallet,
   type LucideIcon,
+  Mic,
 } from "lucide-react-native";
 import { useState, type ReactNode } from "react";
 import { StyleSheet, View } from "react-native";
@@ -73,6 +74,7 @@ const ARTICLE_ICON: Record<string, LucideIcon> = {
   integrations: Plug,
   organizations: Building2,
   studentPortal: Smartphone,
+  microphoneCamera: Mic,
 };
 
 type Filter = HelpAudience | "ALL";

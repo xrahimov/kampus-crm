@@ -9,7 +9,12 @@ import {
 } from "@/features/help/catalog";
 import { getHelpContent, type HelpBlock, type HelpSectionText } from "@/features/help/content";
 import { searchHelp, type HelpHit } from "@/features/help/search";
-import { helpVideoSrc, helpVideoText, type HelpVideoId } from "@/features/help/videos";
+import {
+  helpVideoSrc,
+  helpVideoText,
+  isUprightHelpVideo,
+  type HelpVideoId,
+} from "@/features/help/videos";
 import { locales, type AppLocale } from "@/i18n/routing";
 import type { Actor } from "@/server/rbac/authorize";
 import { helpPictureSize } from "@/server/help-pictures";
@@ -29,6 +34,8 @@ export interface ManualVideo {
   note: string;
   /** Where its file is asked for, from the server's root. */
   src: string;
+  /** Recorded upright, like a phone's screen (A-280); the others are wider than tall. */
+  upright: boolean;
 }
 
 export interface ManualPicture {
@@ -103,6 +110,7 @@ export async function getManual(actor: Actor, locale: AppLocale): Promise<Manual
                       id: section.video,
                       ...helpVideoText(locale, section.video),
                       src: helpVideoSrc(locale, section.video),
+                      upright: isUprightHelpVideo(section.video),
                     }
                   : null;
               return {

@@ -1494,5 +1494,150 @@ export const en: HelpContent = {
         },
       },
     },
+    microphoneCamera: {
+      title: "Microphone and camera",
+      summary:
+        "When a lesson cannot hear or see you: where to allow the microphone and the camera on an iPhone, iPad, Android phone or computer.",
+      sections: {
+        first: {
+          title: "What a lesson needs",
+          body: [
+            "A video lesson needs two permissions from your device: the **microphone** and the **camera**. Kampus asks for them when you open a lesson. If the answer was once no, the device does not ask again, and the switch has to be turned on by hand. This page shows where that switch is on each device.",
+            "Before you join, the check screen shows your picture and two buttons, one for the microphone and one for the camera. If one of them is blocked, the screen says which, the microphone, the camera or both, and where to allow it. In the Kampus app the **Open settings** button leads there. In a browser, a coloured frame appears around your picture while you speak: the microphone works.",
+            {
+              note: "You can always join without them, to watch and listen. Nobody hears or sees you before the lesson is open, and only while your microphone and camera buttons are on.",
+            },
+          ],
+        },
+        iphone: {
+          title: "The Kampus app on an iPhone or iPad",
+          body: [
+            {
+              steps: [
+                "The first time you open a lesson, the iPhone or iPad asks twice: for the microphone and for the camera. Press **Allow** both times.",
+                "If Kampus says they are blocked, press **Open settings**. The page of Kampus in the device's Settings opens. If another page opens, go to **Settings → Apps → Kampus** (on older versions: **Settings → Kampus**, far down the list).",
+                "Switch on **Microphone** and **Camera**.",
+                "Go back to Kampus and open the lesson again.",
+              ],
+            },
+            "The same switches are also listed for all apps together under **Settings → Privacy & Security → Microphone** and **Camera**.",
+            {
+              note: "If the switches are grey and cannot be changed, the device has Screen Time limits: under **Settings → Screen Time → Content & Privacy Restrictions → Microphone**, choose **Allow Changes**. On a child's device a parent does this.",
+            },
+          ],
+        },
+        android: {
+          title: "The Kampus app on Android",
+          body: [
+            {
+              steps: [
+                "The first time you open a lesson, Android asks for the microphone and for the camera. Choose **While using the app** both times.",
+                "If Kampus says they are blocked, press **Open settings**: the **App info** page of Kampus opens. You can also hold a finger on the Kampus icon and press **App info**.",
+                "Open **Permissions**, then **Microphone**, and choose **Allow only while using the app**. Do the same for **Camera**.",
+                "Go back to Kampus and open the lesson again.",
+              ],
+            },
+            "Android 12 and later also has two switches for every app at once. Pull the top panel down twice and look for **Mic access** and **Camera access**. If one of them is off, no app hears or sees you: switch it on.",
+            {
+              note: "The words differ a little between Samsung, Xiaomi and other phones, but the path is the same: Settings, Apps, Kampus, Permissions.",
+            },
+          ],
+        },
+        phoneBrowser: {
+          title: "Safari or Chrome on a phone or tablet",
+          body: [
+            "Without the app, a lesson runs in the browser: Safari on an iPhone or iPad, Chrome on Android. The browser asks when the lesson opens; press **Allow**. If it does not ask, it was told no before.",
+            {
+              steps: [
+                "iPhone and iPad: open **Settings → Apps → Safari** and scroll down to **Settings for Websites**. Set **Camera** and **Microphone** to **Ask** or **Allow**.",
+                "Reload the lesson's page and press **Allow** when Safari asks.",
+                "Android: in Chrome press the icon at the left of the address, then **Permissions**, and switch on **Microphone** and **Camera**. Then reload the page.",
+                "If Chrome itself has no permission on the phone: **Settings → Apps → Chrome → Permissions**, and allow **Microphone** and **Camera**.",
+              ],
+            },
+            {
+              note: "A link opened inside Telegram or Instagram may not get the microphone at all. Open it in Safari or Chrome instead: the menu at the top of that window has **Open in Safari** or **Open in Chrome**.",
+            },
+          ],
+        },
+        computer: {
+          title: "A browser on a computer",
+          body: [
+            {
+              steps: [
+                "The first time, the browser shows a small window under the address: the site wants to use your microphone and your camera. Press **Allow** (in Chrome: **Allow while visiting the site**).",
+                "If you once pressed Block: in Chrome, Edge and Yandex Browser press the icon at the left of the address, and switch on **Microphone** and **Camera**.",
+                "Reload the page: **F5**, or **⌘R** on a Mac.",
+              ],
+            },
+            "Safari on a Mac: open the menu **Safari → Settings for kampus.center…** and set **Camera** and **Microphone** to **Allow**. Firefox: press the icon at the left of the address, remove **Blocked** beside the microphone and the camera, and reload.",
+            {
+              note: "A lesson only works on an address that starts with **https://**. The address your centre gave you does.",
+            },
+          ],
+        },
+        system: {
+          title: "Windows and Mac: the computer's own switches",
+          body: [
+            "If the browser allows the site and there is still no sound or picture, the computer itself may be keeping the microphone or the camera from the browser.",
+            {
+              steps: [
+                "Windows 10 and 11: **Start → Settings → Privacy & security → Microphone**. Switch on **Microphone access** and **Let desktop apps access your microphone**. Do the same under **Camera**.",
+                "Mac: **Apple menu → System Settings → Privacy & Security → Microphone**, and switch on your browser. Do the same under **Camera**, and under **Screen & System Audio Recording** if you share your screen. The Mac then asks to quit and reopen the browser.",
+                "Many laptops have a key or a small slider that switches the microphone or the camera off: a crossed microphone on one of the F keys, a shutter over the lens. Check it.",
+              ],
+            },
+            {
+              note: "On Windows only one program can use the camera at a time. If your picture stays black, close Zoom, Teams, Telegram or the Camera app.",
+            },
+          ],
+        },
+        otherApps: {
+          title: "When another app takes the sound",
+          body: [
+            "On a phone or tablet a phone call, a voice message you record in Telegram, Siri or an alarm takes the microphone from the lesson for as long as it lasts. The sound comes back when you return to Kampus.",
+            "In the Kampus app on an iPhone or iPad, the lesson's sound is set to go on beside the sound of other apps (from build 7 of version 1.0.0), so a video or music in another app should not stop your microphone while you share your screen. If the device still takes the sound, a notice waits in the lesson when you come back.",
+            {
+              note: "A lesson opened in a browser on a phone may stop sending when you leave the browser for another app. To teach or to share your screen from a phone or tablet, use the Kampus app.",
+            },
+          ],
+        },
+        screenShare: {
+          title: "Sharing your screen",
+          body: [
+            "Sharing the screen is a permission of its own, and the device asks for it every time.",
+            {
+              steps: [
+                "iPhone or iPad, in the Kampus app: press **Share screen**, choose **Kampus** in the list and press **Start Broadcast**. Everything on the screen is shown until you stop.",
+                "Android, in the Kampus app: press **Share screen**, then **Start now** in the phone's question. A notice stays at the top for as long as you share.",
+                "Computer: press **Share screen**, choose a tab, a window or the whole screen, and press **Share**. On a Mac the browser needs **Screen & System Audio Recording**, described above.",
+              ],
+            },
+          ],
+        },
+        headset: {
+          title: "Headphones and several microphones",
+          body: [
+            "When Bluetooth headphones connect, the microphone moves to the headphones. If the others hear you badly or not at all, switch the headphones off and on again, or take them off and speak into the device.",
+            "A computer with several microphones uses the one chosen as its default. In Chrome: the icon at the left of the address, then **Site settings**, then **Microphone**, and choose the right one at the top. In Windows: **Settings → System → Sound → Input**. On a Mac: **System Settings → Sound → Input**.",
+          ],
+        },
+        stillNot: {
+          title: "Still not working",
+          body: [
+            {
+              steps: [
+                "Leave the lesson and join again.",
+                "Close the app or the browser completely and open it again.",
+                "Update the Kampus app, or the browser.",
+                "Restart the device.",
+                "Try another device or another browser, to see where the fault is.",
+              ],
+            },
+            "Then tell your teacher or your centre what the check screen says, word for word, and which device you use. If a notice in the lesson ends with the word **sound** and two numbers, send those too: they say what the device did.",
+          ],
+        },
+      },
+    },
   },
 };

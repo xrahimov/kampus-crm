@@ -213,6 +213,14 @@ in the database with who removed it and when; nothing deletes it.
 
 A lesson's sound that goes on while another app plays its own on iPhone and iPad, and the notice of a blocked microphone or camera (A-279), are in the app only and reach people with iPhone build 1.0.0 (7): nothing for the server.
 
+The help on microphone and camera (A-280) arrives with the server update that carries it: no
+migration and nothing to set. From then on `/microphone` (`/uz/microphone`, `/ru/microphone`,
+`/en/microphone`) is open to anyone, the check before a lesson links to it, and Help has the
+article. Its three videos are files like the others: copy `24-mic-iphone.mp4`,
+`25-mic-android.mp4` and `26-mic-computer.mp4` of each language into `help-videos/<language>/`
+(section 12). Until they are there the article shows without videos. The link on the app's check
+screen comes with the app's next build.
+
 The Gemini functions file's line for people (A-278) is in the Android app only. The same change makes the daily notices job (birthdays, debtors) skip a branch or a staff member removed while it runs; that part arrives with the next server update and needs nothing else.
 
 The iPhone's floating window in every lesson, and the notice when the phone does not open it
@@ -611,7 +619,7 @@ The folder holds one folder per language with the files as the recorder names
 them:
 
 ```
-/opt/kampus/help-videos/en/01-sign-in.mp4 ... 23-assistant.mp4
+/opt/kampus/help-videos/en/01-sign-in.mp4 ... 26-mic-computer.mp4
 /opt/kampus/help-videos/ru/01-sign-in.mp4 ...
 /opt/kampus/help-videos/uz/01-sign-in.mp4 ...
 ```
@@ -627,7 +635,8 @@ scp -r ~/Desktop/Projects/kampus-tutorial-videos/voiced/en \
 ssh root@YOUR_SERVER 'chmod -R a+rX /opt/kampus/help-videos && ls /opt/kampus/help-videos/*/ | grep -c mp4'
 ```
 
-The last command prints how many videos are on the server (69 for a full set).
+The last command prints how many videos are on the server (78 for a full set of
+the site's videos: 26 in each language; the app's own videos, below, add 2 each).
 New files show up in the app within a minute; nothing has to be restarted. To
 replace a video, copy the new file over the old one. To take the videos away,
 remove the files. The `.srt` files the recorder writes beside each video are not
@@ -637,6 +646,20 @@ The videos are open to anyone who has the address
 (`/api/v1/help-videos/<language>/<name>`), because the sign-in pages show one to
 people who are not signed in. Record them from demo data only, as the recorder
 does; never put a recording of a real centre's pages there.
+
+The last three videos, `24-mic-iphone`, `25-mic-android` and `26-mic-computer`
+(A-280), show where a phone, a browser and a computer keep the permission for
+the microphone and the camera. Their screens are drawn by the recorder, so they
+need no running Kampus and no database:
+
+```bash
+npx tsx scripts/tutorial-videos/index.ts en ru uz \
+    --only=mic-iphone,mic-android,mic-computer --out=<out-folder> --voice
+```
+
+The first two are upright (1080x1920) and filmed with the headless shell, as
+the app's videos below. The article they belong to is also open to anyone at
+`/microphone`.
 
 The phone and tablet app has its own two videos, recorded in the app itself
 (A-229): `<language>/app/01-sign-in.mp4` for staff and

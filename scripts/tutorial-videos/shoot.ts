@@ -42,5 +42,9 @@ export interface Shoot {
 
 export interface Scene {
   id: VideoId;
+  /** Recorded upright, at a phone's width, like the videos of the app (A-280). */
+  upright?: boolean;
+  /** Its screens are drawn by the scene itself: it needs no running Kampus and no demo rows. */
+  drawn?: boolean;
   run(shoot: Shoot): Promise<void>;
 }

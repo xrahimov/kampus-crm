@@ -41,6 +41,7 @@ export const HELP_ARTICLE_IDS = [
   "integrations",
   "organizations",
   "studentPortal",
+  "microphoneCamera",
 ] as const;
 export type HelpArticleId = (typeof HELP_ARTICLE_IDS)[number];
 
@@ -63,7 +64,7 @@ export interface HelpArticleSpec {
   permission: Permission | null;
   /** Where the described page lives, for the "Open the page" link. */
   path: string | null;
-  /** Readable without signing in (shown from the student's page). */
+  /** Readable without signing in (shown from the student's page, or at an address of its own). */
   isPublic?: boolean;
   /** Only the site owner sees the page, so only they see the article (A-108). */
   siteOwner?: boolean;
@@ -404,6 +405,27 @@ export const HELP_ARTICLES = [
       { id: "stream", screenshot: "portal-stream" },
       { id: "telegram" },
       { id: "weekly" },
+    ],
+  },
+  {
+    // When a lesson cannot hear or see someone (A-280): for every reader, on every device.
+    id: "microphoneCamera",
+    slug: "microphone-camera",
+    audiences: HELP_AUDIENCES,
+    permission: null,
+    path: null,
+    isPublic: true,
+    sections: [
+      { id: "first" },
+      { id: "iphone", video: "mic-iphone" },
+      { id: "android", video: "mic-android" },
+      { id: "phoneBrowser" },
+      { id: "computer", video: "mic-computer" },
+      { id: "system" },
+      { id: "otherApps" },
+      { id: "screenShare" },
+      { id: "headset" },
+      { id: "stillNot" },
     ],
   },
 ] as const satisfies readonly HelpArticleSpec[];

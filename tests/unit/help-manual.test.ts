@@ -137,7 +137,12 @@ describe("the manual for the app", () => {
       a.sections.flatMap((s) => (s.video ? [s.video] : [])),
     );
     expect(videos).toHaveLength(1);
-    expect(videos[0]).toMatchObject({ id: "sign-in", src: "/api/v1/help-videos/en/sign-in" });
+    expect(videos[0]).toMatchObject({
+      id: "sign-in",
+      src: "/api/v1/help-videos/en/sign-in",
+      // A film of the site: wider than tall. Those about a phone's settings say `true` (A-280).
+      upright: false,
+    });
     expect(videos[0]!.title).not.toBe("");
     const russian = await getManual(actor(), "ru");
     expect(russian.articles.every((a) => a.sections.every((s) => s.video === null))).toBe(true);
