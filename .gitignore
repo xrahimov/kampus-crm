@@ -53,6 +53,8 @@ next-env.d.ts
 /tutorial-videos/
 # ... and the copy the manual plays (HELP_VIDEOS_DIR, docs/DEPLOY.md "How-to videos")
 /help-videos/
+# ... and the updates for installed apps the server hands out (APP_UPDATES_DIR, docs/DEPLOY.md)
+/app-updates/
 
 # uploaded files (local storage adapter)
 /uploads/

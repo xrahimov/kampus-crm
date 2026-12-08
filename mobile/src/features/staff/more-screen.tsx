@@ -9,7 +9,8 @@ import { ChoiceList } from "@/components/choice-list";
 import { Header } from "@/components/header";
 import { Avatar, Card, Notice, Screen } from "@/components/surface";
 import { Text } from "@/components/text";
-import { api, APP_VERSION } from "@/lib/api";
+import { versionLabel } from "@/features/updates/updates-bridge";
+import { api } from "@/lib/api";
 import { DeviceSettings } from "@/features/shared/device-settings";
 import { errorText, useTranslations } from "@/lib/i18n";
 import { useLayout } from "@/lib/layout";
@@ -119,7 +120,7 @@ export function MoreScreen() {
         testID="sign-out"
       />
       <Text variant="small" tone="mutedForeground" style={styles.version}>
-        {t("mobile.version", { version: APP_VERSION })}
+        {t("mobile.version", { version: versionLabel() })}
       </Text>
     </View>
   );

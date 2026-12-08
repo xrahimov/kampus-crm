@@ -1294,6 +1294,27 @@
       "stack": "Where in the code",
       "noStack": "The app sent no trace.",
       "refresh": "Refresh"
+    },
+    "appUpdates": {
+      "title": "App updates",
+      "description": "Small fixes that reach installed apps without a store build. An update fits only the app build it was made for; the others wait for the store. Counts are the app's starts in the last {days} days.",
+      "none": "No update is on the server. Installed apps run the code their store build came with.",
+      "rollBack": "Back to the store build's code",
+      "commit": "commit {commit}",
+      "starts": "{starts, plural, =0 {no starts on it yet} one {# start on it} other {# starts on it}}",
+      "made": "Made {time}",
+      "for": "For",
+      "builds": "What installed apps run",
+      "buildsNone": "No app has asked for an update in the last {days} days.",
+      "build": "{platform}, build {runtime}",
+      "buildStarts": "{starts, plural, one {# start} other {# starts}}",
+      "onNewest": "{count} on the newest update",
+      "noUpdateFor": "no update made for this build",
+      "platforms": {
+        "ios": "iPhone and iPad",
+        "android": "Android"
+      },
+      "refresh": "Refresh"
     }
   },
   "teachers": {

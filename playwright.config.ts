@@ -42,7 +42,11 @@ export default defineConfig({
     url: baseURL,
     reuseExistingServer: !isCI,
     timeout: 180_000,
-    // One tiny how-to video in English, so the Help pages have something to play (A-199).
-    env: { HELP_VIDEOS_DIR: "tests/fixtures/help-videos" },
+    // One tiny how-to video in English, so the Help pages have something to play (A-199),
+    // and one tiny update for installed apps, so a phone that asks is offered it (A-283).
+    env: {
+      HELP_VIDEOS_DIR: "tests/fixtures/help-videos",
+      APP_UPDATES_DIR: "tests/fixtures/app-updates",
+    },
   },
 });

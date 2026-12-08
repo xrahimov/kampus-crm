@@ -1294,6 +1294,27 @@
       "stack": "Koddagi joyi",
       "noStack": "Ilova iz yubormadi.",
       "refresh": "Yangilash"
+    },
+    "appUpdates": {
+      "title": "Ilova yangilanishlari",
+      "description": "Do‘kon uchun yig‘masdan o‘rnatilgan ilovalarga yetib boradigan kichik tuzatishlar. Yangilanish faqat o‘zi uchun tayyorlangan ilova yig‘masiga mos keladi; qolganlari do‘konni kutadi. Sonlar so‘nggi {days} kundagi ilova ishga tushishlarini ko‘rsatadi.",
+      "none": "Serverda yangilanish yo‘q. O‘rnatilgan ilovalar do‘kondagi yig‘masining kodida ishlaydi.",
+      "rollBack": "Do‘kondagi yig‘ma kodiga qaytish",
+      "commit": "commit {commit}",
+      "starts": "{starts, plural, =0 {unda hali ishga tushmagan} other {unda # marta ishga tushgan}}",
+      "made": "{time} tayyorlangan",
+      "for": "Kim uchun",
+      "builds": "O‘rnatilgan ilovalar nimada ishlaydi",
+      "buildsNone": "So‘nggi {days} kunda hech bir ilova yangilanish so‘ramadi.",
+      "build": "{platform}, yig‘ma {runtime}",
+      "buildStarts": "{starts} marta ishga tushgan",
+      "onNewest": "{count} tasi eng yangi yangilanishda",
+      "noUpdateFor": "bu yig‘ma uchun yangilanish yo‘q",
+      "platforms": {
+        "ios": "iPhone va iPad",
+        "android": "Android"
+      },
+      "refresh": "Yangilash"
     }
   },
   "teachers": {

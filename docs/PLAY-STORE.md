@@ -259,6 +259,14 @@ installed by hand from the workflow's artifact is signed with the upload key and
 Uploading by itself (no download and upload by hand) needs a Google Cloud service account that kai
 creates in Play Console; it can be added later.
 
+**A small fix does not always need a bundle (A-283).** A change in the app's screens, words or
+logic can be sent to the apps people already have as an update from Kampus's own server
+([DEPLOY.md](DEPLOY.md#14-updates-for-installed-apps)); only bundles made after A-283 take one. An
+update reaches a build only when their runtime versions are the same: every run of the workflow
+prints its own in the step **The bundle's runtime version** and on the run's summary page. Google
+Play's rule against downloading code leaves out code that runs in an interpreter, as the app's
+JavaScript does (as Claude reads it); an update must still not change what the app is for.
+
 ## How it is built
 
 - `mobile/plugins/with-release-signing.js` adds the upload key to the generated Android project. The

@@ -221,6 +221,14 @@ article. Its three videos are files like the others: copy `24-mic-iphone.mp4`,
 (section 12). Until they are there the article shows without videos. The link on the app's check
 screen comes with the app's next build.
 
+Updates for installed apps (A-283) arrive with the server update that carries them: **one
+migration** (`20261208093212_app_update_checks`, which adds the table `AppUpdateCheck` and changes
+no row) and one new folder, `/opt/kampus/app-updates`, mounted read-only into the app container
+(`APP_UPDATES_DIR`). Docker creates the folder empty when it is not there. With an empty folder
+every app that asks is told there is nothing new, so the update itself changes nothing for
+anyone. Settings → Organisations shows **App updates** to the site owner. Making and sending an
+update is section 14. Only an app build made after this change asks at all.
+
 Fault reports from the app (A-282) arrive with the server update that carries them: **one
 migration** (`20261208090953_app_faults`, which adds the table `AppFault` and changes no row) and
 nothing to set. From then on `POST /api/v1/public/app-faults` takes reports (30 requests per
@@ -782,6 +790,91 @@ Then, without hurry, because the old name keeps working:
 
 Keep `FORMER_DOMAIN` for as long as old links may be around. Removing the line
 (and running `up -d`) stops the old name from being served.
+
+## 14. Updates for installed apps
+
+A small fix in the phone app can reach the apps people already have, without a new build in the
+App Store or Google Play (A-283). An update is the app's JavaScript and pictures, built again on
+the Mac from a commit of `main` and copied into the folder `app-updates` beside
+`docker-compose.prod.yml`. Every start of the app asks the server
+(`GET /api/v1/app-updates/manifest`); a phone that is offered an update downloads it behind the
+scenes and runs it from its next start, or when the person comes back to the app after ten
+minutes away and is not in a lesson. Nobody but Kampus's own server takes part.
+
+**What an update can change.** Screens, words, the logic of the app, pictures. **What it
+cannot:** anything native. A new library with native code, a permission, the icon, a change in
+`mobile/app.config.ts` or in `mobile/plugins` or `mobile/modules` gives the build another
+**runtime version**, and those changes need a store build as before. A phone whose build has
+another runtime version than the update is told there is nothing new and keeps working.
+
+**Know the builds' runtime versions.** Each store build carries one, a 40-character name worked
+out from its native code:
+
+- Android: the **Google Play bundle** run prints it in the step **The bundle's runtime version**
+  and on the run's summary page.
+- iPhone and iPad: after archiving,
+  `cat ~/Desktop/kampus-ios/Kampus-buildN.xcarchive/Products/Applications/Kampus.app/EXUpdates.bundle/fingerprint`.
+
+Settings → Organisations, **App updates**, lists the builds that asked in the last seven days by
+the first eight characters of the same name.
+
+**Make an update** on the Mac, in a clean checkout of the commit to send, with no
+`EXPO_PUBLIC_API_URL` set:
+
+```bash
+cd ~/Desktop/Projects/kampus-crm && git checkout main && git pull
+cd mobile && npm ci
+node scripts/make-update.mjs --message "The gradebook's header no longer overlaps" \
+  --for-ios <the iPhone build's runtime version> --for-android <the Android build's>
+```
+
+The script stops when the checkout has uncommitted changes, and when the code would give another
+runtime version than the ones named (then the change needs a store build). It writes one folder,
+`~/Desktop/kampus-updates/<update id>/`, of about 25 MB, and prints its name.
+
+**Send it** (the folder's name in place of `<update id>` in the first line):
+
+```bash
+U=<update id>
+tar -C ~/Desktop/kampus-updates -cf - $U | ssh -i ~/.ssh/kampus_hetzner root@YOUR_SERVER \
+  "set -e; cd /opt/kampus/app-updates; mkdir -p .in; tar -xf - --no-same-owner -C .in; chmod -R a+rX .in/$U; mv .in/$U .; ls"
+```
+
+The update is unpacked beside the others and moved into place when it is whole. Nothing is
+restarted: the server looks into the folder twice a minute, and passes over a folder whose
+`update.json` is not readable, names another update, or lists a file that is not there. The newest update
+made for a build is the one its phones get. **App updates** on Settings → Organisations then
+shows the update and, as phones start, how many starts ran it.
+
+**Take an update back.** Two ways:
+
+- Delete its folder on the server (`rm -r /opt/kampus/app-updates/<update id>`). Phones that have
+  not taken it yet never will; phones that have keep running it until something newer comes.
+- Send a roll-back: `node scripts/make-update.mjs --roll-back --message "Back to the store build"`
+  and copy its folder the same way. It carries no code; phones that run an update return to the
+  code their store build came with at their next start. A newer update made later is offered
+  again.
+
+A phone on which an update fails at its very start goes back to the code it had by itself; that
+part is the library's (`expo-updates`).
+
+**Keep the folder small.** Updates older than the newest one for each build are never offered
+and may be deleted. A new store build with other native code has another runtime version: the
+old updates stay for the people who have not updated the app yet.
+
+**What is counted.** One number per day, platform, runtime version and update: how often apps
+asked. No person, no device and no address is kept with it; counts go after 30 days.
+
+**Not signed.** An update is trusted because it comes from `kampus.center` over https, like the
+site itself. Signing updates with a key of your own (so that even the server could not hand out
+other code) is possible later; the key would be kai's to create, and turning it on needs a store
+build.
+
+**Try one before it goes to anyone.** Build a test app that asks a server on the desk
+(`EXPO_PUBLIC_API_URL=http://<mac>:3000 KAMPUS_UPDATES_URL=http://<mac>:3000/api/v1/app-updates/manifest`
+at build time, a **release** build: a development build never asks), make the update with the
+same two settings and `--test-server --out <folder>`, and start the site with
+`APP_UPDATES_DIR=<folder>`.
 
 ## Troubleshooting
 

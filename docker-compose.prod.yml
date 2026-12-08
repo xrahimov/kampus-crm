@@ -64,6 +64,8 @@ services:
       UPLOAD_DIR: /data/uploads
       # The how-to videos the manual plays (docs/DEPLOY.md "How-to videos"); an empty folder shows none.
       HELP_VIDEOS_DIR: /data/help-videos
+      # Updates for installed apps (docs/DEPLOY.md "Updates for installed apps"); an empty folder offers none.
+      APP_UPDATES_DIR: /data/app-updates
       # Object storage instead of the uploads volume (docs/DEPLOY.md "Object storage").
       STORAGE_DRIVER: ${STORAGE_DRIVER:-local}
       S3_ENDPOINT: ${S3_ENDPOINT:-}
@@ -78,6 +80,7 @@ services:
     volumes:
       - uploads:/data/uploads
       - ./help-videos:/data/help-videos:ro
+      - ./app-updates:/data/app-updates:ro
     depends_on:
       db:
         condition: service_healthy

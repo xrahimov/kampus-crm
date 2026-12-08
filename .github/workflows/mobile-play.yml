@@ -99,6 +99,17 @@ jobs:
         run: ./gradlew bundleRelease --no-daemon
       - name: Signed with the upload key, ready for 16 KB pages
         run: bash scripts/check-play-bundle.sh android/app/build/outputs/bundle/release/app-release.aab "$KAMPUS_UPLOAD_STORE_FILE" upload
+      # An update for installed apps (A-283) reaches only builds with the runtime version it
+      # was made for: the one this bundle carries is printed here and on the run's summary.
+      - name: The bundle's runtime version
+        run: |
+          VERSION=$(unzip -p android/app/build/outputs/bundle/release/app-release.aab base/assets/fingerprint)
+          if [ -z "$VERSION" ]; then
+            echo "::error::The bundle carries no runtime version: installed apps could never take an update."
+            exit 1
+          fi
+          echo "Runtime version: $VERSION"
+          echo "Build ${{ github.run_number }}: Android runtime version \`$VERSION\`" >> "$GITHUB_STEP_SUMMARY"
       - name: Name the file
         if: github.event_name == 'workflow_dispatch'
         run: cp android/app/build/outputs/bundle/release/app-release.aab "$RUNNER_TEMP/kampus-play-${{ github.run_number }}.aab"

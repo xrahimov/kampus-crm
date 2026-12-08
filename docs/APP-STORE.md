@@ -199,6 +199,20 @@ Each upload needs a higher build number than the last (`APP_BUILD`), and a new s
 1.1.0) once 1.0.0 has been released. The build is made on kai's Mac, by Claude through the Mac
 session, on kai's word; kai has nothing to type unless macOS asks for the Mac's password.
 
+**A small fix does not always need a build (A-283).** A change in the app's screens, words or
+logic can be sent to the apps people already have as an update from Kampus's own server
+([DEPLOY.md](DEPLOY.md#14-updates-for-installed-apps)); only builds made after A-283 take one. An
+update reaches a build only when their runtime versions are the same, so note each uploaded
+build's:
+
+```bash
+cat ~/Desktop/kampus-ios/Kampus-buildN.xcarchive/Products/Applications/Kampus.app/EXUpdates.bundle/fingerprint
+```
+
+Apple allows this for code that is interpreted, as long as an update does not change what the app
+is for or add something review has not seen (developer agreement, 3.3.1(B), as Claude reads it):
+fixes and small improvements, yes; a new kind of feature goes through a store version.
+
 ## Kampus links open the app
 
 Since A-281 the app's build carries the **Associated Domains** capability

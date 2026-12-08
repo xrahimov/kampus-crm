@@ -5,6 +5,7 @@ import { prisma, type DbClient } from "@/server/db/prisma";
 import { AppError } from "@/server/errors/app-error";
 import { authorizeSiteOwner, type Actor } from "@/server/rbac/authorize";
 import { appFaultAlert, pruneAppFaults } from "@/server/services/system/app-faults.service";
+import { pruneUpdateChecks } from "@/server/services/system/app-updates.service";
 import {
   getTelegramNotifier,
   loadIntegrationConfig,
@@ -456,6 +457,7 @@ export async function runMonitoringCheck(
     where: { createdAt: { lt: new Date(now.getTime() - EVENTS_KEEP_MS) } },
   });
   await pruneAppFaults(db, now).catch(() => undefined);
+  await pruneUpdateChecks(db, now).catch(() => undefined);
   const after = await snapshot(db, now);
   return { status: after.status, sent };
 }
