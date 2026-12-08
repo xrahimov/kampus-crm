@@ -173,7 +173,9 @@ docker builder prune -af --keep-storage 4G     # the build cache otherwise fills
 Then repeat the checks of section 6. On a small server the build needs swap
 (about 2 GB) and takes several minutes, during which the site answers slowly or
 not at all. Nothing deploys by itself: merging to `main` changes the server only
-when these commands are run.
+when these commands are run. The image is built without the type check (A-284):
+CI has done it for every commit on `main`, and on the server it needed more
+memory than there is.
 
 The update that brings a time of its own per lesson day (A-193) adds one column,
 `OrgSettings.teacherCanChangeSchedule`, off for every centre: nothing changes for
@@ -878,6 +880,11 @@ same two settings and `--test-server --out <folder>`, and start the site with
 
 ## Troubleshooting
 
+- **The update stops in the build with "JavaScript heap out of memory"** (after "Running
+  TypeScript"): the server's copy of the code is older than 8 December 2026. Since then the
+  image is built without the type check (A-284), which CI has already done for every commit on
+  `main`. `git pull` and run the update again; the site kept running the version it had, because
+  a build that fails restarts nothing.
 - **No certificate / browser warning:** the DNS record does not point at the
   server yet, or port 80/443 is blocked by the firewall. `docker compose -f docker-compose.prod.yml logs caddy`.
 - **Login works, then logs out at once:** `APP_URL` does not match the address in
