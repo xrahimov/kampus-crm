@@ -243,8 +243,8 @@ migration. Two addresses appear, which Apple and Google read without a sign-in:
 `https://kampus.center/.well-known/assetlinks.json`. Both must answer 200 with JSON and without a
 redirect; the update line checks them. Apple's file needs nothing. Google's stays an empty list
 (`[]`) until one optional setting is in `/opt/kampus/.env`: `ANDROID_APP_CERTS`, the SHA-256
-fingerprint of the certificate Google Play signs the app with (Play Console, **App integrity**,
-**App signing key certificate**; 32 pairs of letters and digits with colons). It is printed in
+fingerprint of the certificate Google Play signs the app with (Play Console, **Protected with Play**, **App signing**, at the bottom under **Digital Asset Links
+JSON**; 32 pairs of letters and digits with colons). It is printed in
 every installed app and is not a secret. After adding it, `docker compose -f
 docker-compose.prod.yml up -d app` and read the address again: it should name
 `center.kampus.app`. Several fingerprints go on one line with commas. The server update goes
