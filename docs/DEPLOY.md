@@ -221,6 +221,14 @@ article. Its three videos are files like the others: copy `24-mic-iphone.mp4`,
 (section 12). Until they are there the article shows without videos. The link on the app's check
 screen comes with the app's next build.
 
+Fault reports from the app (A-282) arrive with the server update that carries them: **one
+migration** (`20261208090953_app_faults`, which adds the table `AppFault` and changes no row) and
+nothing to set. From then on `POST /api/v1/public/app-faults` takes reports (30 requests per
+address in ten minutes, 5,000 reports a day, kept 90 days and pruned by the monitoring pass), and
+Settings → Organisations shows **App faults** to the site owner. Three or more serious faults
+within an hour go to the same Telegram chat as the server's alerts. An app from before the change
+reports nothing and keeps working. The privacy policy names the reports from this update on.
+
 Kampus links that open the app (A-281) arrive with the server update that carries them: no
 migration. Two addresses appear, which Apple and Google read without a sign-in:
 `https://kampus.center/.well-known/apple-app-site-association` and

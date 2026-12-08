@@ -1270,6 +1270,30 @@
         "lastSent": "Last message sent {time}",
         "never": "No message sent yet"
       }
+    },
+    "appFaults": {
+      "title": "App faults",
+      "description": "What the phone app reported about itself in the last {days} days: an error in its code, a screen that did not draw, a run that ended without being closed. Kept on this server for 90 days and sent nowhere else.",
+      "none": "The app reported nothing in the last {days} days.",
+      "summary": "{reports, plural, one {# report} other {# reports}}, {serious} of them noticed by a person, {last24h} in the last 24 hours",
+      "kinds": {
+        "error": "Error",
+        "fatal": "Closed by an error",
+        "promise": "Background error",
+        "render": "Screen did not draw",
+        "closed": "Closed unexpectedly"
+      },
+      "times": "{times, plural, one {once} other {# times}}",
+      "people": "{people, plural, =0 {nobody signed in} one {# person} other {# people}}",
+      "last": "Last {time}",
+      "first": "First seen",
+      "versions": "Versions",
+      "devices": "Devices",
+      "screens": "Screens",
+      "lastWho": "Last met by",
+      "stack": "Where in the code",
+      "noStack": "The app sent no trace.",
+      "refresh": "Refresh"
     }
   },
   "teachers": {
@@ -6334,7 +6358,7 @@
   },
   "legal": {
     "languages": "Language",
-    "updated": "Last updated: 25 November 2026",
+    "updated": "Last updated: 8 December 2026",
     "privacy": {
       "title": "Privacy policy",
       "description": "What the Kampus app and kampus.center hold about you, why, who sees it and how to have it deleted.",
@@ -6356,6 +6380,7 @@
             "sent": "What you send yourself: homework answers (text, photos, files, voice recordings), messages in a group’s chat, answers in tests and polls, and ratings of lessons.",
             "video": "Video lessons: your camera, microphone and shared screen go encrypted to the other people in the lesson while it lasts, directly or through Kampus’s relay when a direct connection is not possible. Kampus does not keep them. If the teacher records a lesson, the recording is kept for the group for the time the centre has set (90 days unless it chose otherwise).",
             "signIns": "Sign-ins: the time, the internet address and the kind of device, so that you can see where you are signed in and misuse can be noticed.",
+            "faults": "Fault reports from the app: when the app’s own code fails, it tells Kampus what failed and on which screen, with the app’s version, the model of your device and its system version and, if you are signed in, your account. A report never contains what you typed or saw. It stays on Kampus’s own server.",
             "not": "The app does not read your contacts or your location, and of your photos and files it reads only the ones you pick. It carries no advertising and no tracking or analytics kits."
           }
         },
@@ -6391,6 +6416,7 @@
             "records": "The centre’s records: while the centre uses Kampus. They are removed when the centre asks or closes its account.",
             "recordings": "Lesson recordings: for the time the centre has set, 90 days unless it chose otherwise.",
             "codes": "Sign-in codes: one day.",
+            "faults": "Fault reports from the app: 90 days.",
             "backups": "Backups: 14 days."
           }
         },
@@ -6754,6 +6780,11 @@
         "toCheckFew": "{count} answers are waiting to be checked.",
         "toCheckMany": "{count} answers are waiting to be checked."
       }
+    },
+    "fault": {
+      "title": "Something went wrong",
+      "text": "This screen could not be shown. Kampus has been told about the fault so it can be fixed.",
+      "retry": "Try again"
     }
   }
 }

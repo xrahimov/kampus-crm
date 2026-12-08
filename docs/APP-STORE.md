@@ -122,7 +122,20 @@ for **App Functionality** only and is **linked to the person's identity**.
 | Other Data                       | Birth date and gender, when the centre fills them in    |
 
 Not collected: payment card details (Payme and Click take them on their own pages), location,
-contacts, browsing or search history, usage data, diagnostics, health, advertising data.
+contacts, browsing or search history, usage data, health, advertising data.
+
+**To change before a build with fault reports (A-282) is uploaded.** The saved answers say no
+diagnostics are collected. From that build on the app sends its own fault reports to Kampus, so
+two types join the table, both **App Functionality**, **linked to the person's identity**, not used
+for tracking:
+
+| Apple's data type                  | What it is in Kampus                                                          |
+| ---------------------------------- | ----------------------------------------------------------------------------- |
+| Diagnostics: Crash Data            | A fault's words and place in the code, when the app closed or a screen failed |
+| Diagnostics: Other Diagnostic Data | The app's version, the device's model and system version, the screen's name   |
+
+The form is kai's: Claude changes the saved answers on kai's word, and **Publish** stays kai's
+press.
 
 **Siri (A-273)** changes none of these answers: what the shortcuts read stays on the device, and
 nothing new is collected or sent.
