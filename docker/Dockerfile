@@ -19,6 +19,9 @@ RUN npm ci --ignore-scripts
 # --- build ------------------------------------------------------------------
 FROM deps AS build
 COPY . .
+# Types are checked by CI before a commit reaches main; checking them again here took about
+# 2 GB of memory, more than a small server leaves free (next.config.ts reads this).
+ENV KAMPUS_SKIP_TYPECHECK=1
 RUN npx prisma generate && npm run build
 
 # --- migrator: full toolchain, no app server ---------------------------------
