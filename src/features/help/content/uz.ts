@@ -1391,7 +1391,7 @@ export const uz: HelpContent = {
                 "Dars tugaganda **Chiqish** ni bosing yoki o‘qituvchi uni yakunlashini kuting.",
               ],
             },
-            "O‘qituvchi butun guruhga bitta **dars havolasi** ham yuborishi mumkin. Uni oching, tizimga kiring, shunda u sizni shu sahifaning o‘ziga olib keladi va siz **Darsga qo‘shilish** ni bosasiz. Agar dars boshqa guruh uchun deb yozilsa, siz markazdagi profilingizdagi raqamdan boshqa telefon raqami bilan kirgansiz.",
+            "O‘qituvchi butun guruhga bitta **dars havolasi** ham yuborishi mumkin. Uni oching, tizimga kiring, shunda u sizni shu sahifaning o‘ziga olib keladi va siz **Darsga qo‘shilish** ni bosasiz. Kampus ilovasi o‘rnatilgan telefon yoki planshetda havola ilovada ochiladi. Agar dars boshqa guruh uchun deb yozilsa, siz markazdagi profilingizdagi raqamdan boshqa telefon raqami bilan kirgansiz.",
             "Tasvir ulanmasa, internetingizni tekshiring va **Qayta qo‘shilish** ni bosing. Ba’zi tarmoqlarda o‘qituvchingizning markazi relay yoqishi kerak; ularga ayting.",
           ],
         },

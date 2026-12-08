@@ -19,6 +19,8 @@ import type { StudentPrincipal } from "@/server/services/student-auth/student-au
 const HOMEWORK_WINDOW_DAYS = 21;
 
 export interface StudentHomeGroupDto extends FamilyPortalGroupDto {
+  /** The group itself: how the app finds whose page a group's lesson link means (A-281). */
+  groupId: string | null;
   /** A video lesson is running now; the personal page joins it. */
   live: boolean;
 }
@@ -104,7 +106,7 @@ export async function getStudentHome(
     const live = new Set(liveRooms.map((r) => r.groupId));
     const groups: StudentHomeGroupDto[] = (child?.groups ?? []).map((g) => {
       const groupId = s.memberships.find((m) => m.id === g.membershipId)?.group.id;
-      return { ...g, live: groupId ? live.has(groupId) : false };
+      return { ...g, groupId: groupId ?? null, live: groupId ? live.has(groupId) : false };
     });
     const tokenByGroup = new Map(
       s.memberships.map((m) => [

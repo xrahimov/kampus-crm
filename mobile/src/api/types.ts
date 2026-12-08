@@ -237,6 +237,8 @@ export interface StudentHomeGroup {
   unreadNews: number;
   /** A video lesson is on right now. */
   live: boolean;
+  /** The group itself (A-281); a server from before that says nothing. */
+  groupId?: string | null;
 }
 
 export interface StudentHomeHomework {

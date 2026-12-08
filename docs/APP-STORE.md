@@ -186,6 +186,17 @@ Each upload needs a higher build number than the last (`APP_BUILD`), and a new s
 1.1.0) once 1.0.0 has been released. The build is made on kai's Mac, by Claude through the Mac
 session, on kai's word; kai has nothing to type unless macOS asks for the Mac's password.
 
+## Kampus links open the app
+
+Since A-281 the app's build carries the **Associated Domains** capability
+(`applinks:kampus.center`). Xcode's automatic signing adds it to the App ID at the first archive
+after the change; nothing is entered by hand in the developer account. Apple's own servers read
+`https://kampus.center/.well-known/apple-app-site-association` (not the phone), so the server
+update that brings that file goes before the build reaches people, and a change to the file can
+take a day to arrive on phones. To try it: send a lesson link to the phone in Telegram or Notes and
+press it; pressing and holding shows **Open in "Kampus"**. A link typed into Safari's address bar
+stays in Safari: that is Apple's rule, not a fault.
+
 ## How it is built
 
 On the Mac, in the worktree, from the commit to release:

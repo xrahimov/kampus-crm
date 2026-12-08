@@ -1387,7 +1387,7 @@ export const en: HelpContent = {
                 "Press **Leave** when the lesson ends, or wait for the teacher to end it.",
               ],
             },
-            "Your teacher may also send one **lesson link** to the whole group. Open it, sign in, and it brings you to this same page, where you press **Join lesson**. If it says the lesson is for another group, you signed in with a phone number that is not the one on your profile at the centre.",
+            "Your teacher may also send one **lesson link** to the whole group. Open it, sign in, and it brings you to this same page, where you press **Join lesson**. On a phone or tablet with the Kampus app, the link opens in the app. If it says the lesson is for another group, you signed in with a phone number that is not the one on your profile at the centre.",
             "If the picture does not connect, check your internet and press **Join again**. On some networks the teacher's centre needs to switch on a relay; tell them.",
           ],
         },

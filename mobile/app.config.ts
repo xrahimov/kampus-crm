@@ -119,6 +119,22 @@ const SHRINKER_RULES = [
  */
 const PLAIN_HTTP = (process.env.EXPO_PUBLIC_API_URL ?? "").startsWith("http://");
 
+/**
+ * The site whose addresses the app opens itself (A-281): a student's personal page and a
+ * group's lesson link. Apple and Google ask that site, over https, whether this app may;
+ * a test build against a computer on the desk claims nothing.
+ */
+const SITE = process.env.EXPO_PUBLIC_API_URL ?? "https://kampus.center";
+const LINK_HOST = SITE.startsWith("https://") ? new URL(SITE).host : null;
+/**
+ * The same paths the site publishes (`androidLinkPatterns` in src/lib/app-links.ts; a test
+ * holds the two together). This file is read by Node as it stands and cannot import that one.
+ */
+const LINK_PATHS = ["", "/uz", "/ru", "/en"].flatMap((language) => [
+  `${language}/class/.*`,
+  `${language}/student/lesson/.*`,
+]);
+
 const LAPIS = "#17234b";
 const TURQUOISE = "#58d4d0";
 const PORCELAIN = "#f7f9fc";
@@ -142,6 +158,8 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     appleTeamId: "3Z948P849A",
     buildNumber: String(BUILD),
     supportsTablet: true,
+    // Kampus addresses open the app, once Apple has read the site's list of them (A-281).
+    ...(LINK_HOST ? { associatedDomains: [`applinks:${LINK_HOST}`] } : {}),
     infoPlist: {
       ITSAppUsesNonExemptEncryption: false,
       CFBundleLocalizations: ["uz", "ru", "en"],
@@ -176,6 +194,24 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
       monochromeImage: "./assets/android-icon-monochrome.png",
     },
     predictiveBackGestureEnabled: false,
+    // The same addresses on Android (A-281). Google checks the site's list when the app is
+    // installed; until it agrees, these addresses keep opening the browser.
+    ...(LINK_HOST
+      ? {
+          intentFilters: [
+            {
+              action: "VIEW",
+              autoVerify: true,
+              data: LINK_PATHS.map((pathPattern) => ({
+                scheme: "https",
+                host: LINK_HOST,
+                pathPattern,
+              })),
+              category: ["BROWSABLE", "DEFAULT"],
+            },
+          ],
+        }
+      : {}),
     // The lesson room (A-207): camera, microphone, the loudspeaker and headsets.
     permissions: [
       "android.permission.CAMERA",
