@@ -82,6 +82,12 @@ test.describe("integrations", () => {
     const logRow = batchRows.filter({ hasText: "Sent" }).first();
     await expect(logRow).toBeVisible();
     await expect(logRow).toContainText("Demo CEO");
+    // The Failed row is looked up with the log's own filters: the batch grows with the
+    // students that the specs before this one add, a page holds 20 rows, and the order
+    // of the rows inside one batch is the database's, so the row may be on a later page.
+    await page.goto(
+      `/en/settings/logs/sms?status=FAILED&q=${encodeURIComponent(`E2E bulk ${STAMP}`)}`,
+    );
     await expect(batchRows.filter({ hasText: "Failed" }).first()).toContainText(
       "fake: unreachable number",
     );
