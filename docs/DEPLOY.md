@@ -820,6 +820,16 @@ out from its native code:
 Settings → Organisations, **App updates**, lists the builds that asked in the last seven days by
 the first eight characters of the same name.
 
+The first builds that take updates, both made from `main` a74dcc9 on 8 December 2026:
+
+| Build                                    | Runtime version                            |
+| ---------------------------------------- | ------------------------------------------ |
+| iPhone and iPad 1.0.0 (8)                | `7f54f596b1d98ae7dc5750b1068e6067734b5aa4` |
+| Android bundle `kampus-play-37` (run 37) | `bf1cc19774a82f5d9f1decea845f150f50528801` |
+
+An update made with `make-update.mjs` from a commit with the same native code works out the same
+two names by itself; the table is for checking.
+
 **Make an update** on the Mac, in a clean checkout of the commit to send, with no
 `EXPO_PUBLIC_API_URL` set:
 
