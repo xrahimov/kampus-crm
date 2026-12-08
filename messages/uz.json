@@ -1270,6 +1270,30 @@
         "lastSent": "So‘nggi xabar {time}",
         "never": "Hali xabar yuborilmagan"
       }
+    },
+    "appFaults": {
+      "title": "Ilova nosozliklari",
+      "description": "Telefon ilovasi so‘nggi {days} kunda o‘zi haqida nima xabar bergani: kodidagi xato, chizilmagan ekran, yopilmasdan tugagan ish. Shu serverda 90 kun saqlanadi va boshqa hech qayerga yuborilmaydi.",
+      "none": "So‘nggi {days} kunda ilova hech narsa xabar qilmadi.",
+      "summary": "{reports} ta xabar, shundan {serious} tasini odam sezgan, so‘nggi 24 soatda {last24h} ta",
+      "kinds": {
+        "error": "Xato",
+        "fatal": "Xato tufayli yopildi",
+        "promise": "Fondagi xato",
+        "render": "Ekran chizilmadi",
+        "closed": "Kutilmaganda yopildi"
+      },
+      "times": "{times} marta",
+      "people": "{people, plural, =0 {tizimga kirmagan} other {# kishi}}",
+      "last": "Oxirgi marta {time}",
+      "first": "Birinchi marta",
+      "versions": "Versiyalar",
+      "devices": "Qurilmalar",
+      "screens": "Ekranlar",
+      "lastWho": "Oxirgi duch kelgan",
+      "stack": "Koddagi joyi",
+      "noStack": "Ilova iz yubormadi.",
+      "refresh": "Yangilash"
     }
   },
   "teachers": {
@@ -6334,7 +6358,7 @@
   },
   "legal": {
     "languages": "Til",
-    "updated": "Yangilangan: 2026-yil 25-noyabr",
+    "updated": "Yangilangan: 2026-yil 8-dekabr",
     "privacy": {
       "title": "Maxfiylik siyosati",
       "description": "Kampus ilovasi va kampus.center sayti siz haqingizda nimani saqlaydi, nima uchun, uni kim ko‘radi va qanday o‘chirish mumkin.",
@@ -6356,6 +6380,7 @@
             "sent": "O‘zingiz yuboradigan narsalar: uy vazifasiga javoblar (matn, rasm, fayl, ovozli yozuv), guruh chatidagi xabarlar, test va so‘rovnomalardagi javoblar, darslarga qo‘ygan baholaringiz.",
             "video": "Video darslar: kamerangiz, mikrofoningiz va ko‘rsatilayotgan ekraningiz dars davomida shifrlangan holda darsdagi boshqa ishtirokchilarga boradi: to‘g‘ridan-to‘g‘ri yoki to‘g‘ridan-to‘g‘ri ulanib bo‘lmasa, Kampusning oraliq serveri orqali. Kampus ularni saqlamaydi. O‘qituvchi darsni yozib olsa, yozuv guruh uchun markaz belgilagan muddat davomida saqlanadi (markaz boshqa muddat tanlamagan bo‘lsa, 90 kun).",
             "signIns": "Kirishlar: vaqti, internet manzili va qurilma turi. Bu qayerdan kirganingizni ko‘rishingiz va suiiste’molni payqash uchun kerak.",
+            "faults": "Ilova nosozliklari haqidagi xabarlar: ilova kodida nosozlik yuz bersa, u Kampusga nima ishlamagani va qaysi ekranda ekanini, shuningdek ilova versiyasi, qurilmangiz modeli va tizim versiyasini hamda, agar tizimga kirgan bo‘lsangiz, hisobingizni xabar qiladi. Xabarda siz yozgan yoki ko‘rgan narsa hech qachon bo‘lmaydi. U Kampusning o‘z serverida qoladi.",
             "not": "Ilova kontaktlaringizni va joylashuvingizni o‘qimaydi, rasm va fayllardan esa faqat o‘zingiz tanlaganlarini o‘qiydi. Unda reklama ham, kuzatuv yoki tahlil modullari ham yo‘q."
           }
         },
@@ -6391,6 +6416,7 @@
             "records": "Markaz yozuvlari: markaz Kampusdan foydalanar ekan. Markaz so‘raganda yoki o‘z hisobini yopganda ular o‘chiriladi.",
             "recordings": "Dars yozuvlari: markaz belgilagan muddat, boshqa muddat tanlanmagan bo‘lsa, 90 kun.",
             "codes": "Kirish kodlari: bir kun.",
+            "faults": "Ilova nosozliklari haqidagi xabarlar: 90 kun.",
             "backups": "Zaxira nusxalar: 14 kun."
           }
         },
@@ -6754,6 +6780,11 @@
         "toCheckFew": "{count} ta javob tekshirilishini kutmoqda.",
         "toCheckMany": "{count} ta javob tekshirilishini kutmoqda."
       }
+    },
+    "fault": {
+      "title": "Nimadir noto‘g‘ri ketdi",
+      "text": "Bu ekranni ko‘rsatib bo‘lmadi. Nosozlik tuzatilishi uchun Kampusga xabar berildi.",
+      "retry": "Qayta urinish"
     }
   }
 }

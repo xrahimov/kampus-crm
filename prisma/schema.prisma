@@ -3174,6 +3174,42 @@ model SystemEvent {
   @@index([kind, createdAt])
 }
 
+/// A-282: a fault the phone app reported (an error in its code, a screen that failed to draw,
+/// a run that ended without being closed). Read by the site owner; rows older than 90 days
+/// are pruned. No relations on purpose: a report outlives nothing and blocks nothing.
+model AppFault {
+  id               String   @id @default(cuid())
+  createdAt        DateTime @default(now())
+  /// When the phone says it happened: a report may arrive at the app's next start.
+  happenedAt       DateTime
+  /// error | fatal | promise | render | closed
+  kind             String
+  message          String
+  stack            String?
+  /// The same fault reported again has the same signature: kind, message and first frame.
+  signature        String
+  /// How often the phone saw it before it sent the report.
+  count            Int      @default(1)
+  /// The screen as the app's router names it ("/student/class/[token]"): never a value.
+  screen           String?
+  /// ios | android | web
+  platform         String
+  osVersion        String?
+  device           String?
+  appVersion       String
+  appBuild         String?
+  /// The over-the-air update the app was running, when it was not the build's own code.
+  appUpdate        String?
+  locale           String?
+  /// Who was signed in, when someone was.
+  userId           String?
+  studentAccountId String?
+  organizationId   String?
+
+  @@index([signature, happenedAt])
+  @@index([happenedAt])
+}
+
 /// Phase 12: reasons offered when a student leaves or changes group ("SABABLARNI SOZLASH").
 enum LeaveReasonKind {
   LEAVE

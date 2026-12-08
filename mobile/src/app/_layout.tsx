@@ -8,14 +8,16 @@ import {
   useFonts,
 } from "@expo-google-fonts/onest";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { Stack } from "expo-router";
+import { Stack, useSegments, type ErrorBoundaryProps } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
 import { useEffect, useState } from "react";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
+import { FaultScreen } from "@/features/faults/fault-screen";
 import { ShortcutsBridge } from "@/features/shortcuts/shortcuts-bridge";
 import { ApiError } from "@/lib/api";
+import { noteScreen, startFaultReports } from "@/lib/faults";
 import { I18nProvider } from "@/lib/i18n";
 import { SessionProvider, useSession } from "@/lib/session";
 import { ThemeProvider, useTheme } from "@/lib/theme";
@@ -23,6 +25,23 @@ import { ThemeProvider, useTheme } from "@/lib/theme";
 // The start-up picture stays until the fonts and the kept sign-in are known,
 // so the first thing drawn is the right screen in the right typeface.
 void SplashScreen.preventAutoHideAsync().catch(() => undefined);
+
+// The app reports its own faults to Kampus from its first moment (A-282).
+void startFaultReports();
+
+/** A screen that fails to draw shows one sentence and a way on, instead of an app that closes. */
+export function ErrorBoundary({ error, retry }: ErrorBoundaryProps) {
+  return <FaultScreen error={error} retry={retry} />;
+}
+
+/** Tells the fault reporter which screen is in front: its name in the router, never a value. */
+function ScreenNote() {
+  const pattern = `/${useSegments().join("/")}`;
+  useEffect(() => {
+    noteScreen(pattern);
+  }, [pattern]);
+  return null;
+}
 
 export default function RootLayout() {
   const [queryClient] = useState(
@@ -75,6 +94,7 @@ function Navigation({ fontsReady }: { fontsReady: boolean }) {
     <>
       <StatusBar style={dark ? "light" : "dark"} />
       <ShortcutsBridge />
+      <ScreenNote />
       <Stack
         screenOptions={{
           headerShown: false,

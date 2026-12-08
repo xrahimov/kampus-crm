@@ -6,6 +6,7 @@ import { OrganizationsPage } from "@/features/settings/organizations/organizatio
 import { requireCurrentUser } from "@/server/auth/current-user";
 import { listOrganizations } from "@/server/services/settings/organizations.service";
 import { listReviewSignIns } from "@/server/services/settings/review-sign-ins.service";
+import { listAppFaults } from "@/server/services/system/app-faults.service";
 import { getSystemStatus } from "@/server/services/system/monitoring.service";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -13,15 +14,16 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("organizations") };
 }
 
-/** Site owner only (A-108): the centres this server hosts and the server status (A-134). */
+/** Site owner only (A-108): the centres this server hosts, the server status (A-134) and the app's faults (A-282). */
 export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
   const current = await requireCurrentUser();
   if (current.actor.isSiteOwner !== true) return <Forbidden />;
-  const [organizations, status, reviewSignIns] = await Promise.all([
+  const [organizations, status, appFaults, reviewSignIns] = await Promise.all([
     listOrganizations(current.actor),
     getSystemStatus(current.actor),
+    listAppFaults(current.actor),
     listReviewSignIns(current.actor),
   ]);
   return (
@@ -29,6 +31,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       organizations={organizations}
       ownId={current.actor.organizationId}
       status={status}
+      appFaults={appFaults}
       reviewSignIns={reviewSignIns}
     />
   );

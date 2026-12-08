@@ -4,6 +4,7 @@ import type { Prisma } from "@/generated/prisma/client";
 import { prisma, type DbClient } from "@/server/db/prisma";
 import { AppError } from "@/server/errors/app-error";
 import { authorizeSiteOwner, type Actor } from "@/server/rbac/authorize";
+import { appFaultAlert, pruneAppFaults } from "@/server/services/system/app-faults.service";
 import {
   getTelegramNotifier,
   loadIntegrationConfig,
@@ -411,6 +412,9 @@ export async function runMonitoringCheck(
   if (!monitor) await recordHeartbeat(db, KEY_MONITOR, { startedAt: now.toISOString() }, now);
   const { status, recipient, monitorSince } = await snapshot(db, now);
   const wanted = evaluateAlerts(status, monitorSince, now);
+  // The phone app failing for several people within the hour (A-282).
+  const appFaults = await appFaultAlert(db, now).catch(() => null);
+  if (appFaults) wanted.set("appFaults", appFaults);
   const sent: string[] = [];
 
   for (const [key, message] of wanted) {
@@ -451,6 +455,7 @@ export async function runMonitoringCheck(
   await db.systemEvent.deleteMany({
     where: { createdAt: { lt: new Date(now.getTime() - EVENTS_KEEP_MS) } },
   });
+  await pruneAppFaults(db, now).catch(() => undefined);
   const after = await snapshot(db, now);
   return { status: after.status, sent };
 }

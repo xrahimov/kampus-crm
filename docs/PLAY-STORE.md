@@ -169,25 +169,31 @@ This choice is kai's.
 - Shared with third parties: **No** for every type. (Google does not count as sharing what goes to a
   company that only works on our behalf, such as hosting, the SMS sender or the payment page.)
 
-| Data type                                  | Collected | Why                                   | Required? |
-| ------------------------------------------ | --------- | ------------------------------------- | --------- |
-| Personal info: Name                        | Yes       | App functionality, Account management | Required  |
-| Personal info: Phone number                | Yes       | App functionality, Account management | Required  |
-| Personal info: User IDs (Telegram ID)      | Yes       | Account management                    | Optional  |
-| Personal info: Other (birth date, gender)  | Yes       | App functionality                     | Optional  |
-| Financial info: Purchase history           | Yes       | App functionality                     | Optional  |
-| Financial info: card or bank details       | No        | Payme and Click take them, not Kampus |           |
-| Messages: Other in-app messages            | Yes       | App functionality                     | Optional  |
-| Photos and videos: Photos                  | Yes       | App functionality                     | Optional  |
-| Photos and videos: Videos                  | Yes       | App functionality (video lessons)     | Optional  |
-| Audio: Voice or sound recordings           | Yes       | App functionality                     | Optional  |
-| Files and docs                             | Yes       | App functionality                     | Optional  |
-| App activity: Other user-generated content | Yes       | App functionality                     | Optional  |
-| App activity: App interactions, search     | No        | No analytics in the app               |           |
-| App info and performance (crash logs)      | No        | No crash or diagnostics kit           |           |
-| Device or other IDs                        | No        | No advertising ID is read             |           |
-| Location, Contacts, Calendar, Web history  | No        |                                       |           |
-| Health and fitness                         | No        |                                       |           |
+| Data type                                         | Collected                       | Why                                   | Required? |
+| ------------------------------------------------- | ------------------------------- | ------------------------------------- | --------- |
+| Personal info: Name                               | Yes                             | App functionality, Account management | Required  |
+| Personal info: Phone number                       | Yes                             | App functionality, Account management | Required  |
+| Personal info: User IDs (Telegram ID)             | Yes                             | Account management                    | Optional  |
+| Personal info: Other (birth date, gender)         | Yes                             | App functionality                     | Optional  |
+| Financial info: Purchase history                  | Yes                             | App functionality                     | Optional  |
+| Financial info: card or bank details              | No                              | Payme and Click take them, not Kampus |           |
+| Messages: Other in-app messages                   | Yes                             | App functionality                     | Optional  |
+| Photos and videos: Photos                         | Yes                             | App functionality                     | Optional  |
+| Photos and videos: Videos                         | Yes                             | App functionality (video lessons)     | Optional  |
+| Audio: Voice or sound recordings                  | Yes                             | App functionality                     | Optional  |
+| Files and docs                                    | Yes                             | App functionality                     | Optional  |
+| App activity: Other user-generated content        | Yes                             | App functionality                     | Optional  |
+| App activity: App interactions, search            | No                              | No analytics in the app               |           |
+| App info and performance: Crash logs, Diagnostics | Yes (from the build with A-282) | App functionality                     | Required  |
+| Device or other IDs                               | No                              | No advertising ID is read             |           |
+| Location, Contacts, Calendar, Web history         | No                              |                                       |           |
+| Health and fitness                                | No                              |                                       |           |
+
+**To change before a bundle with fault reports (A-282) is uploaded.** The form saved on 1
+December 2026 says no crash logs. From that bundle on the app sends its own fault reports to
+Kampus's server (never to another company): tick **Crash logs** and **Diagnostics** under App info
+and performance, collected, not shared, processed not ephemerally, required, purpose App
+functionality. The form is kai's: Claude changes the saved answers on kai's word.
 
 "Purchase history" is what a student paid the centre and what they owe. "Other user-generated
 content" is homework answers, test and poll answers, and ratings of lessons.

@@ -23,12 +23,14 @@ import { api } from "@/lib/api-client";
 import { useDateFormat } from "@/lib/use-date-format";
 import type { OrganizationDto } from "@/server/services/settings/organizations.service";
 import type { ReviewSignInDto } from "@/server/services/settings/review-sign-ins.service";
+import type { AppFaultsDto } from "@/server/services/system/app-faults.service";
 import type { SystemStatusDto } from "@/server/services/system/monitoring.service";
 
 import { FormDialog } from "../shared/form-dialog";
 import { RowActions } from "../shared/row-actions";
 import { OrganizationDialog } from "./organization-dialog";
 import { ReviewSignIns } from "./review-sign-ins";
+import { AppFaults } from "./app-faults";
 import { ServerStatus } from "./server-status";
 
 function formatBytes(bytes: number): string {
@@ -46,11 +48,13 @@ export function OrganizationsPage({
   organizations,
   ownId,
   status,
+  appFaults,
   reviewSignIns,
 }: {
   organizations: OrganizationDto[];
   ownId: string;
   status: SystemStatusDto;
+  appFaults: AppFaultsDto;
   reviewSignIns: ReviewSignInDto[];
 }) {
   const t = useTranslations("settings.organizations");
@@ -102,6 +106,7 @@ export function OrganizationsPage({
         </Button>
       </div>
       <ServerStatus initial={status} />
+      <AppFaults initial={appFaults} />
       <Card>
         {organizations.length === 0 ? (
           <EmptyState title={tc("nothingFound")} />
