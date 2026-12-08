@@ -221,6 +221,20 @@ article. Its three videos are files like the others: copy `24-mic-iphone.mp4`,
 (section 12). Until they are there the article shows without videos. The link on the app's check
 screen comes with the app's next build.
 
+Kampus links that open the app (A-281) arrive with the server update that carries them: no
+migration. Two addresses appear, which Apple and Google read without a sign-in:
+`https://kampus.center/.well-known/apple-app-site-association` and
+`https://kampus.center/.well-known/assetlinks.json`. Both must answer 200 with JSON and without a
+redirect; the update line checks them. Apple's file needs nothing. Google's stays an empty list
+(`[]`) until one optional setting is in `/opt/kampus/.env`: `ANDROID_APP_CERTS`, the SHA-256
+fingerprint of the certificate Google Play signs the app with (Play Console, **App integrity**,
+**App signing key certificate**; 32 pairs of letters and digits with colons). It is printed in
+every installed app and is not a secret. After adding it, `docker compose -f
+docker-compose.prod.yml up -d app` and read the address again: it should name
+`center.kampus.app`. Several fingerprints go on one line with commas. The server update goes
+before the app's build reaches people: a phone asks about the links when the app is installed or
+updated, and Apple keeps its copy of the file for about a day.
+
 The Gemini functions file's line for people (A-278) is in the Android app only. The same change makes the daily notices job (birthdays, debtors) skip a branch or a staff member removed while it runs; that part arrives with the next server update and needs nothing else.
 
 The iPhone's floating window in every lesson, and the notice when the phone does not open it

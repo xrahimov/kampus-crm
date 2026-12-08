@@ -249,7 +249,12 @@ describe("accounts and links (A-150)", () => {
     const home = await getStudentHome(principal!);
     expect(home.profiles).toHaveLength(1);
     expect(home.profiles[0]).toMatchObject({ studentId: vali, relation: "CHILD" });
-    expect(home.profiles[0]!.groups[0]).toMatchObject({ groupName: `${TAG} B1`, live: false });
+    // The group is named too: the app reads a lesson link by it (A-281).
+    expect(home.profiles[0]!.groups[0]).toMatchObject({
+      groupName: `${TAG} B1`,
+      groupId,
+      live: false,
+    });
   });
 });
 

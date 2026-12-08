@@ -12,6 +12,7 @@ import { Field } from "@/components/field";
 import { Header } from "@/components/header";
 import { Card, EmptyState, Notice, Screen } from "@/components/surface";
 import { Text } from "@/components/text";
+import { notePaying } from "@/features/links/incoming";
 import { PendingScreen } from "@/features/shared/pending-screen";
 import { dayAsDate } from "@/lib/days";
 import { errorText, useDate, useMoney, useTranslations } from "@/lib/i18n";
@@ -80,6 +81,13 @@ function PayForm({
   /** The payment being watched, and what the server last said about it. */
   const [order, setOrder] = useState<string | null>(null);
   const [outcome, setOutcome] = useState<PaymentStatus | "checking" | null>(null);
+
+  // The provider's page ends on this student's address, which the phone hands back to the
+  // app (A-281): while this page is open, that address means "come back here".
+  useEffect(() => {
+    notePaying(token);
+    return () => notePaying(null);
+  }, [token]);
 
   // After the provider's page opened: ask until the payment is confirmed or given up.
   useEffect(() => {

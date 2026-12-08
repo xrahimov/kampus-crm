@@ -59,6 +59,8 @@ services:
       STAFF_PASSWORD_LOGIN: ${STAFF_PASSWORD_LOGIN:-}
       # The address the privacy policy and "Delete your account" pages name for questions (A-267).
       LEGAL_CONTACT_EMAIL: ${LEGAL_CONTACT_EMAIL:-}
+      # The certificate Google Play signs the phone app with, so Android hands Kampus links to it (A-281).
+      ANDROID_APP_CERTS: ${ANDROID_APP_CERTS:-}
       UPLOAD_DIR: /data/uploads
       # The how-to videos the manual plays (docs/DEPLOY.md "How-to videos"); an empty folder shows none.
       HELP_VIDEOS_DIR: /data/help-videos

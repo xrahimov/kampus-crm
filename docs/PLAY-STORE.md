@@ -222,6 +222,27 @@ billing. If a reviewer asks, that is the answer.
   Claude can answer.
 - **Children.** See "Target audience" above.
 
+## Kampus links open the app
+
+Since A-281 the Android app asks for a student's personal page and a group's lesson link
+(`https://kampus.center/class/…`, `…/student/lesson/…`). Google lets an app have a site's addresses
+only when the site names that app by the certificate its installed copies are signed with. Copies
+from Google Play are signed by Google, with a certificate Play Console shows:
+
+1. Play Console, the app **Kampus**, **Test and release**, **App integrity**, **App signing**.
+   Copy the **SHA-256 certificate fingerprint** under **App signing key certificate** (not the
+   upload key's: Google replaces that signature).
+2. On the server add `ANDROID_APP_CERTS=<the fingerprint>` to `/opt/kampus/.env` and start the app
+   again ([DEPLOY.md](DEPLOY.md)). `https://kampus.center/.well-known/assetlinks.json` then names
+   `center.kampus.app`.
+3. A phone asks about the links when the app is installed or updated. To see what a phone
+   decided: Settings, Apps, Kampus, **Open by default**; `kampus.center` should stand under
+   verified links.
+
+The fingerprint is printed in every installed copy and is not a secret. Until it is on the server
+the file is an empty list and Android keeps opening the browser; nothing else changes. A file
+installed by hand from the workflow's artifact is signed with the upload key and opens no links.
+
 ## Each later version
 
 1. Raise `version` in `mobile/app.config.ts` when the change is one people should notice (1.0.0 →

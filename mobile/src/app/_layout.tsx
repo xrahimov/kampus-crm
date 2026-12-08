@@ -103,6 +103,8 @@ function Navigation({ fontsReady }: { fontsReady: boolean }) {
           {/* Where Siri, Gemini and the home screen's shortcuts land (A-273). */}
           <Stack.Screen name="shortcut/[what]" />
         </Stack.Protected>
+        {/* A Kampus web address the phone handed to the app; open to everyone, it sorts people itself (A-281). */}
+        <Stack.Screen name="link" />
         <Stack.Screen name="index" />
       </Stack>
     </>
