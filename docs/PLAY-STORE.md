@@ -235,9 +235,10 @@ Since A-281 the Android app asks for a student's personal page and a group's les
 only when the site names that app by the certificate its installed copies are signed with. Copies
 from Google Play are signed by Google, with a certificate Play Console shows:
 
-1. Play Console, the app **Kampus**, **Test and release**, **App integrity**, **App signing**.
-   Copy the **SHA-256 certificate fingerprint** under **App signing key certificate** (not the
-   upload key's: Google replaces that signature).
+1. Play Console, the app **Kampus**, **Protected with Play**, **App signing**. At the bottom,
+   **Digital Asset Links JSON** shows the fingerprint Android checks, in `sha256_cert_fingerprints`
+   (the app signing key's, not the upload key's: Google replaces that signature). Read on 8
+   December 2026: `87:17:60:7C:C9:81:85:4B:15:BB:0A:09:DA:43:DD:A6:DB:B4:3F:57:24:30:08:4A:17:F0:44:F9:DC:E8:21:DA`.
 2. On the server add `ANDROID_APP_CERTS=<the fingerprint>` to `/opt/kampus/.env` and start the app
    again ([DEPLOY.md](DEPLOY.md)). `https://kampus.center/.well-known/assetlinks.json` then names
    `center.kampus.app`.
@@ -258,6 +259,14 @@ installed by hand from the workflow's artifact is signed with the upload key and
 
 Uploading by itself (no download and upload by hand) needs a Google Cloud service account that kai
 creates in Play Console; it can be added later.
+
+**A small fix does not always need a bundle (A-283).** A change in the app's screens, words or
+logic can be sent to the apps people already have as an update from Kampus's own server
+([DEPLOY.md](DEPLOY.md#14-updates-for-installed-apps)); only bundles made after A-283 take one. An
+update reaches a build only when their runtime versions are the same: every run of the workflow
+prints its own in the step **The bundle's runtime version** and on the run's summary page. Google
+Play's rule against downloading code leaves out code that runs in an interpreter, as the app's
+JavaScript does (as Claude reads it); an update must still not change what the app is for.
 
 ## How it is built
 

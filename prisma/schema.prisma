@@ -3210,6 +3210,25 @@ model AppFault {
   @@index([happenedAt])
 }
 
+/// A-283: how often installed apps asked the server for an update, per day, and which code
+/// they were running when they asked ("" = the code the store build came with). One row per
+/// day, platform, native build and update: a count, never a person or a device.
+model AppUpdateCheck {
+  id             String @id @default(cuid())
+  /// The day in UTC, "2026-12-08".
+  day            String
+  /// ios | android
+  platform       String
+  /// The native build the app is: an update fits only the build it was made for.
+  runtimeVersion String
+  /// The update the app was running, "" for the build's own code.
+  updateId       String @default("")
+  count          Int    @default(0)
+
+  @@unique([day, platform, runtimeVersion, updateId])
+  @@index([day])
+}
+
 /// Phase 12: reasons offered when a student leaves or changes group ("SABABLARNI SOZLASH").
 enum LeaveReasonKind {
   LEAVE

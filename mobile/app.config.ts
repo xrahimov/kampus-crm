@@ -135,6 +135,15 @@ const LINK_PATHS = ["", "/uz", "/ru", "/en"].flatMap((language) => [
   `${language}/student/lesson/.*`,
 ]);
 
+/**
+ * Where the app asks for newer code (A-283): the live site for the builds people have. A test
+ * build may be pointed at a computer on the desk with KAMPUS_UPDATES_URL, to try an update
+ * before it is sent to anyone.
+ */
+const UPDATES_URL =
+  process.env.KAMPUS_UPDATES_URL ??
+  (LINK_HOST ? `${SITE.replace(/\/$/, "")}/api/v1/app-updates/manifest` : null);
+
 const LAPIS = "#17234b";
 const TURQUOISE = "#58d4d0";
 const PORCELAIN = "#f7f9fc";
@@ -150,6 +159,19 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   orientation: "default",
   icon: "./assets/icon.png",
   userInterfaceStyle: "automatic",
+  // Small fixes reach installed apps without a store build (A-283): at each start the app asks
+  // Kampus's own server for newer JavaScript made for this very native build, and uses it from
+  // the start after. The fingerprint names the native build: change anything native and an
+  // update made before no longer fits, so phones wait for the store. A test build against a
+  // computer on the desk asks nobody, unless it is told whom.
+  runtimeVersion: { policy: "fingerprint" },
+  updates: {
+    enabled: UPDATES_URL !== null,
+    ...(UPDATES_URL ? { url: UPDATES_URL } : {}),
+    checkAutomatically: "ON_LOAD",
+    // Never make a person wait for the network at the start: what was downloaded last time opens.
+    fallbackToCacheTimeout: 0,
+  },
   backgroundColor: PORCELAIN,
   ios: {
     bundleIdentifier: "center.kampus.app",

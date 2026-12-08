@@ -1,0 +1,48 @@
+{
+  "id": "0e2e0000-0000-4000-8000-000000000283",
+  "createdAt": "2026-12-08T09:00:00.000Z",
+  "message": "A test update: the gradebook's header no longer overlaps",
+  "commit": "0123456789abcdef0123456789abcdef01234567",
+  "platforms": {
+    "ios": {
+      "runtimeVersion": "fixture-runtime-ios",
+      "launchAsset": {
+        "path": "_expo/static/js/ios/entry-fixture.hbc",
+        "hash": "v_-JlBSLgM6AaC4w26PDm7gIACbeWiWYWoizc1Frg0A",
+        "key": "dfd4c11c9b3f7dccb894079de0e08b17",
+        "contentType": "application/javascript"
+      },
+      "assets": [
+        {
+          "path": "assets/b357a19c87624c7c4d131aeeb4ae677f",
+          "hash": "SXeQlH1GZnYM4488AOhSxx_bZsroSbro6e3jUnGeFYE",
+          "key": "b357a19c87624c7c4d131aeeb4ae677f",
+          "contentType": "image/png",
+          "fileExtension": ".png"
+        }
+      ]
+    },
+    "android": {
+      "runtimeVersion": "fixture-runtime-android",
+      "launchAsset": {
+        "path": "_expo/static/js/android/entry-fixture.hbc",
+        "hash": "QbHKTT-19t_lh9MIXznahs8xv6mmEHNvHazgCrHB0CY",
+        "key": "3fdaa176b2ca7e793ba830d123bd14b1",
+        "contentType": "application/javascript"
+      },
+      "assets": [
+        {
+          "path": "assets/b357a19c87624c7c4d131aeeb4ae677f",
+          "hash": "SXeQlH1GZnYM4488AOhSxx_bZsroSbro6e3jUnGeFYE",
+          "key": "b357a19c87624c7c4d131aeeb4ae677f",
+          "contentType": "image/png",
+          "fileExtension": ".png"
+        }
+      ]
+    }
+  },
+  "expoConfig": {
+    "name": "Kampus",
+    "slug": "kampus"
+  }
+}

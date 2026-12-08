@@ -16,6 +16,7 @@ import { SafeAreaProvider } from "react-native-safe-area-context";
 
 import { FaultScreen } from "@/features/faults/fault-screen";
 import { ShortcutsBridge } from "@/features/shortcuts/shortcuts-bridge";
+import { UpdatesBridge } from "@/features/updates/updates-bridge";
 import { ApiError } from "@/lib/api";
 import { noteScreen, startFaultReports } from "@/lib/faults";
 import { I18nProvider } from "@/lib/i18n";
@@ -95,6 +96,7 @@ function Navigation({ fontsReady }: { fontsReady: boolean }) {
       <StatusBar style={dark ? "light" : "dark"} />
       <ShortcutsBridge />
       <ScreenNote />
+      <UpdatesBridge />
       <Stack
         screenOptions={{
           headerShown: false,

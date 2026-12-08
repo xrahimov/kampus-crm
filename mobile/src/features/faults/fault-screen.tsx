@@ -1,6 +1,6 @@
 import { getLocales } from "expo-localization";
 import { useEffect } from "react";
-import { Pressable, StyleSheet, Text, useColorScheme, View } from "react-native";
+import { Pressable, StatusBar, StyleSheet, Text, useColorScheme, View } from "react-native";
 
 import en from "@kampus/messages/en.json";
 import ru from "@kampus/messages/ru.json";
@@ -45,6 +45,8 @@ export function FaultScreen({ error, retry }: { error: Error; retry: () => Promi
       style={[styles.fill, { backgroundColor: dark ? "#0c111f" : "#f7f9fc" }]}
       accessibilityRole="alert"
     >
+      {/* The app's own status bar setting went with the screen that failed: the clock stays readable. */}
+      <StatusBar barStyle={dark ? "light-content" : "dark-content"} />
       <Text style={[styles.title, { color: dark ? "#eceff2" : "#171f30" }]}>{t.title}</Text>
       <Text style={[styles.text, { color: dark ? "#9ca5b5" : "#5c6472" }]}>{t.text}</Text>
       <Pressable
